@@ -27,18 +27,22 @@
                     <strong><?= esc($installedVersion) ?></strong>
                 </div>
             </div>
-            <p class="mb-3">Install <?= esc($availableUpdate['version']) ?> when you are ready. This notice stays in place until the installed version matches the release.</p>
+            <p class="mb-3">Update now saves a backup, installs <?= esc($availableUpdate['version']) ?>, and runs the database updates. If the update does not finish, the backup is restored.</p>
             <?php if ($availableUpdate['notes'] !== ''): ?>
                 <p class="mgv-update-notes"><?= esc($availableUpdate['notes']) ?></p>
             <?php endif; ?>
-            <ol class="mb-0">
-                <li>Back up the site files and the database.</li>
-                <li>Copy the new release over this installation. Keep <code>.env</code> and <code>writable/uploads</code>.</li>
-                <li>Apply any database steps included with the release.</li>
-            </ol>
+            <p class="text-muted-ink mb-0">Your settings and uploaded files stay in place. The update can take a few minutes. Leave this page open until it finishes.</p>
         <?php endif; ?>
     </div>
-    <div class="mgv-card__header border-top border-bottom-0 d-flex justify-content-end">
+    <div class="mgv-card__header border-top border-bottom-0 d-flex justify-content-end gap-2">
+        <?php if ($availableUpdate !== null): ?>
+            <form method="post" action="<?= url_to('admin.updates.install') ?>" class="m-0" onsubmit="return confirm('Update this site now? A backup is saved first.');">
+                <?= csrf_field() ?>
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-download me-1" aria-hidden="true"></i>Update now
+                </button>
+            </form>
+        <?php endif; ?>
         <form method="post" action="<?= url_to('admin.updates.check') ?>" class="m-0">
             <?= csrf_field() ?>
             <button type="submit" class="btn btn-outline-primary">

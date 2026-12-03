@@ -18,6 +18,7 @@ use App\Services\OrderService;
 use App\Services\PasswordResetService;
 use App\Services\SettingsService;
 use App\Services\SiteNavigation;
+use App\Services\ReleaseUpdater;
 use App\Services\UpdateCheckService;
 use CodeIgniter\Config\BaseService;
 
@@ -186,5 +187,18 @@ class Services extends BaseService
         }
 
         return new UpdateCheckService();
+    }
+
+    /**
+     * Installs a newer release for the current site. Shared so a page render and
+     * the install action use one instance, including its crash recovery.
+     */
+    public static function releaseUpdater(bool $getShared = true): ReleaseUpdater
+    {
+        if ($getShared) {
+            return static::getSharedInstance('releaseUpdater');
+        }
+
+        return new ReleaseUpdater();
     }
 }

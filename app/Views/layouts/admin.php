@@ -13,6 +13,7 @@
             <?= $this->include('partials/app_topbar') ?>
 
             <?php
+            service('releaseUpdater')->recoverIfNeeded();
             $installedVersion = (string) ($appVersion ?? config(\Config\MGV::class)->version);
             $availableUpdate  = service('updateCheck')->availableUpdate();
             ?>

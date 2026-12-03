@@ -47,6 +47,7 @@ final class AccessControlTest extends FeatureTestCase
     {
         $this->post('/admin/settings', ['site_name' => 'Hijacked'])->assertRedirectTo(url_to('admin.login'));
         $this->post('/admin/updates/check')->assertRedirectTo(url_to('admin.login'));
+        $this->post('/admin/updates/install')->assertRedirectTo(url_to('admin.login'));
         $this->post('/admin/profile', ['name' => 'Hijacked'])->assertRedirectTo(url_to('admin.login'));
         $this->post('/student/profile', ['name' => 'Hijacked'])->assertRedirectTo(url_to('web.login'));
     }
@@ -64,6 +65,10 @@ final class AccessControlTest extends FeatureTestCase
 
         $this->actingAs($student)
             ->post('/admin/settings', ['site_name' => 'Hijacked', 'default_currency' => 'USD', 'registration_enabled' => '1'])
+            ->assertRedirectTo(url_to('student.dashboard'));
+
+        $this->actingAs($student)
+            ->post('/admin/updates/install')
             ->assertRedirectTo(url_to('student.dashboard'));
 
         $this->assertNotSame('Hijacked', model(SettingModel::class)->getValue('site_name'));

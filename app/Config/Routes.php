@@ -128,6 +128,7 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Admin', 'filter' => ['a
     $routes->post('password', 'PasswordController::update', ['as' => 'admin.password.update']);
     $routes->get('updates', 'UpdatesController::index', ['as' => 'admin.updates']);
     $routes->post('updates/check', 'UpdatesController::check', ['as' => 'admin.updates.check']);
+    $routes->post('updates/install', 'UpdatesController::install', ['as' => 'admin.updates.install']);
 
     // Courses
     $routes->get('courses', 'CourseController::index', ['as' => 'admin.courses']);

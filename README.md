@@ -12,14 +12,14 @@ The current release is **1.1.0**. It is built with PHP 8.2 and [CodeIgniter 4](h
 - Sell courses with Razorpay, or send students to an external payment link. Free courses can be joined without payment.
 - Enroll a student by hand, and suspend or revoke access.
 - Manage orders, payments, contact enquiries, navigation, email, and site branding from the admin panel.
-- See when a newer release is available. The notice stays until that version is installed.
+- See when a newer release is available, then install it from the admin panel. A backup is saved first and restored if the update does not finish.
 
 ## Requirements
 
 - PHP **8.2.0** or newer
 - MySQL 8 or MariaDB, with an **empty database** created before setup
 - Apache with `mod_rewrite` enabled
-- These PHP extensions: `intl`, `mbstring`, `mysqli`, `json`, `curl`, `openssl`, `gd`, `fileinfo`
+- These PHP extensions: `intl`, `mbstring`, `mysqli`, `json`, `curl`, `openssl`, `gd`, `fileinfo`, `zip`
 - Write permission for the site folder and for `writable/`, `writable/cache/`, `writable/logs/`, `writable/session/`, and `writable/uploads/`
 
 The database user needs permission to create tables in that empty database.
@@ -62,16 +62,13 @@ Keep `.env` private. It holds the database password and the application encrypti
 
 ## Update an existing site
 
-Open **Updates** in the admin menu. When a newer release exists, a banner stays on every admin page until the installed version matches that release. There is no close button, and the update is not installed for you.
+Open **Updates** in the admin menu. When a newer release exists, a banner stays on every admin page until that release is installed. There is no close button.
 
-To install a release:
+Choose **Update now**. MGV Learn saves a backup of the site files and the database, installs the release, and applies the database updates. The existing `.env` file and `writable/uploads/` stay as they are. Logos, lesson files, and other uploads are in that folder. If the update does not finish, the previous release is restored from the backup.
 
-1. Take a backup of the files and the database.
-2. Copy the new files over the current installation.
-3. Keep the existing `.env` file.
-4. Keep `writable/uploads/`. That folder holds logos, lesson files, and other uploads.
-5. Apply any database steps described in the release notes.
-6. Sign in and confirm **Updates** reports that this copy is current.
+The backup remains in `writable/backups/` after a successful update. That folder is not available on the public site.
+
+Leave the page open until the update finishes. It can take a few minutes.
 
 Do not open the setup screen again on a site that is already installed.
 

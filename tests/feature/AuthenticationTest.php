@@ -267,7 +267,9 @@ final class AuthenticationTest extends FeatureTestCase
         $updates->assertSee('Ready to install');
         $updates->assertSee('Currently installed');
         $updates->assertSee('Fixes the header.');
-        $updates->assertSee('Install 9.9.9 when you are ready.');
+        $updates->assertSee('Update now');
+        $updates->assertSee('installs 9.9.9');
+        $updates->assertSee('the backup is restored');
         $this->assertStringNotContainsString('github', strtolower($updatesHtml));
         $this->assertStringContainsString('mgv-update-banner', $updatesHtml);
 
