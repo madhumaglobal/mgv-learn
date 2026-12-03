@@ -93,16 +93,16 @@ $ctaPrimaryTarget  = $resolveUrl($h('home_cta_button_url'), url_to('web.courses'
 $ctaSecondaryLabel = $h('home_cta_secondary_label');
 $ctaSecondaryRaw   = $h('home_cta_secondary_url');
 ?>
-<section class="pankh-hero<?= $heroAside === null ? ' pankh-hero--full' : '' ?>">
+<section class="mgv-hero<?= $heroAside === null ? ' mgv-hero--full' : '' ?>">
     <div class="container">
         <div class="row align-items-center g-5">
             <div class="<?= $heroAside === null ? 'col-12' : 'col-lg-6' ?>">
                 <?php if ($heroEyebrow !== ''): ?>
-                    <span class="pankh-eyebrow"><i class="bi bi-mortarboard" aria-hidden="true"></i><?= esc($heroEyebrow) ?></span>
+                    <span class="mgv-eyebrow"><i class="bi bi-mortarboard" aria-hidden="true"></i><?= esc($heroEyebrow) ?></span>
                 <?php endif; ?>
-                <h1 class="pankh-hero__title mb-3"><?= esc($title) ?></h1>
+                <h1 class="mgv-hero__title mb-3"><?= esc($title) ?></h1>
                 <?php if (trim($heroSubtitle) !== ''): ?>
-                    <p class="lead text-secondary-ink mb-4 pankh-hero__lead"><?= esc($heroSubtitle) ?></p>
+                    <p class="lead text-secondary-ink mb-4 mgv-hero__lead"><?= esc($heroSubtitle) ?></p>
                 <?php endif; ?>
 
                 <div class="d-flex flex-wrap gap-2 mb-4">
@@ -131,7 +131,7 @@ $ctaSecondaryRaw   = $h('home_cta_secondary_url');
                 </div>
 
                 <?php if ($trustItems !== []): ?>
-                    <div class="pankh-trust-stats">
+                    <div class="mgv-trust-stats">
                         <?php foreach ($trustItems as $trust): ?>
                             <?php
                             $countTo = null;
@@ -141,20 +141,20 @@ $ctaSecondaryRaw   = $h('home_cta_secondary_url');
                                 $suffix  = $countMatch[2];
                             }
                             ?>
-                            <div class="pankh-trust-stat">
+                            <div class="mgv-trust-stat">
                                 <?php if ($trust['value'] !== ''): ?>
-                                    <div class="pankh-trust-stat__value"<?= $countTo !== null ? ' data-count="' . $countTo . '" data-suffix="' . esc($suffix, 'attr') . '"' : '' ?>>
+                                    <div class="mgv-trust-stat__value"<?= $countTo !== null ? ' data-count="' . $countTo . '" data-suffix="' . esc($suffix, 'attr') . '"' : '' ?>>
                                         <?= $countTo !== null ? '0' . esc($suffix) : esc($trust['value']) ?>
                                     </div>
                                 <?php endif; ?>
                                 <?php if ($trust['label'] !== ''): ?>
-                                    <div class="pankh-trust-stat__label"><?= esc($trust['label']) ?></div>
+                                    <div class="mgv-trust-stat__label"><?= esc($trust['label']) ?></div>
                                 <?php endif; ?>
                             </div>
                         <?php endforeach; ?>
                     </div>
                     <?php if ($trustNote !== ''): ?>
-                        <p class="pankh-trust-note mb-0"><?= esc($trustNote) ?></p>
+                        <p class="mgv-trust-note mb-0"><?= esc($trustNote) ?></p>
                     <?php endif; ?>
                 <?php endif; ?>
             </div>
@@ -162,18 +162,18 @@ $ctaSecondaryRaw   = $h('home_cta_secondary_url');
             <?php if ($heroAside !== null): ?>
             <div class="col-lg-6">
                 <?php if ($heroAside === 'course'): ?>
-                    <div class="pankh-hero__showcase">
+                    <div class="mgv-hero__showcase">
                         <?php if ($h('home_hero_showcase_label') !== ''): ?>
-                            <div class="pankh-hero__showcase-label"><i class="bi bi-stars" aria-hidden="true"></i><?= esc($h('home_hero_showcase_label')) ?></div>
+                            <div class="mgv-hero__showcase-label"><i class="bi bi-stars" aria-hidden="true"></i><?= esc($h('home_hero_showcase_label')) ?></div>
                         <?php endif; ?>
                         <?= view('partials/course_card', ['course' => $showcase]) ?>
                     </div>
                 <?php else: ?>
-                    <div class="pankh-card pankh-hero__panel p-4 p-lg-5">
+                    <div class="mgv-card mgv-hero__panel p-4 p-lg-5">
                         <ul class="list-unstyled mb-0 d-flex flex-column gap-4">
                             <?php foreach ($heroPanelItems as $item): ?>
                                 <li class="d-flex gap-3">
-                                    <span class="pankh-feature-icon"><i class="bi <?= esc($item['icon'], 'attr') ?>" aria-hidden="true"></i></span>
+                                    <span class="mgv-feature-icon"><i class="bi <?= esc($item['icon'], 'attr') ?>" aria-hidden="true"></i></span>
                                     <div>
                                         <?php if ($item['title'] !== ''): ?><div class="fw-semibold"><?= esc($item['title']) ?></div><?php endif; ?>
                                         <?php if ($item['text'] !== ''): ?><div class="small text-secondary-ink"><?= esc($item['text']) ?></div><?php endif; ?>
@@ -190,9 +190,9 @@ $ctaSecondaryRaw   = $h('home_cta_secondary_url');
 </section>
 
 <?php if ($showStats && $stats['courses'] > 0): ?>
-    <section class="pankh-statbar" aria-label="Catalog at a glance">
+    <section class="mgv-statbar" aria-label="Catalog at a glance">
         <div class="container">
-            <ul class="pankh-statbar__list list-unstyled mb-0">
+            <ul class="mgv-statbar__list list-unstyled mb-0">
                 <li><i class="bi bi-journal-bookmark" aria-hidden="true"></i><span><strong><?= esc(number_format($stats['courses'])) ?></strong> <?= $stats['courses'] === 1 ? 'course' : 'courses' ?></span></li>
                 <?php if ($stats['lessons'] > 0): ?>
                     <li><i class="bi bi-collection-play" aria-hidden="true"></i><span><strong><?= esc(number_format($stats['lessons'])) ?></strong> <?= $stats['lessons'] === 1 ? 'lesson' : 'lessons' ?></span></li>
@@ -209,12 +209,12 @@ $ctaSecondaryRaw   = $h('home_cta_secondary_url');
 <?php endif; ?>
 
 <?php if ($featured !== []): ?>
-    <section class="pankh-section" aria-labelledby="featured-heading">
+    <section class="mgv-section" aria-labelledby="featured-heading">
         <div class="container">
-            <div class="pankh-section-heading">
+            <div class="mgv-section-heading">
                 <div>
                     <?php if ($h('home_featured_eyebrow') !== ''): ?>
-                        <span class="pankh-section-eyebrow"><?= esc($h('home_featured_eyebrow')) ?></span>
+                        <span class="mgv-section-eyebrow"><?= esc($h('home_featured_eyebrow')) ?></span>
                     <?php endif; ?>
                     <h2 id="featured-heading"><?= esc($h('home_featured_title', 'Featured courses')) ?></h2>
                     <?php if ($h('home_featured_subtitle') !== ''): ?>
@@ -235,12 +235,12 @@ $ctaSecondaryRaw   = $h('home_cta_secondary_url');
 <?php endif; ?>
 
 <?php if ($recent !== []): ?>
-    <section class="pankh-section<?= $featured !== [] ? ' pankh-band' : '' ?>" aria-labelledby="recent-heading">
+    <section class="mgv-section<?= $featured !== [] ? ' mgv-band' : '' ?>" aria-labelledby="recent-heading">
         <div class="container">
-            <div class="pankh-section-heading">
+            <div class="mgv-section-heading">
                 <div>
                     <?php if ($h('home_recent_eyebrow') !== ''): ?>
-                        <span class="pankh-section-eyebrow"><?= esc($h('home_recent_eyebrow')) ?></span>
+                        <span class="mgv-section-eyebrow"><?= esc($h('home_recent_eyebrow')) ?></span>
                     <?php endif; ?>
                     <h2 id="recent-heading"><?= esc($h('home_recent_title', 'Recently published')) ?></h2>
                     <?php if ($h('home_recent_subtitle') !== ''): ?>
@@ -261,7 +261,7 @@ $ctaSecondaryRaw   = $h('home_cta_secondary_url');
 <?php endif; ?>
 
 <?php if ($featured === [] && $recent === [] && (int) $stats['courses'] === 0): ?>
-    <section class="pankh-section">
+    <section class="mgv-section">
         <div class="container">
             <?= view('partials/empty_state', $catalogAvailable ? [
                 'icon'  => 'bi-journal-bookmark',
@@ -277,12 +277,12 @@ $ctaSecondaryRaw   = $h('home_cta_secondary_url');
 <?php endif; ?>
 
 <?php if ($showWhy && ($h('home_why_title') !== '' || $whyCards !== [])): ?>
-    <section class="pankh-section<?= ($featured !== [] && $recent === []) || ($featured === [] && $recent !== []) ? ' pankh-band' : '' ?>" aria-labelledby="why-heading">
+    <section class="mgv-section<?= ($featured !== [] && $recent === []) || ($featured === [] && $recent !== []) ? ' mgv-band' : '' ?>" aria-labelledby="why-heading">
         <div class="container">
-            <div class="pankh-section-heading pankh-section-heading--center">
+            <div class="mgv-section-heading mgv-section-heading--center">
                 <div>
                     <?php if ($h('home_why_eyebrow') !== ''): ?>
-                        <span class="pankh-section-eyebrow"><?= esc($h('home_why_eyebrow')) ?></span>
+                        <span class="mgv-section-eyebrow"><?= esc($h('home_why_eyebrow')) ?></span>
                     <?php endif; ?>
                     <?php if ($h('home_why_title') !== ''): ?>
                         <h2 id="why-heading"><?= esc($h('home_why_title')) ?></h2>
@@ -296,8 +296,8 @@ $ctaSecondaryRaw   = $h('home_cta_secondary_url');
                 <div class="row g-4">
                     <?php foreach ($whyCards as $card): ?>
                         <div class="col-md-6 col-lg-3">
-                            <div class="pankh-feature-card pankh-feature-card--center h-100">
-                                <span class="pankh-feature-icon"><i class="bi <?= esc($card['icon'], 'attr') ?>" aria-hidden="true"></i></span>
+                            <div class="mgv-feature-card mgv-feature-card--center h-100">
+                                <span class="mgv-feature-icon"><i class="bi <?= esc($card['icon'], 'attr') ?>" aria-hidden="true"></i></span>
                                 <?php if ($card['title'] !== ''): ?><h3><?= esc($card['title']) ?></h3><?php endif; ?>
                                 <?php if ($card['text'] !== ''): ?><p><?= esc($card['text']) ?></p><?php endif; ?>
                             </div>
@@ -310,12 +310,12 @@ $ctaSecondaryRaw   = $h('home_cta_secondary_url');
 <?php endif; ?>
 
 <?php if ($showHow && ($h('home_how_title') !== '' || $howSteps !== [])): ?>
-    <section class="pankh-section" aria-labelledby="how-heading">
+    <section class="mgv-section" aria-labelledby="how-heading">
         <div class="container">
-            <div class="pankh-section-heading pankh-section-heading--center">
+            <div class="mgv-section-heading mgv-section-heading--center">
                 <div>
                     <?php if ($h('home_how_eyebrow') !== ''): ?>
-                        <span class="pankh-section-eyebrow"><?= esc($h('home_how_eyebrow')) ?></span>
+                        <span class="mgv-section-eyebrow"><?= esc($h('home_how_eyebrow')) ?></span>
                     <?php endif; ?>
                     <?php if ($h('home_how_title') !== ''): ?>
                         <h2 id="how-heading"><?= esc($h('home_how_title')) ?></h2>
@@ -323,10 +323,10 @@ $ctaSecondaryRaw   = $h('home_cta_secondary_url');
                 </div>
             </div>
             <?php if ($howSteps !== []): ?>
-                <ol class="pankh-steps-grid list-unstyled">
+                <ol class="mgv-steps-grid list-unstyled">
                     <?php foreach ($howSteps as $idx => $step): ?>
                         <li>
-                            <span class="pankh-step-number"><?= $idx + 1 ?></span>
+                            <span class="mgv-step-number"><?= $idx + 1 ?></span>
                             <?php if ($step['title'] !== ''): ?><h3><?= esc($step['title']) ?></h3><?php endif; ?>
                             <?php if ($step['text'] !== ''): ?><p><?= esc($step['text']) ?></p><?php endif; ?>
                         </li>
@@ -340,13 +340,13 @@ $ctaSecondaryRaw   = $h('home_cta_secondary_url');
 <?php if ($showCta && ($h('home_cta_title') !== '' || $h('home_cta_text') !== '')): ?>
     <section class="pb-5">
         <div class="container">
-            <div class="pankh-cta">
+            <div class="mgv-cta">
                 <div>
                     <?php if ($h('home_cta_title') !== ''): ?>
                         <h2 class="h3 fw-bold mb-2"><?= esc($h('home_cta_title')) ?></h2>
                     <?php endif; ?>
                     <?php if ($h('home_cta_text') !== ''): ?>
-                        <p class="mb-0 pankh-cta__text"><?= esc($h('home_cta_text')) ?></p>
+                        <p class="mb-0 mgv-cta__text"><?= esc($h('home_cta_text')) ?></p>
                     <?php endif; ?>
                 </div>
                 <div class="d-flex flex-wrap gap-2 align-self-center">

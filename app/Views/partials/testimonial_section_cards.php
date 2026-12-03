@@ -9,7 +9,7 @@ $vertical = ($variant ?? 'vertical') === 'vertical';
 
 foreach ($items as $item): ?>
     <div class="col">
-        <article class="pankh-testimonial-card<?= $vertical ? ' pankh-testimonial-card--vertical' : '' ?> h-100 d-flex flex-column">
+        <article class="mgv-testimonial-card<?= $vertical ? ' mgv-testimonial-card--vertical' : '' ?> h-100 d-flex flex-column">
             <?= view('partials/testimonial_media', ['item' => $item], ['saveData' => false]) ?>
             <?= view('partials/testimonial_details', [
                 'item'          => $item,

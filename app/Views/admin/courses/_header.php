@@ -19,13 +19,13 @@ $statusUrl = url_to('admin.courses.status', $courseId);
     </a>
 </nav>
 
-<div class="pankh-page-header mb-3">
+<div class="mgv-page-header mb-3">
     <div class="min-w-0">
         <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
-            <h1 class="pankh-page-header__title mb-0 text-break"><?= esc($course['title']) ?></h1>
+            <h1 class="mgv-page-header__title mb-0 text-break"><?= esc($course['title']) ?></h1>
             <?= status_badge($course['status']) ?>
         </div>
-        <p class="pankh-page-header__subtitle font-monospace small"><?= esc($course['slug']) ?></p>
+        <p class="mgv-page-header__subtitle font-monospace small"><?= esc($course['slug']) ?></p>
     </div>
 
     <div class="d-flex flex-wrap align-items-center gap-2">
@@ -65,7 +65,7 @@ $statusUrl = url_to('admin.courses.status', $courseId);
     </div>
 </div>
 
-<ul class="nav nav-underline pankh-course-tabs mb-4">
+<ul class="nav nav-underline mgv-course-tabs mb-4">
     <?php foreach ($tabs as $key => $tab): ?>
         <li class="nav-item">
             <a class="nav-link<?= $courseTab === $key ? ' active' : '' ?>" href="<?= esc($tab['url'], 'attr') ?>"<?= $courseTab === $key ? ' aria-current="page"' : '' ?>>

@@ -4,7 +4,7 @@
  * Boots CodeIgniter far enough to run migrations and seeders.
  * The normal console boot always builds a CLI request, which throws on a web install.
  */
-final class PankhInstallBoot extends CodeIgniter\Boot
+final class MGVInstallBoot extends CodeIgniter\Boot
 {
     public static function bootForInstall(Config\Paths $paths): void
     {

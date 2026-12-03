@@ -35,11 +35,11 @@ $thumb        = $isEdit ? course_thumbnail_url($course['thumbnail'] ?? null) : n
 
     <div class="row g-4">
         <div class="col-xl-8">
-            <div class="pankh-card mb-4">
-                <div class="pankh-card__header">
+            <div class="mgv-card mb-4">
+                <div class="mgv-card__header">
                     <h2 class="h6 fw-semibold mb-0">Course details</h2>
                 </div>
-                <div class="pankh-card__body">
+                <div class="mgv-card__body">
                     <div class="mb-3">
                         <label for="field-title" class="form-label fw-medium">Title</label>
                         <input type="text" id="field-title" name="title" maxlength="200" required
@@ -73,17 +73,17 @@ $thumb        = $isEdit ? course_thumbnail_url($course['thumbnail'] ?? null) : n
                 </div>
             </div>
 
-            <div class="pankh-card">
-                <div class="pankh-card__header">
+            <div class="mgv-card">
+                <div class="mgv-card__header">
                     <h2 class="h6 fw-semibold mb-0">Access &amp; pricing</h2>
                 </div>
-                <div class="pankh-card__body">
+                <div class="mgv-card__body">
                     <fieldset class="mb-3">
                         <legend class="form-label fw-medium fs-6">Access</legend>
                         <div class="row g-2">
                             <div class="<?= $choiceCol ?>">
                                 <input type="radio" class="btn-check" name="access_type" id="access-free" value="free" x-model="access"<?= $access === 'free' ? ' checked' : '' ?>>
-                                <label class="pankh-choice w-100" for="access-free">
+                                <label class="mgv-choice w-100" for="access-free">
                                     <i class="bi bi-unlock" aria-hidden="true"></i>
                                     <span><strong class="d-block">Free</strong><span class="small text-muted-ink">Students enroll at no cost.</span></span>
                                 </label>
@@ -91,7 +91,7 @@ $thumb        = $isEdit ? course_thumbnail_url($course['thumbnail'] ?? null) : n
                             <?php if ($showPaid): ?>
                                 <div class="<?= $choiceCol ?>">
                                     <input type="radio" class="btn-check" name="access_type" id="access-paid" value="paid" x-model="access"<?= $access === 'paid' ? ' checked' : '' ?>>
-                                    <label class="pankh-choice w-100" for="access-paid">
+                                    <label class="mgv-choice w-100" for="access-paid">
                                         <i class="bi bi-credit-card" aria-hidden="true"></i>
                                         <span><strong class="d-block">Paid</strong><span class="small text-muted-ink">Built-in checkout.</span></span>
                                     </label>
@@ -100,7 +100,7 @@ $thumb        = $isEdit ? course_thumbnail_url($course['thumbnail'] ?? null) : n
                             <?php if ($showExternal): ?>
                                 <div class="<?= $choiceCol ?>">
                                     <input type="radio" class="btn-check" name="access_type" id="access-external" value="external" x-model="access"<?= $access === 'external' ? ' checked' : '' ?>>
-                                    <label class="pankh-choice w-100" for="access-external">
+                                    <label class="mgv-choice w-100" for="access-external">
                                         <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
                                         <span><strong class="d-block">External / Affiliate</strong><span class="small text-muted-ink">Payment or affiliate link.</span></span>
                                     </label>
@@ -164,19 +164,19 @@ $thumb        = $isEdit ? course_thumbnail_url($course['thumbnail'] ?? null) : n
         </div>
 
         <div class="col-xl-4">
-            <div class="pankh-card mb-4">
-                <div class="pankh-card__header">
+            <div class="mgv-card mb-4">
+                <div class="mgv-card__header">
                     <h2 class="h6 fw-semibold mb-0">Thumbnail</h2>
                 </div>
-                <div class="pankh-card__body" x-data="{ remove: false }">
+                <div class="mgv-card__body" x-data="{ remove: false }">
                     <?php if ($thumb !== null): ?>
-                        <img src="<?= esc($thumb, 'attr') ?>" alt="Current thumbnail" class="pankh-thumb-preview mb-3" :class="remove && 'opacity-25'">
+                        <img src="<?= esc($thumb, 'attr') ?>" alt="Current thumbnail" class="mgv-thumb-preview mb-3" :class="remove && 'opacity-25'">
                         <div class="form-check mb-3">
                             <input class="form-check-input" type="checkbox" id="field-remove_thumbnail" name="remove_thumbnail" value="1" x-model="remove">
                             <label class="form-check-label" for="field-remove_thumbnail">Remove current thumbnail</label>
                         </div>
                     <?php else: ?>
-                        <div class="pankh-thumb-placeholder mb-3" aria-hidden="true"><i class="bi bi-image"></i></div>
+                        <div class="mgv-thumb-placeholder mb-3" aria-hidden="true"><i class="bi bi-image"></i></div>
                     <?php endif; ?>
 
                     <label for="field-thumbnail" class="form-label fw-medium"><?= $thumb !== null ? 'Replace image' : 'Upload image' ?></label>
@@ -188,11 +188,11 @@ $thumb        = $isEdit ? course_thumbnail_url($course['thumbnail'] ?? null) : n
             </div>
 
             <?php if ($isEdit): ?>
-                <div class="pankh-card mb-4">
-                    <div class="pankh-card__header">
+                <div class="mgv-card mb-4">
+                    <div class="mgv-card__header">
                         <h2 class="h6 fw-semibold mb-0">Visibility</h2>
                     </div>
-                    <div class="pankh-card__body small">
+                    <div class="mgv-card__body small">
                         <p class="mb-2">Status: <?= status_badge($course['status']) ?></p>
                         <p class="mb-2 text-secondary-ink">
                             <?= esc(number_format((int) $publishedLessons)) ?> published <?= (int) $publishedLessons === 1 ? 'lesson' : 'lessons' ?>.
@@ -214,11 +214,11 @@ $thumb        = $isEdit ? course_thumbnail_url($course['thumbnail'] ?? null) : n
                 </div>
             <?php endif; ?>
 
-            <div class="pankh-card mb-4">
-                <div class="pankh-card__header">
+            <div class="mgv-card mb-4">
+                <div class="mgv-card__header">
                     <h2 class="h6 fw-semibold mb-0">Page sections</h2>
                 </div>
-                <div class="pankh-card__body">
+                <div class="mgv-card__body">
                     <input type="hidden" name="is_featured" value="0">
                     <div class="form-check form-switch">
                         <input class="form-check-input" type="checkbox" role="switch" id="field-is_featured" name="is_featured" value="1"
@@ -250,11 +250,11 @@ $thumb        = $isEdit ? course_thumbnail_url($course['thumbnail'] ?? null) : n
 </form>
 
 <?php if ($isEdit): ?>
-    <div class="pankh-card border-danger-subtle mt-4">
-        <div class="pankh-card__header">
+    <div class="mgv-card border-danger-subtle mt-4">
+        <div class="mgv-card__header">
             <h2 class="h6 fw-semibold mb-0 text-danger">Delete course</h2>
         </div>
-        <div class="pankh-card__body">
+        <div class="mgv-card__body">
             <?php if ($canDelete): ?>
                 <p class="small text-secondary-ink">
                     Permanently deletes this course, its sections, lessons, thumbnail, and PDF files. This cannot be undone.

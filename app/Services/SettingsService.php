@@ -8,7 +8,7 @@ use App\Models\SettingModel;
 use CodeIgniter\Database\BaseConnection;
 use Config\Database;
 use Config\Encryption;
-use Config\Pankh;
+use Config\MGV;
 use Config\Payments;
 use Config\Services;
 use RuntimeException;
@@ -122,7 +122,7 @@ class SettingsService
      */
     public static function defaults(): array
     {
-        $config = config(Pankh::class);
+        $config = config(MGV::class);
 
         $social = [];
 

@@ -188,18 +188,18 @@ final class AuthenticationTest extends FeatureTestCase
         $result->assertSessionMissing(AuthService::SESSION_USER_ID);
     }
 
-    public function testDashboardSidebarFooterIsPankhLms(): void
+    public function testDashboardSidebarFooterIsMGVLms(): void
     {
         $admin = $this->createUser(['email' => 'boss@example.com', 'role' => UserModel::ROLE_ADMIN]);
 
         $dashboard = $this->actingAs($admin)->get('/admin');
         $dashboard->assertOK();
         $html = (string) $dashboard->getBody();
-        $this->assertStringContainsString('pankh-sidebar__footer', $html);
+        $this->assertStringContainsString('mgv-sidebar__footer', $html);
         $this->assertStringContainsString('href="https://madhumaglobal.com"', $html);
         $this->assertStringContainsString('target="_blank"', $html);
         $this->assertMatchesRegularExpression(
-            '/Build with <a href="https:\/\/madhumaglobal.com"[^>]*>' . preg_quote(config(\Config\Pankh::class)->appName, '/') . '<\/a>/',
+            '/Build with <a href="https:\/\/madhumaglobal.com"[^>]*>' . preg_quote(config(\Config\MGV::class)->appName, '/') . '<\/a>/',
             $html
         );
         $this->assertStringNotContainsString('v0.1.0-dev', $html);

@@ -16,8 +16,8 @@ $lessonId = (int) $lesson['id'];
 
 <div class="row g-4">
     <div class="col-xl-8">
-        <div class="pankh-card">
-            <div class="pankh-card__body p-4">
+        <div class="mgv-card">
+            <div class="mgv-card__body p-4">
                 <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
                     <h2 class="h4 fw-bold mb-0 text-break"><?= esc($lesson['title']) ?></h2>
                     <?php if ((int) $lesson['is_preview'] === 1): ?>
@@ -54,22 +54,22 @@ $lessonId = (int) $lesson['id'];
     </div>
 
     <div class="col-xl-4">
-        <nav class="pankh-card" aria-label="Course curriculum">
-            <div class="pankh-card__header">
+        <nav class="mgv-card" aria-label="Course curriculum">
+            <div class="mgv-card__header">
                 <h3 class="h6 fw-semibold mb-0">Curriculum</h3>
             </div>
             <?php if ($outline === []): ?>
-                <div class="pankh-card__body small text-muted-ink">No published lessons yet.</div>
+                <div class="mgv-card__body small text-muted-ink">No published lessons yet.</div>
             <?php endif; ?>
             <?php foreach ($outline as $section): ?>
-                <div class="pankh-preview-section">
+                <div class="mgv-preview-section">
                     <div class="fw-semibold small mb-1"><?= esc($section['title']) ?></div>
                     <ul class="list-unstyled mb-0">
                         <?php foreach ($section['lessons'] as $item): ?>
                             <?php $current = (int) $item['id'] === $lessonId; ?>
                             <li>
                                 <a href="<?= url_to('admin.courses.preview.lesson', $courseId, (int) $item['id']) ?>"
-                                   class="pankh-outline-link<?= $current ? ' is-current' : '' ?>"<?= $current ? ' aria-current="page"' : '' ?>>
+                                   class="mgv-outline-link<?= $current ? ' is-current' : '' ?>"<?= $current ? ' aria-current="page"' : '' ?>>
                                     <i class="bi <?= lesson_type_icon($item['lesson_type']) ?>" aria-hidden="true"></i>
                                     <span class="text-break"><?= esc($item['title']) ?></span>
                                 </a>

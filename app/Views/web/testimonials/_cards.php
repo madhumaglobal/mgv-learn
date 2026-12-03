@@ -7,7 +7,7 @@
  */
 foreach ($items as $item): ?>
     <div class="col">
-        <article class="pankh-testimonial-card pankh-testimonial-card--vertical h-100 d-flex flex-column">
+        <article class="mgv-testimonial-card mgv-testimonial-card--vertical h-100 d-flex flex-column">
             <?= view('partials/testimonial_media', ['item' => $item], ['saveData' => false]) ?>
             <?= view('partials/testimonial_details', ['item' => $item, 'compact' => true, 'courseAsBadge' => true], ['saveData' => false]) ?>
         </article>

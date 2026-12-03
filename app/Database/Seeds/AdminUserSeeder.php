@@ -11,7 +11,7 @@ use RuntimeException;
  *
  * Security policy:
  * - Admin credentials are NEVER hardcoded for production.
- * - In `production`, `PANKH_ADMIN_EMAIL` and `PANKH_ADMIN_PASSWORD` (min 12 chars)
+ * - In `production`, `MGV_ADMIN_EMAIL` and `MGV_ADMIN_PASSWORD` (min 12 chars)
  *   must be supplied via environment variables or the seeder aborts.
  * - In `development` / `testing`, environment variables are still preferred;
  *   if omitted, local-only fallback values are used only outside production.
@@ -22,25 +22,25 @@ class AdminUserSeeder extends Seeder
     {
         $users = model(UserModel::class);
 
-        $name     = trim((string) env('PANKH_ADMIN_NAME', ''));
-        $email    = strtolower(trim((string) env('PANKH_ADMIN_EMAIL', '')));
-        $password = (string) env('PANKH_ADMIN_PASSWORD', '');
+        $name     = trim((string) env('MGV_ADMIN_NAME', ''));
+        $email    = strtolower(trim((string) env('MGV_ADMIN_EMAIL', '')));
+        $password = (string) env('MGV_ADMIN_PASSWORD', '');
 
         if (ENVIRONMENT === 'production') {
             if ($email === '' || $password === '') {
                 throw new RuntimeException(
-                    'Refusing to seed admin user in production without PANKH_ADMIN_EMAIL and PANKH_ADMIN_PASSWORD environment variables.'
+                    'Refusing to seed admin user in production without MGV_ADMIN_EMAIL and MGV_ADMIN_PASSWORD environment variables.'
                 );
             }
 
             if (strlen($password) < 12 || preg_match('/^(?=.*[A-Za-z])(?=.*\d).+$/', $password) !== 1) {
                 throw new RuntimeException(
-                    'PANKH_ADMIN_PASSWORD must be at least 12 characters and include at least one letter and one number in production.'
+                    'MGV_ADMIN_PASSWORD must be at least 12 characters and include at least one letter and one number in production.'
                 );
             }
         } else {
-            $name     = $name !== '' ? $name : 'Pankh Administrator';
-            $email    = $email !== '' ? $email : 'admin@pankhlms.local';
+            $name     = $name !== '' ? $name : 'MGV Administrator';
+            $email    = $email !== '' ? $email : 'admin@mgvlms.local';
             $password = $password !== '' ? $password : 'ChangeMe!Dev123';
         }
 

@@ -30,10 +30,10 @@ $canRetry    = in_array($outcome, ['pending', 'failed'], true) && $order['order_
 
 <div class="row g-3 g-lg-4">
     <div class="col-lg-7">
-        <div class="pankh-card mb-4">
-            <div class="pankh-card__body text-center py-4" data-testid="order-outcome" data-outcome="<?= esc($outcome, 'attr') ?>">
+        <div class="mgv-card mb-4">
+            <div class="mgv-card__body text-center py-4" data-testid="order-outcome" data-outcome="<?= esc($outcome, 'attr') ?>">
                 <?php if ($outcome === 'paid'): ?>
-                    <div class="pankh-checkout__icon text-bg-success mb-3" aria-hidden="true"><i class="bi bi-check-lg"></i></div>
+                    <div class="mgv-checkout__icon text-bg-success mb-3" aria-hidden="true"><i class="bi bi-check-lg"></i></div>
                     <h2 class="h5 fw-bold mb-1">You are enrolled!</h2>
                     <p class="text-secondary-ink mb-4">Your payment of <?= esc($amountLabel) ?> was confirmed.</p>
                     <?php if ($course !== null): ?>
@@ -45,7 +45,7 @@ $canRetry    = in_array($outcome, ['pending', 'failed'], true) && $order['order_
                     <?php endif; ?>
 
                 <?php elseif ($outcome === 'failed'): ?>
-                    <div class="pankh-checkout__icon text-bg-danger mb-3" aria-hidden="true"><i class="bi bi-x-lg"></i></div>
+                    <div class="mgv-checkout__icon text-bg-danger mb-3" aria-hidden="true"><i class="bi bi-x-lg"></i></div>
                     <h2 class="h5 fw-bold mb-1">Your payment did not go through</h2>
                     <p class="text-secondary-ink mb-4">
                         <?= $failureReason !== null ? esc($failureReason) . ' ' : '' ?>No access was granted. If money was deducted, the bank returns it automatically.
@@ -55,12 +55,12 @@ $canRetry    = in_array($outcome, ['pending', 'failed'], true) && $order['order_
                     <?php endif; ?>
 
                 <?php elseif ($outcome === 'refunded'): ?>
-                    <div class="pankh-checkout__icon text-bg-secondary mb-3" aria-hidden="true"><i class="bi bi-arrow-counterclockwise"></i></div>
+                    <div class="mgv-checkout__icon text-bg-secondary mb-3" aria-hidden="true"><i class="bi bi-arrow-counterclockwise"></i></div>
                     <h2 class="h5 fw-bold mb-1">This order was refunded</h2>
                     <p class="text-secondary-ink mb-0">Contact us if you have questions about this order.</p>
 
                 <?php else: ?>
-                    <div class="pankh-checkout__icon text-bg-warning mb-3" aria-hidden="true"><i class="bi bi-hourglass-split"></i></div>
+                    <div class="mgv-checkout__icon text-bg-warning mb-3" aria-hidden="true"><i class="bi bi-hourglass-split"></i></div>
                     <?php if ($hasAttempts): ?>
                         <h2 class="h5 fw-bold mb-1">We are confirming your payment</h2>
                         <p class="text-secondary-ink mb-4">
@@ -94,11 +94,11 @@ $canRetry    = in_array($outcome, ['pending', 'failed'], true) && $order['order_
     </div>
 
     <div class="col-lg-5">
-        <div class="pankh-card">
-            <div class="pankh-card__header">
+        <div class="mgv-card">
+            <div class="mgv-card__header">
                 <h2 class="h6 fw-semibold mb-0">Order details</h2>
             </div>
-            <div class="pankh-card__body">
+            <div class="mgv-card__body">
                 <dl class="row small mb-0">
                     <dt class="col-5 text-muted-ink fw-medium">Order</dt>
                     <dd class="col-7 font-monospace text-break"><?= esc($order['order_number']) ?></dd>

@@ -1,7 +1,7 @@
 <?php
 
 use App\Libraries\VideoEmbed;
-use App\Validation\PankhRules;
+use App\Validation\MGVRules;
 use CodeIgniter\Test\CIUnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -75,7 +75,7 @@ final class VideoEmbedTest extends CIUnitTestCase
 
     public function testValidationRuleExplainsRejection(): void
     {
-        $rules = new PankhRules();
+        $rules = new MGVRules();
         $error = null;
 
         $this->assertTrue($rules->supported_video_url(''));

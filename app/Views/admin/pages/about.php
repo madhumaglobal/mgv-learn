@@ -31,11 +31,11 @@ $viewBtn = '<a href="' . url_to('web.about') . '" target="_blank" rel="noopener 
             <?= csrf_field() ?>
 
             <!-- Header & Story -->
-            <section id="about-story" class="pankh-card mb-4">
-                <div class="pankh-card__header">
+            <section id="about-story" class="mgv-card mb-4">
+                <div class="mgv-card__header">
                     <h2 class="h6 fw-semibold mb-0"><i class="bi bi-info-circle me-2 text-primary" aria-hidden="true"></i>Header &amp; story</h2>
                 </div>
-                <div class="pankh-card__body">
+                <div class="mgv-card__body">
                     <div class="row g-3">
                         <div class="col-md-4">
                             <label for="field-about_hero_eyebrow" class="form-label fw-medium">Eyebrow badge <span class="text-muted-ink fw-normal">(optional)</span></label>
@@ -115,7 +115,7 @@ $viewBtn = '<a href="' . url_to('web.about') . '" target="_blank" rel="noopener 
                                     </div>
                                 </div>
 
-                                <div class="pankh-cropper-stage mb-2">
+                                <div class="mgv-cropper-stage mb-2">
                                     <img id="about-cropper-img" src="" alt="Crop preview">
                                 </div>
 
@@ -175,8 +175,8 @@ $viewBtn = '<a href="' . url_to('web.about') . '" target="_blank" rel="noopener 
             </section>
 
             <!-- Sidebar Card -->
-            <section id="about-sidebar" class="pankh-card mb-4">
-                <div class="pankh-card__header d-flex align-items-center justify-content-between gap-2">
+            <section id="about-sidebar" class="mgv-card mb-4">
+                <div class="mgv-card__header d-flex align-items-center justify-content-between gap-2">
                     <h2 class="h6 fw-semibold mb-0"><i class="bi bi-layout-sidebar-reverse me-2 text-primary" aria-hidden="true"></i>Sidebar highlights card</h2>
                     <div class="form-check form-switch mb-0">
                         <input type="hidden" name="about_show_sidebar" value="0">
@@ -184,7 +184,7 @@ $viewBtn = '<a href="' . url_to('web.about') . '" target="_blank" rel="noopener 
                         <label class="form-check-label small fw-medium" for="field-about_show_sidebar">Show sidebar</label>
                     </div>
                 </div>
-                <div class="pankh-card__body">
+                <div class="mgv-card__body">
                     <div class="mb-3">
                         <label for="field-about_sidebar_title" class="form-label fw-medium">Sidebar heading</label>
                         <input type="text" id="field-about_sidebar_title" name="about_sidebar_title" maxlength="100"
@@ -219,8 +219,8 @@ $viewBtn = '<a href="' . url_to('web.about') . '" target="_blank" rel="noopener 
             </section>
 
             <!-- Mission & Vision -->
-            <section id="about-mission" class="pankh-card mb-4">
-                <div class="pankh-card__header d-flex align-items-center justify-content-between gap-2">
+            <section id="about-mission" class="mgv-card mb-4">
+                <div class="mgv-card__header d-flex align-items-center justify-content-between gap-2">
                     <h2 class="h6 fw-semibold mb-0"><i class="bi bi-compass me-2 text-primary" aria-hidden="true"></i>Mission &amp; vision</h2>
                     <div class="form-check form-switch mb-0">
                         <input type="hidden" name="about_show_mission" value="0">
@@ -228,7 +228,7 @@ $viewBtn = '<a href="' . url_to('web.about') . '" target="_blank" rel="noopener 
                         <label class="form-check-label small fw-medium" for="field-about_show_mission">Show section</label>
                     </div>
                 </div>
-                <div class="pankh-card__body">
+                <div class="mgv-card__body">
                     <div class="row g-3 mb-4">
                         <div class="col-md-4">
                             <label for="field-about_mission_eyebrow" class="form-label fw-medium">Eyebrow</label>
@@ -276,8 +276,8 @@ $viewBtn = '<a href="' . url_to('web.about') . '" target="_blank" rel="noopener 
             </section>
 
             <!-- Core Principles / Values -->
-            <section id="about-values" class="pankh-card mb-4">
-                <div class="pankh-card__header d-flex align-items-center justify-content-between gap-2">
+            <section id="about-values" class="mgv-card mb-4">
+                <div class="mgv-card__header d-flex align-items-center justify-content-between gap-2">
                     <h2 class="h6 fw-semibold mb-0"><i class="bi bi-award me-2 text-primary" aria-hidden="true"></i>Core principles</h2>
                     <div class="form-check form-switch mb-0">
                         <input type="hidden" name="about_show_values" value="0">
@@ -285,7 +285,7 @@ $viewBtn = '<a href="' . url_to('web.about') . '" target="_blank" rel="noopener 
                         <label class="form-check-label small fw-medium" for="field-about_show_values">Show section</label>
                     </div>
                 </div>
-                <div class="pankh-card__body">
+                <div class="mgv-card__body">
                     <div class="row g-3 mb-4">
                         <div class="col-md-4">
                             <label for="field-about_values_eyebrow" class="form-label fw-medium">Eyebrow</label>
@@ -328,8 +328,8 @@ $viewBtn = '<a href="' . url_to('web.about') . '" target="_blank" rel="noopener 
             </section>
 
             <!-- Bottom CTA Banner -->
-            <section id="about-cta" class="pankh-card mb-4">
-                <div class="pankh-card__header d-flex align-items-center justify-content-between gap-2">
+            <section id="about-cta" class="mgv-card mb-4">
+                <div class="mgv-card__header d-flex align-items-center justify-content-between gap-2">
                     <h2 class="h6 fw-semibold mb-0"><i class="bi bi-megaphone me-2 text-primary" aria-hidden="true"></i>Bottom call-to-action banner</h2>
                     <div class="form-check form-switch mb-0">
                         <input type="hidden" name="about_show_cta" value="0">
@@ -337,7 +337,7 @@ $viewBtn = '<a href="' . url_to('web.about') . '" target="_blank" rel="noopener 
                         <label class="form-check-label small fw-medium" for="field-about_show_cta">Show section</label>
                     </div>
                 </div>
-                <div class="pankh-card__body">
+                <div class="mgv-card__body">
                     <div class="row g-3">
                         <div class="col-md-5">
                             <label for="field-about_cta_title" class="form-label fw-medium">Heading</label>
@@ -379,8 +379,8 @@ $viewBtn = '<a href="' . url_to('web.about') . '" target="_blank" rel="noopener 
                 </div>
             </section>
 
-            <section class="pankh-card mb-4">
-                <div class="pankh-card__header d-flex align-items-center justify-content-between gap-2">
+            <section class="mgv-card mb-4">
+                <div class="mgv-card__header d-flex align-items-center justify-content-between gap-2">
                     <h2 class="h6 fw-semibold mb-0"><i class="bi bi-chat-quote me-2 text-primary" aria-hidden="true"></i>Testimonials section</h2>
                     <div class="form-check form-switch mb-0">
                         <input type="hidden" name="about_show_testimonials" value="0">
@@ -388,7 +388,7 @@ $viewBtn = '<a href="' . url_to('web.about') . '" target="_blank" rel="noopener 
                         <label class="form-check-label small fw-medium" for="field-about_show_testimonials">Show on About page</label>
                     </div>
                 </div>
-                <div class="pankh-card__body small text-secondary-ink">
+                <div class="mgv-card__body small text-secondary-ink">
                     Toggle off to hide the before-footer testimonials section on the About page.
                 </div>
             </section>

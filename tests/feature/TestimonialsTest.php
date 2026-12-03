@@ -114,18 +114,18 @@ final class TestimonialsTest extends FeatureTestCase
             $page->assertOK();
 
             $html = (string) $page->response()->getBody();
-            $this->assertStringContainsString('pankh-testimonials-section', $html, "Missing testimonials section on {$path}");
+            $this->assertStringContainsString('mgv-testimonials-section', $html, "Missing testimonials section on {$path}");
             $this->assertStringContainsString('Priya Sharma', $html);
             $this->assertStringContainsString('Rohan Verma', $html);
             $this->assertStringContainsString('Ananya Patel', $html);
-            $this->assertStringContainsString('pankh-testimonial-card__media--horizontal', $html);
-            $this->assertStringContainsString('pankh-testimonial-card__media--vertical', $html);
+            $this->assertStringContainsString('mgv-testimonial-card__media--horizontal', $html);
+            $this->assertStringContainsString('mgv-testimonial-card__media--vertical', $html);
             $this->assertStringContainsString(esc('https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0', 'attr'), $html);
             $this->assertStringContainsString(esc('https://www.youtube-nocookie.com/embed/abcdefghijk?rel=0', 'attr'), $html);
             $this->assertStringContainsString('referrerpolicy="strict-origin-when-cross-origin"', $html);
             $this->assertStringNotContainsString('Hidden Draft User', $html);
 
-            $sectionPos = strpos($html, 'pankh-testimonials-section');
+            $sectionPos = strpos($html, 'mgv-testimonials-section');
             $footerPos  = strpos($html, '<footer');
             $this->assertIsInt($sectionPos);
             $this->assertIsInt($footerPos);
@@ -264,7 +264,7 @@ final class TestimonialsTest extends FeatureTestCase
             $page = $this->withSession([])->get($hiddenPath);
             $page->assertOK();
             $this->assertStringNotContainsString(
-                'pankh-testimonials-section',
+                'mgv-testimonials-section',
                 (string) $page->response()->getBody(),
                 "Testimonials should be hidden on {$hiddenPath}"
             );
@@ -273,7 +273,7 @@ final class TestimonialsTest extends FeatureTestCase
         // The course with show_testimonials = 1 must still display testimonials
         $shownCoursePage = $this->withSession([])->get('/courses/' . $courseShown['slug']);
         $shownCoursePage->assertOK();
-        $this->assertStringContainsString('pankh-testimonials-section', (string) $shownCoursePage->response()->getBody());
+        $this->assertStringContainsString('mgv-testimonials-section', (string) $shownCoursePage->response()->getBody());
         $this->assertStringContainsString('Meera Nair', (string) $shownCoursePage->response()->getBody());
 
         // Toggle the hidden course back ON via the admin course update form
@@ -287,7 +287,7 @@ final class TestimonialsTest extends FeatureTestCase
 
         $nowShown = $this->withSession([])->get('/courses/' . $courseHidden['slug']);
         $nowShown->assertOK();
-        $this->assertStringContainsString('pankh-testimonials-section', (string) $nowShown->response()->getBody());
+        $this->assertStringContainsString('mgv-testimonials-section', (string) $nowShown->response()->getBody());
     }
 
     public function testAdminCanUpdateTestimonialsSectionHeadingAndText(): void
@@ -430,7 +430,7 @@ final class TestimonialsTest extends FeatureTestCase
         $this->assertStringNotContainsString('Draft Learner', $html);
         $this->assertStringContainsString('data-has-more="1"', $html);
         $this->assertStringContainsString('data-next-page="2"', $html);
-        $this->assertStringNotContainsString('pankh-testimonials-section', $html);
+        $this->assertStringNotContainsString('mgv-testimonials-section', $html);
 
         // Infinite scroll feed page 2 returns items 11 & 12 and hasMore = false
         $feed = $this->withSession([])->get('/testimonials/feed?page=2');
@@ -495,7 +495,7 @@ final class TestimonialsTest extends FeatureTestCase
             $this->assertStringNotContainsString('Home Story ' . ($pageSize + 1), $html, $path);
             $this->assertStringNotContainsString('Home Story ' . ($pageSize + 2), $html, $path);
             $this->assertStringNotContainsString('Hidden Home Draft', $html, $path);
-            $this->assertStringContainsString('id="pankh-testimonials-load-more"', $html, $path);
+            $this->assertStringContainsString('id="mgv-testimonials-load-more"', $html, $path);
             $this->assertStringContainsString('Load more', $html, $path);
             $this->assertStringContainsString('testimonials&#x2F;home-feed', $html, $path);
         }
@@ -509,7 +509,7 @@ final class TestimonialsTest extends FeatureTestCase
         $this->assertFalse($payload['hasMore']);
         $this->assertSame(3, $payload['nextPage']);
         $this->assertStringContainsString('Home Story ' . ($pageSize + 1), $payload['horizontalHtml']);
-        $this->assertStringContainsString('pankh-testimonial-card__media--horizontal', $payload['horizontalHtml']);
+        $this->assertStringContainsString('mgv-testimonial-card__media--horizontal', $payload['horizontalHtml']);
         $this->assertStringContainsString('loading="lazy"', $payload['horizontalHtml']);
         $this->assertStringContainsString('Home Story ' . ($pageSize + 2), $payload['verticalHtml']);
         $this->assertStringNotContainsString('Hidden Home Draft', $payload['verticalHtml'] . $payload['horizontalHtml']);
@@ -547,7 +547,7 @@ final class TestimonialsTest extends FeatureTestCase
             $html = (string) $page->response()->getBody();
             $this->assertStringContainsString('data-load-mode="scroll"', $html, $path);
             $this->assertStringContainsString('testimonials-sentinel', $html, $path);
-            $this->assertStringNotContainsString('id="pankh-testimonials-load-more"', $html, $path);
+            $this->assertStringNotContainsString('id="mgv-testimonials-load-more"', $html, $path);
             $this->assertStringNotContainsString('id="testimonials-load-more"', $html, $path);
         }
 
@@ -562,7 +562,7 @@ final class TestimonialsTest extends FeatureTestCase
             $html = (string) $page->response()->getBody();
             $this->assertStringContainsString('data-load-mode="button"', $html, $path);
             $this->assertStringContainsString('Load more', $html, $path);
-            $this->assertStringNotContainsString('id="pankh-testimonials-sentinel"', $html, $path);
+            $this->assertStringNotContainsString('id="mgv-testimonials-sentinel"', $html, $path);
             $this->assertStringNotContainsString('id="testimonials-sentinel"', $html, $path);
         }
     }
@@ -654,7 +654,7 @@ final class TestimonialsTest extends FeatureTestCase
             $home->assertOK();
             $homeHtml = (string) $home->response()->getBody();
             $this->assertStringContainsString((string) $imageRow['image'], $homeHtml);
-            $this->assertStringNotContainsString('pankh-testimonial-card__body', $homeHtml);
+            $this->assertStringNotContainsString('mgv-testimonial-card__body', $homeHtml);
 
             $video = $this->actingAs($this->admin)->post('/admin/testimonials', [
                 'media_type'        => TestimonialModel::MEDIA_VIDEO,

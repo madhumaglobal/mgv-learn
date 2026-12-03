@@ -42,8 +42,8 @@ $types    = [
 
     <div class="row g-4">
         <div class="col-xl-8">
-            <div class="pankh-card">
-                <div class="pankh-card__body">
+            <div class="mgv-card">
+                <div class="mgv-card__body">
                     <div class="mb-4">
                         <label for="field-title" class="form-label fw-medium">Lesson title</label>
                         <input type="text" id="field-title" name="title" maxlength="200" required
@@ -57,7 +57,7 @@ $types    = [
                             <?php foreach ($types as $key => $meta): ?>
                                 <div class="col-sm-4">
                                     <input type="radio" class="btn-check" name="lesson_type" id="type-<?= $key ?>" value="<?= $key ?>" x-model="type"<?= $type === $key ? ' checked' : '' ?>>
-                                    <label class="pankh-choice w-100" for="type-<?= $key ?>">
+                                    <label class="mgv-choice w-100" for="type-<?= $key ?>">
                                         <i class="bi <?= $meta['icon'] ?>" aria-hidden="true"></i>
                                         <span><strong class="d-block"><?= esc($meta['label']) ?></strong><span class="small text-muted-ink"><?= esc($meta['hint']) ?></span></span>
                                     </label>
@@ -104,8 +104,8 @@ $types    = [
         </div>
 
         <div class="col-xl-4">
-            <div class="pankh-card mb-4">
-                <div class="pankh-card__body">
+            <div class="mgv-card mb-4">
+                <div class="mgv-card__body">
                     <div class="mb-3">
                         <label for="field-section_id" class="form-label fw-medium">Section</label>
                         <select id="field-section_id" name="section_id" class="form-select<?= invalid_class('section_id') ?>">

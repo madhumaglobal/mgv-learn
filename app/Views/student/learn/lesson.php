@@ -19,7 +19,7 @@ $duration = format_duration($lesson['duration']);
 ?>
 
 <?= $this->section('outline') ?>
-<div class="pankh-learn__outline-head">
+<div class="mgv-learn__outline-head">
     <div>
         <div class="fw-semibold">Course content</div>
         <div class="small text-muted-ink"><?= esc((string) $progress['completed']) ?> of <?= esc((string) $progress['total']) ?> completed</div>
@@ -28,14 +28,14 @@ $duration = format_duration($lesson['duration']);
         <i class="bi bi-x-lg" aria-hidden="true"></i>
     </button>
 </div>
-<nav class="pankh-learn__outline-body">
+<nav class="mgv-learn__outline-body">
     <?php foreach ($outline as $index => $item): ?>
         <?php
         $sectionIds  = array_map('intval', array_column($item['lessons'], 'id'));
         $sectionDone = count(array_intersect($sectionIds, $progress['completedIds']));
         ?>
-        <div class="pankh-learn__section">
-            <div class="pankh-learn__section-title">
+        <div class="mgv-learn__section">
+            <div class="mgv-learn__section-title">
                 <span><?= esc($item['title']) ?></span>
                 <span class="small text-muted-ink fw-normal text-nowrap"><?= esc((string) $sectionDone) ?>/<?= esc((string) count($sectionIds)) ?></span>
             </div>
@@ -47,7 +47,7 @@ $duration = format_duration($lesson['duration']);
                     $done    = in_array($entryId, $progress['completedIds'], true);
                     ?>
                     <li>
-                        <a href="<?= url_to('student.learn.lesson', $slug, $entryId) ?>" class="pankh-learn__lesson<?= $current ? ' is-current' : '' ?>"<?= $current ? ' aria-current="page"' : '' ?>>
+                        <a href="<?= url_to('student.learn.lesson', $slug, $entryId) ?>" class="mgv-learn__lesson<?= $current ? ' is-current' : '' ?>"<?= $current ? ' aria-current="page"' : '' ?>>
                             <i class="bi <?= $done ? 'bi-check-circle-fill text-success' : 'bi-circle text-muted-ink' ?>" aria-hidden="true"></i>
                             <span class="flex-grow-1 min-w-0">
                                 <span class="d-block text-break"><?= esc($entry['title']) ?></span>
@@ -66,7 +66,7 @@ $duration = format_duration($lesson['duration']);
 <?= $this->endSection() ?>
 
 <?= $this->section('content') ?>
-<article class="pankh-learn__article">
+<article class="mgv-learn__article">
     <div class="small text-muted-ink mb-2">
         <?php if ($section !== null): ?><?= esc($section['title']) ?> · <?php endif; ?>Lesson <?= esc((string) $position) ?> of <?= esc((string) $lessonTotal) ?>
     </div>
@@ -79,7 +79,7 @@ $duration = format_duration($lesson['duration']);
 
     <?= view('partials/lesson_content', ['lesson' => $lesson, 'video' => $video, 'fileUrl' => $fileUrl, 'canDownload' => true], ['saveData' => false]) ?>
 
-    <div class="pankh-learn__complete">
+    <div class="mgv-learn__complete">
         <?php if ($isCompleted): ?>
             <div class="d-flex align-items-center gap-2">
                 <i class="bi bi-check-circle-fill text-success fs-4" aria-hidden="true"></i>
@@ -111,9 +111,9 @@ $duration = format_duration($lesson['duration']);
         <?php endif; ?>
     </div>
 
-    <nav class="pankh-learn__pager" aria-label="Lesson navigation">
+    <nav class="mgv-learn__pager" aria-label="Lesson navigation">
         <?php if ($previous !== null): ?>
-            <a href="<?= url_to('student.learn.lesson', $slug, (int) $previous['id']) ?>" class="pankh-learn__pager-link">
+            <a href="<?= url_to('student.learn.lesson', $slug, (int) $previous['id']) ?>" class="mgv-learn__pager-link">
                 <span class="small text-muted-ink"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Previous</span>
                 <span class="text-truncate"><?= esc($previous['title']) ?></span>
             </a>
@@ -121,7 +121,7 @@ $duration = format_duration($lesson['duration']);
             <span></span>
         <?php endif; ?>
         <?php if ($next !== null): ?>
-            <a href="<?= url_to('student.learn.lesson', $slug, (int) $next['id']) ?>" class="pankh-learn__pager-link text-end">
+            <a href="<?= url_to('student.learn.lesson', $slug, (int) $next['id']) ?>" class="mgv-learn__pager-link text-end">
                 <span class="small text-muted-ink">Next<i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></span>
                 <span class="text-truncate"><?= esc($next['title']) ?></span>
             </a>

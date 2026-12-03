@@ -16,19 +16,19 @@ $mailto  = 'mailto:' . $enquiry['email'] . '?' . http_build_query(['subject' => 
 
 <div class="row g-4">
     <div class="col-lg-8">
-        <div class="pankh-card">
-            <div class="pankh-card__header d-flex flex-wrap justify-content-between gap-2">
+        <div class="mgv-card">
+            <div class="mgv-card__header d-flex flex-wrap justify-content-between gap-2">
                 <div>
                     <div class="fw-semibold"><?= esc($enquiry['name']) ?></div>
                     <a href="<?= esc($mailto, 'attr') ?>" class="small"><?= esc($enquiry['email']) ?></a>
                 </div>
                 <div class="small text-muted-ink text-md-end"><?= esc(format_datetime($enquiry['created_at'])) ?></div>
             </div>
-            <div class="pankh-card__body">
+            <div class="mgv-card__body">
                 <h2 class="h6 fw-bold"><?= esc($enquiry['subject'] !== '' ? $enquiry['subject'] : '(no subject)') ?></h2>
                 <div class="text-break"><?= format_paragraphs((string) $enquiry['message']) ?></div>
             </div>
-            <div class="pankh-card__header border-top border-bottom-0 d-flex flex-wrap justify-content-between gap-2">
+            <div class="mgv-card__header border-top border-bottom-0 d-flex flex-wrap justify-content-between gap-2">
                 <div class="d-flex gap-2">
                     <form method="post" action="<?= url_to('admin.enquiries.read', (int) $enquiry['id']) ?>">
                         <?= csrf_field() ?>
@@ -45,8 +45,8 @@ $mailto  = 'mailto:' . $enquiry['email'] . '?' . http_build_query(['subject' => 
     </div>
 
     <div class="col-lg-4">
-        <div class="pankh-card">
-            <div class="pankh-card__body">
+        <div class="mgv-card">
+            <div class="mgv-card__body">
                 <h2 class="h6 fw-bold mb-3">Details</h2>
                 <dl class="small mb-0">
                     <dt>Status</dt>

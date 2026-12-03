@@ -42,7 +42,7 @@ final class SettingsModuleTest extends FeatureTestCase
     {
         $settings = service('siteSettings');
 
-        $this->assertSame('Pankh LMS', $settings->get('site_name'));
+        $this->assertSame('MGV Learn', $settings->get('site_name'));
         $this->assertSame('USD', $settings->get('default_currency'));
         $this->assertSame('', $settings->currencySymbol());
         $this->assertSame(SettingsService::DEFAULT_BRAND_COLOR, $settings->brandColor());
@@ -58,7 +58,7 @@ final class SettingsModuleTest extends FeatureTestCase
 
         $home = $this->get('/');
         $home->assertOK();
-        $home->assertSee('Pankh LMS');
+        $home->assertSee('MGV Learn');
         $home->assertDontSee('rel="icon"');
     }
 
@@ -91,8 +91,8 @@ final class SettingsModuleTest extends FeatureTestCase
 
         $home = $this->get('/');
         $home->assertOK();
-        $home->assertSee('--pankh-primary:#059669');
-        $home->assertSee('--pankh-secondary:#1e293b');
+        $home->assertSee('--mgv-primary:#059669');
+        $home->assertSee('--mgv-secondary:#1e293b');
         $home->assertSee('+91 98765 43210');
         $home->assertSee('Nimbus &lt;b&gt;Academy&lt;/b&gt;');
         $home->assertDontSee('<b>Academy</b>');
@@ -106,10 +106,10 @@ final class SettingsModuleTest extends FeatureTestCase
     public function testWhatsappButtonShowsInFooterOnlyWhenConfigured(): void
     {
         $this->withSession([]);
-        $this->get('/')->assertDontSee('pankh-whatsapp-fab');
+        $this->get('/')->assertDontSee('mgv-whatsapp-fab');
 
         $this->actingAs($this->admin)->post('/admin/settings', [
-            'site_name'            => 'Pankh LMS',
+            'site_name'            => 'MGV Learn',
             'whatsapp_number'      => '+91 98765 43210',
             'whatsapp_message'     => 'Hi, I need help',
             'default_currency'     => 'USD',
@@ -119,11 +119,11 @@ final class SettingsModuleTest extends FeatureTestCase
 
         $this->withSession([]);
         $home = $this->get('/');
-        $home->assertSee('pankh-whatsapp-fab');
+        $home->assertSee('mgv-whatsapp-fab');
         $home->assertSee('https://wa.me/919876543210?text=Hi%2C%20I%20need%20help');
 
         $this->actingAs($this->admin)->post('/admin/settings', [
-            'site_name'            => 'Pankh LMS',
+            'site_name'            => 'MGV Learn',
             'whatsapp_number'      => '',
             'default_currency'     => 'USD',
             'tax_display'          => 'none',
@@ -131,34 +131,34 @@ final class SettingsModuleTest extends FeatureTestCase
         ])->assertSessionHas('success', 'Settings saved.');
 
         $this->withSession([]);
-        $this->get('/')->assertDontSee('pankh-whatsapp-fab');
+        $this->get('/')->assertDontSee('mgv-whatsapp-fab');
     }
 
     public function testSocialLinksAppearInFooterOnlyForConfiguredHttpProfiles(): void
     {
         $this->withSession([]);
-        $this->assertStringNotContainsString('pankh-social', $this->get('/')->getBody());
+        $this->assertStringNotContainsString('mgv-social', $this->get('/')->getBody());
 
         $base = [
-            'site_name'            => 'Pankh LMS',
+            'site_name'            => 'MGV Learn',
             'default_currency'     => 'USD',
             'tax_display'          => 'none',
             'registration_enabled' => '1',
         ];
 
         $this->actingAs($this->admin)->post('/admin/settings', $base + [
-            'social_youtube'  => 'https://youtube.com/@pankh',
-            'social_x'        => 'https://x.com/pankh',
-            'social_telegram' => 'https://t.me/pankh',
+            'social_youtube'  => 'https://youtube.com/@mgv',
+            'social_x'        => 'https://x.com/mgv',
+            'social_telegram' => 'https://t.me/mgv',
             'whatsapp_number' => '+91 98765 43210',
         ])->assertSessionHas('success', 'Settings saved.');
 
         $this->withSession([]);
         $body = html_entity_decode($this->get('/')->getBody(), ENT_QUOTES);
 
-        $this->assertStringContainsString('href="https://youtube.com/@pankh"', $body);
-        $this->assertStringContainsString('href="https://x.com/pankh"', $body);
-        $this->assertStringContainsString('href="https://t.me/pankh"', $body);
+        $this->assertStringContainsString('href="https://youtube.com/@mgv"', $body);
+        $this->assertStringContainsString('href="https://x.com/mgv"', $body);
+        $this->assertStringContainsString('href="https://t.me/mgv"', $body);
         $this->assertStringContainsString('href="https://wa.me/919876543210"', $body);
         $this->assertStringContainsString('aria-label="Telegram"', $body);
         $this->assertStringNotContainsString('aria-label="Facebook"', $body);
@@ -173,7 +173,7 @@ final class SettingsModuleTest extends FeatureTestCase
     public function testCurrencySymbolAndTaxDisplayNoteAppearWithoutTaxCalculation(): void
     {
         $this->actingAs($this->admin)->post('/admin/settings', [
-            'site_name'            => 'Pankh LMS',
+            'site_name'            => 'MGV Learn',
             'default_currency'     => 'INR',
             'currency_symbol'      => '₹',
             'tax_display'          => 'exclusive',
@@ -242,7 +242,7 @@ final class SettingsModuleTest extends FeatureTestCase
 
         // Removing via settings form deletes the stored files.
         $this->actingAs($this->admin)->post('/admin/settings', [
-            'site_name'           => 'Pankh LMS',
+            'site_name'           => 'MGV Learn',
             'default_currency'    => 'USD',
             'registration_enabled' => '1',
             'remove_site_logo'    => '1',
@@ -261,7 +261,7 @@ final class SettingsModuleTest extends FeatureTestCase
         $webhookSecret = 'super_secret_webhook_token_888';
 
         $this->actingAs($this->admin)->post('/admin/settings', [
-            'site_name'                   => 'Pankh LMS',
+            'site_name'                   => 'MGV Learn',
             'default_currency'            => 'INR',
             'registration_enabled'        => '1',
             'payment_gateway'             => 'razorpay',
@@ -317,7 +317,7 @@ final class SettingsModuleTest extends FeatureTestCase
 
         // Clearing stored secrets wipes them cleanly.
         $this->actingAs($this->admin)->post('/admin/settings', [
-            'site_name'                     => 'Pankh LMS',
+            'site_name'                     => 'MGV Learn',
             'default_currency'              => 'INR',
             'registration_enabled'          => '1',
             'clear_razorpay_key_secret'     => '1',
@@ -331,7 +331,7 @@ final class SettingsModuleTest extends FeatureTestCase
     public function testValidationRejectsInvalidSettingsAndNeverFlashesSecrets(): void
     {
         $this->actingAs($this->admin)->post('/admin/settings', [
-            'site_name'                 => 'Pankh LMS',
+            'site_name'                 => 'MGV Learn',
             'site_url'                  => 'javascript:alert(1)',
             'contact_phone'             => '<script>123</script>',
             'secondary_color'           => 'not-a-color',
@@ -365,7 +365,7 @@ final class SettingsModuleTest extends FeatureTestCase
     public function testLearningSettingsAffectNewCoursesRegistrationAndDefaultEnrollmentStatus(): void
     {
         $this->actingAs($this->admin)->post('/admin/settings', [
-            'site_name'                 => 'Pankh LMS',
+            'site_name'                 => 'MGV Learn',
             'default_currency'          => 'USD',
             'default_course_access'     => 'paid',
             'registration_enabled'      => '0',
@@ -401,7 +401,7 @@ final class SettingsModuleTest extends FeatureTestCase
     public function testPaymentSettingsDoNotMixEnvAndDatabaseCredentialsAndRequireHttpsForLiveMode(): void
     {
         $this->actingAs($this->admin)->post('/admin/settings', [
-            'site_name'            => 'Pankh LMS',
+            'site_name'            => 'MGV Learn',
             'default_currency'     => 'INR',
             'registration_enabled' => '1',
             'payment_gateway'      => 'razorpay',
@@ -422,7 +422,7 @@ final class SettingsModuleTest extends FeatureTestCase
 
         // Live mode cannot be saved when app.baseURL is non-HTTPS.
         $this->actingAs($this->admin)->post('/admin/settings', [
-            'site_name'            => 'Pankh LMS',
+            'site_name'            => 'MGV Learn',
             'default_currency'     => 'INR',
             'registration_enabled' => '1',
             'payment_gateway'      => 'razorpay',

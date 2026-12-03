@@ -23,11 +23,11 @@ $labels = ['all' => 'All', 'in-progress' => 'In progress', 'completed' => 'Compl
         'actionLabel' => 'Browse courses',
     ], ['saveData' => false]) ?>
 <?php else: ?>
-    <ul class="nav pankh-filter-pills gap-1 mb-4" aria-label="Filter courses">
+    <ul class="nav mgv-filter-pills gap-1 mb-4" aria-label="Filter courses">
         <?php foreach ($labels as $key => $label): ?>
             <li class="nav-item">
                 <a class="nav-link<?= $filter === $key ? ' active' : '' ?>" href="<?= url_to('student.courses') . ($key === 'all' ? '' : '?filter=' . $key) ?>"<?= $filter === $key ? ' aria-current="page"' : '' ?>>
-                    <?= esc($label) ?> <span class="pankh-count"><?= esc((string) $counts[$key]) ?></span>
+                    <?= esc($label) ?> <span class="mgv-count"><?= esc((string) $counts[$key]) ?></span>
                 </a>
             </li>
         <?php endforeach; ?>

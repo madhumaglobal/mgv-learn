@@ -12,12 +12,12 @@ $selectedCourse = (string) old('course_id', '', false);
 ?>
 <?= view('partials/page_header', ['pageTitle' => $pageTitle, 'pageSubtitle' => $pageSubtitle], ['saveData' => false]) ?>
 
-<div class="pankh-card mb-4">
-    <div class="pankh-card__header">
+<div class="mgv-card mb-4">
+    <div class="mgv-card__header">
         <h2 class="h6 fw-semibold mb-0">Enroll a student</h2>
         <div class="small text-muted-ink">Grant access to any course, free or paid — for example after an offline payment.</div>
     </div>
-    <div class="pankh-card__body">
+    <div class="mgv-card__body">
         <?php if ($courses === []): ?>
             <p class="small text-muted-ink mb-0">Create a course first. Archived courses cannot take new enrollments.</p>
         <?php else: ?>
@@ -67,9 +67,9 @@ $selectedCourse = (string) old('course_id', '', false);
         'text'  => 'Enrollments are created when students join free courses, complete a purchase, or are enrolled above.',
     ], ['saveData' => false]) ?>
 <?php else: ?>
-    <div class="pankh-card">
+    <div class="mgv-card">
         <div class="table-responsive">
-            <table class="table pankh-table align-middle mb-0">
+            <table class="table mgv-table align-middle mb-0">
                 <thead>
                     <tr>
                         <th scope="col">Student</th>

@@ -9,13 +9,13 @@
  * @var string|null $actionLabel
  */
 ?>
-<div class="pankh-card">
-    <div class="pankh-empty-state">
-        <div class="pankh-empty-state__icon" aria-hidden="true">
+<div class="mgv-card">
+    <div class="mgv-empty-state">
+        <div class="mgv-empty-state__icon" aria-hidden="true">
             <i class="bi <?= esc($icon ?? 'bi-layers') ?>"></i>
         </div>
-        <h2 class="pankh-empty-state__title"><?= esc($title) ?></h2>
-        <p class="pankh-empty-state__text"><?= esc($text) ?></p>
+        <h2 class="mgv-empty-state__title"><?= esc($title) ?></h2>
+        <p class="mgv-empty-state__text"><?= esc($text) ?></p>
         <?php if (! empty($actionUrl) && ! empty($actionLabel)): ?>
             <a href="<?= esc($actionUrl, 'attr') ?>" class="btn btn-primary mt-3"><?= esc($actionLabel) ?></a>
         <?php endif; ?>

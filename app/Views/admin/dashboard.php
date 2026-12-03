@@ -32,16 +32,16 @@ $revenueDisplay = $summary['revenue'] === []
 
 <div class="row g-3 g-lg-4">
     <div class="col-xl-6">
-        <div class="pankh-card h-100">
-            <div class="pankh-card__header d-flex align-items-center justify-content-between">
+        <div class="mgv-card h-100">
+            <div class="mgv-card__header d-flex align-items-center justify-content-between">
                 <h2 class="h6 fw-semibold mb-0">Recent enrollments</h2>
                 <a href="<?= url_to('admin.enrollments') ?>" class="small text-decoration-none">View all</a>
             </div>
             <?php if ($recentEnrollments === []): ?>
-                <div class="pankh-card__body text-center text-secondary-ink small py-5">No enrollments yet.</div>
+                <div class="mgv-card__body text-center text-secondary-ink small py-5">No enrollments yet.</div>
             <?php else: ?>
                 <div class="table-responsive">
-                    <table class="table pankh-table align-middle mb-0">
+                    <table class="table mgv-table align-middle mb-0">
                         <thead>
                             <tr>
                                 <th scope="col">Student</th>
@@ -70,16 +70,16 @@ $revenueDisplay = $summary['revenue'] === []
     </div>
 
     <div class="col-xl-6">
-        <div class="pankh-card h-100">
-            <div class="pankh-card__header d-flex align-items-center justify-content-between">
+        <div class="mgv-card h-100">
+            <div class="mgv-card__header d-flex align-items-center justify-content-between">
                 <h2 class="h6 fw-semibold mb-0">Recent orders</h2>
                 <a href="<?= url_to('admin.orders') ?>" class="small text-decoration-none">View all</a>
             </div>
             <?php if ($recentOrders === []): ?>
-                <div class="pankh-card__body text-center text-secondary-ink small py-5">No orders yet.</div>
+                <div class="mgv-card__body text-center text-secondary-ink small py-5">No orders yet.</div>
             <?php else: ?>
                 <div class="table-responsive">
-                    <table class="table pankh-table align-middle mb-0">
+                    <table class="table mgv-table align-middle mb-0">
                         <thead>
                             <tr>
                                 <th scope="col">Order</th>

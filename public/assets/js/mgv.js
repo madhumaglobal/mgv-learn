@@ -1,11 +1,11 @@
 /**
- * Pankh LMS — Lightweight Client Helpers
+ * MGV Learn — Lightweight Client Helpers
  *
  * Uses Alpine.js only where lightweight UI interactivity is needed
  * (e.g., responsive sidebar drawer state).
  */
 document.addEventListener('alpine:init', () => {
-    Alpine.data('pankhShell', () => ({
+    Alpine.data('mgvShell', () => ({
         sidebarOpen: false,
         toggleSidebar() {
             this.sidebarOpen = !this.sidebarOpen;
@@ -20,7 +20,7 @@ document.addEventListener('alpine:init', () => {
      * come from the server as JSON. A successful payment is only handed to
      * the server for verification; this component never declares success.
      */
-    Alpine.data('pankhCheckout', (config) => ({
+    Alpine.data('mgvCheckout', (config) => ({
         state: 'idle', // idle | opening | processing | checking | cancelled | unavailable
         hadFailure: false,
         options: {},
@@ -91,14 +91,14 @@ document.addEventListener('alpine:init', () => {
 });
 
 document.addEventListener('DOMContentLoaded', () => {
-    const header = document.querySelector('.pankh-site-header--fixed');
-    const spacer = document.querySelector('.pankh-site-header-spacer');
+    const header = document.querySelector('.mgv-site-header--fixed');
+    const spacer = document.querySelector('.mgv-site-header-spacer');
 
     if (header && spacer) {
         const syncHeaderOffset = () => {
             const height = header.offsetHeight + 'px';
             spacer.style.height = height;
-            document.documentElement.style.setProperty('--pankh-header-offset', height);
+            document.documentElement.style.setProperty('--mgv-header-offset', height);
         };
 
         syncHeaderOffset();

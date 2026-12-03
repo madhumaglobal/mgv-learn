@@ -101,7 +101,7 @@ final class ExternalCoursesAndLoginControlTest extends FeatureTestCase
             'short_description'    => 'Learn applied AI on our partner platform.',
             'description'          => 'Full details about this affiliate course.',
             'access_type'          => CourseModel::ACCESS_EXTERNAL,
-            'external_url'         => 'https://partner.example.com/courses/ai-bootcamp?ref=pankh',
+            'external_url'         => 'https://partner.example.com/courses/ai-bootcamp?ref=mgv',
             'external_button_text' => 'Enroll on Partner Site',
             'external_new_tab'     => '1',
             'price'                => '99.00',
@@ -124,7 +124,7 @@ final class ExternalCoursesAndLoginControlTest extends FeatureTestCase
         $page->assertOK();
         $page->assertSee('Partner AI Bootcamp');
         $page->assertSee('Enroll on Partner Site');
-        $page->assertSee('https://partner.example.com/courses/ai-bootcamp?ref=pankh');
+        $page->assertSee('https://partner.example.com/courses/ai-bootcamp?ref=mgv');
         $page->assertSee('target="_blank"');
         $page->assertSee('$49.00');
         $page->assertSee('$99.00');

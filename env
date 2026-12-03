@@ -1,0 +1,125 @@
+#--------------------------------------------------------------------
+# MGV Learn — Environment Configuration Template
+#
+# Copy this file to `.env` in the project root (outside `public/`)
+# and fill in your environment-specific values.
+#
+# IMPORTANT: Never commit `.env` to version control.
+#--------------------------------------------------------------------
+
+#--------------------------------------------------------------------
+# ENVIRONMENT
+#--------------------------------------------------------------------
+# Valid values: development | testing | production
+CI_ENVIRONMENT = production
+
+#--------------------------------------------------------------------
+# APPLICATION
+#--------------------------------------------------------------------
+# Full URL to your installation WITH a trailing slash.
+# Local example:      http://localhost:8080/
+# Production example: https://courses.yourdomain.com/
+app.baseURL = 'http://localhost:8080/'
+app.indexPage = ''
+app.appTimezone = 'UTC'
+app.defaultLocale = 'en'
+
+# Enable HTTPS redirect in production once SSL is active
+app.forceGlobalSecureRequests = false
+app.CSPEnabled = false
+
+#--------------------------------------------------------------------
+# MGV LMS BRANDING
+#--------------------------------------------------------------------
+mgv.appName = 'MGV Learn'
+mgv.tagline = 'Your Courses. Your Platform.'
+mgv.supportEmail = ''
+
+#--------------------------------------------------------------------
+# INITIAL ADMIN SEEDING (Required in production when running AdminUserSeeder)
+# Never commit real credentials. Remove after initial admin creation if desired.
+#--------------------------------------------------------------------
+# MGV_ADMIN_NAME = 'Site Administrator'
+# MGV_ADMIN_EMAIL = 'admin@yourdomain.com'
+# MGV_ADMIN_PASSWORD = ''
+
+#--------------------------------------------------------------------
+# DATABASE (MySQL 8 / Compatible MariaDB)
+#--------------------------------------------------------------------
+database.default.hostname = localhost
+database.default.database = mgv_lms
+database.default.username =
+database.default.password =
+database.default.DBDriver = MySQLi
+database.default.DBPrefix =
+database.default.port = 3306
+database.default.charset = utf8mb4
+database.default.DBCollat = utf8mb4_unicode_ci
+
+# Test database (optional override; defaults to in-memory SQLite3 in Config\Database)
+# database.tests.hostname = 127.0.0.1
+# database.tests.database = mgv_lms_test
+# database.tests.username =
+# database.tests.password =
+# database.tests.DBDriver = MySQLi
+# database.tests.port = 3306
+
+#--------------------------------------------------------------------
+# ENCRYPTION
+#--------------------------------------------------------------------
+# Generate with: php spark key:generate
+# Or generate a 32-byte hex key (hex2bin:<64-hex-chars>) for cPanel without SSH.
+encryption.key =
+
+#--------------------------------------------------------------------
+# SESSION
+#--------------------------------------------------------------------
+# FileHandler works on standard cPanel/shared hosting with no Redis required.
+session.driver = 'CodeIgniter\Session\Handlers\FileHandler'
+session.cookieName = 'mgv_session'
+session.expiration = 7200
+
+# Set to true in production once HTTPS is enabled so session/CSRF cookies are never sent over HTTP.
+# cookie.secure = true
+# cookie.httponly = true
+# cookie.samesite = 'Lax'
+
+#--------------------------------------------------------------------
+# EMAIL (SMTP — required for self-service password reset)
+#--------------------------------------------------------------------
+# Password reset stays disabled (with an on-screen notice) until fromEmail
+# and the protocol-specific settings below are configured.
+# email.fromEmail = 'noreply@yourdomain.com'
+# email.fromName = 'MGV Learn'
+# email.protocol = 'smtp'
+# email.SMTPHost = ''
+# email.SMTPUser = ''
+# email.SMTPPass = ''
+# email.SMTPPort = 587
+# email.SMTPCrypto = 'tls'
+
+#--------------------------------------------------------------------
+# RAZORPAY (online course payments)
+#--------------------------------------------------------------------
+# Dashboard → Account & Settings → API Keys. Use test keys (rzp_test_...)
+# with RAZORPAY_MODE = test, and live keys (rzp_live_...) with RAZORPAY_MODE = live.
+# The webhook secret is the value you type when creating the webhook
+# (Dashboard → Account & Settings → Webhooks). Never commit real values.
+# Checkout stays disabled until the key ID and key secret are both set.
+RAZORPAY_KEY_ID =
+RAZORPAY_KEY_SECRET =
+RAZORPAY_WEBHOOK_SECRET =
+RAZORPAY_MODE = test
+
+#--------------------------------------------------------------------
+# UPLOADS (sizes in KB; PHP's upload_max_filesize / post_max_size also apply)
+#--------------------------------------------------------------------
+# uploads.thumbnailMaxKb = 2048
+# uploads.thumbnailMaxDimension = 3000
+# uploads.pdfMaxKb = 20480
+
+#--------------------------------------------------------------------
+# LOGGER
+#--------------------------------------------------------------------
+# 0 = Off, 3 = Emergency/Alert/Critical, 4 = Error, 9 = All
+logger.threshold = 4

@@ -23,11 +23,11 @@ $viewBtn = '<a href="' . url_to('web.contact') . '" target="_blank" rel="noopene
             <?= csrf_field() ?>
 
             <!-- Header & Form -->
-            <section class="pankh-card mb-4">
-                <div class="pankh-card__header">
+            <section class="mgv-card mb-4">
+                <div class="mgv-card__header">
                     <h2 class="h6 fw-semibold mb-0"><i class="bi bi-envelope me-2 text-primary" aria-hidden="true"></i>Header &amp; contact form</h2>
                 </div>
-                <div class="pankh-card__body">
+                <div class="mgv-card__body">
                     <div class="row g-3">
                         <div class="col-md-5">
                             <label for="field-contact_hero_title" class="form-label fw-medium">Page heading</label>
@@ -54,8 +54,8 @@ $viewBtn = '<a href="' . url_to('web.contact') . '" target="_blank" rel="noopene
             </section>
 
             <!-- Sidebar Info & Tips -->
-            <section class="pankh-card mb-4">
-                <div class="pankh-card__header d-flex align-items-center justify-content-between gap-2">
+            <section class="mgv-card mb-4">
+                <div class="mgv-card__header d-flex align-items-center justify-content-between gap-2">
                     <h2 class="h6 fw-semibold mb-0"><i class="bi bi-layout-sidebar-reverse me-2 text-primary" aria-hidden="true"></i>Sidebar info &amp; tips</h2>
                     <div class="form-check form-switch mb-0">
                         <input type="hidden" name="contact_show_sidebar" value="0">
@@ -63,7 +63,7 @@ $viewBtn = '<a href="' . url_to('web.contact') . '" target="_blank" rel="noopene
                         <label class="form-check-label small fw-medium" for="field-contact_show_sidebar">Show sidebar</label>
                     </div>
                 </div>
-                <div class="pankh-card__body">
+                <div class="mgv-card__body">
                     <div class="row g-3">
                         <div class="col-12">
                             <label for="field-contact_sidebar_title" class="form-label fw-medium">Sidebar heading</label>
@@ -116,8 +116,8 @@ $viewBtn = '<a href="' . url_to('web.contact') . '" target="_blank" rel="noopene
                 </div>
             </section>
 
-            <section class="pankh-card mb-4">
-                <div class="pankh-card__header d-flex align-items-center justify-content-between gap-2">
+            <section class="mgv-card mb-4">
+                <div class="mgv-card__header d-flex align-items-center justify-content-between gap-2">
                     <h2 class="h6 fw-semibold mb-0"><i class="bi bi-chat-quote me-2 text-primary" aria-hidden="true"></i>Testimonials section</h2>
                     <div class="form-check form-switch mb-0">
                         <input type="hidden" name="contact_show_testimonials" value="0">
@@ -125,7 +125,7 @@ $viewBtn = '<a href="' . url_to('web.contact') . '" target="_blank" rel="noopene
                         <label class="form-check-label small fw-medium" for="field-contact_show_testimonials">Show on Contact page</label>
                     </div>
                 </div>
-                <div class="pankh-card__body small text-secondary-ink">
+                <div class="mgv-card__body small text-secondary-ink">
                     Toggle off to hide the before-footer testimonials section on the Contact page.
                 </div>
             </section>

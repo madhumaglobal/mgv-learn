@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Pankh LMS view helpers.
+ * MGV Learn view helpers.
  */
 
 if (! function_exists('field_error')) {
@@ -404,8 +404,8 @@ if (! function_exists('brand_palette_css')) {
             $soft    = $mix([255, 255, 255], 0.92);
             $border  = $mix([255, 255, 255], 0.7);
             $triple  = implode(', ', $rgb);
-            $rules[] = "--pankh-primary:{$base};--pankh-primary-hover:{$hover};--pankh-primary-soft:{$soft};"
-                . "--pankh-primary-border:{$border};--bs-primary:{$base};--bs-primary-rgb:{$triple};"
+            $rules[] = "--mgv-primary:{$base};--mgv-primary-hover:{$hover};--mgv-primary-soft:{$soft};"
+                . "--mgv-primary-border:{$border};--bs-primary:{$base};--bs-primary-rgb:{$triple};"
                 . "--bs-link-color:{$base};--bs-link-color-rgb:{$triple};--bs-link-hover-color:{$hover};";
         }
 
@@ -413,7 +413,7 @@ if (! function_exists('brand_palette_css')) {
             $sRgb    = [hexdec($s[1]), hexdec($s[2]), hexdec($s[3])];
             $sBase   = strtolower($secondaryHex);
             $sTriple = implode(', ', $sRgb);
-            $rules[] = "--pankh-secondary:{$sBase};--pankh-admin-sidebar-bg:{$sBase};"
+            $rules[] = "--mgv-secondary:{$sBase};--mgv-admin-sidebar-bg:{$sBase};"
                 . "--bs-secondary:{$sBase};--bs-secondary-rgb:{$sTriple};";
         }
 

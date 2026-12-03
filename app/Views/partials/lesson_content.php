@@ -12,7 +12,7 @@ $canDownload = $canDownload ?? false;
 ?>
 <?php if ($type === 'video'): ?>
     <?php if ($video !== null): ?>
-        <div class="ratio ratio-16x9 pankh-lesson-media mb-4">
+        <div class="ratio ratio-16x9 mgv-lesson-media mb-4">
             <iframe src="<?= esc($video['embedUrl'], 'attr') ?>"
                     title="<?= esc($lesson['title'], 'attr') ?>"
                     loading="lazy"
@@ -32,7 +32,7 @@ $canDownload = $canDownload ?? false;
             <?php endif; ?>
             <a href="<?= esc($fileUrl, 'attr') ?>" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>Open PDF in a new tab</a>
         </div>
-        <div class="pankh-lesson-media pankh-lesson-pdf mb-4">
+        <div class="mgv-lesson-media mgv-lesson-pdf mb-4">
             <iframe src="<?= esc($fileUrl, 'attr') ?>" title="<?= esc($lesson['title'], 'attr') ?> (PDF)"></iframe>
         </div>
     <?php else: ?>
@@ -41,5 +41,5 @@ $canDownload = $canDownload ?? false;
 <?php endif; ?>
 
 <?php if (! empty($lesson['content'])): ?>
-    <div class="pankh-prose"><?= format_paragraphs($lesson['content']) ?></div>
+    <div class="mgv-prose"><?= format_paragraphs($lesson['content']) ?></div>
 <?php endif; ?>

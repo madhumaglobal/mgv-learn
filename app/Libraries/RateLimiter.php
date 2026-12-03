@@ -76,6 +76,6 @@ class RateLimiter
 
     private function cacheKey(string $key): string
     {
-        return 'pankh_rl_' . hash('sha256', $key);
+        return 'mgv_rl_' . hash('sha256', $key);
     }
 }

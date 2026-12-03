@@ -86,7 +86,7 @@ final class PublicSiteTest extends FeatureTestCase
         $home->assertSee('Take &lt;b&gt;off&lt;/b&gt; today');
         $home->assertSee('Short lessons &lt;script&gt;alert(1)&lt;/script&gt;');
         $home->assertDontSee('<script>alert(1)</script>');
-        $home->assertSee('--pankh-primary:#aa3300');
+        $home->assertSee('--mgv-primary:#aa3300');
 
         $about = $this->get('/about');
         $about->assertOK();
@@ -98,10 +98,10 @@ final class PublicSiteTest extends FeatureTestCase
     {
         $home = $this->get('/');
         $home->assertOK();
-        $home->assertDontSee('pankh-top-strip');
+        $home->assertDontSee('mgv-top-strip');
 
         $this->actingAs($this->admin)->post('/admin/settings', [
-            'site_name'            => 'Pankh LMS',
+            'site_name'            => 'MGV Learn',
             'default_currency'     => 'USD',
             'registration_enabled' => '1',
             'top_strip_enabled'    => '1',
@@ -113,22 +113,22 @@ final class PublicSiteTest extends FeatureTestCase
             $page = $this->get($path);
             $page->assertOK();
             $html = (string) $page->getBody();
-            $page->assertSee('pankh-top-strip--fixed');
+            $page->assertSee('mgv-top-strip--fixed');
             $page->assertSee('New batch starts &lt;Monday&gt;');
             $page->assertDontSee('New batch starts <Monday>');
 
             if ($path !== '/login') {
-                $stripPos  = strpos($html, 'pankh-top-strip');
-                $headerPos = strpos($html, 'pankh-site-header--fixed');
+                $stripPos  = strpos($html, 'mgv-top-strip');
+                $headerPos = strpos($html, 'mgv-site-header--fixed');
                 $this->assertIsInt($stripPos);
                 $this->assertIsInt($headerPos);
                 $this->assertLessThan($stripPos, $headerPos, "Fixed strip must stay inside the fixed header on {$path}");
-                $this->assertStringContainsString('pankh-site-header-spacer', $html);
+                $this->assertStringContainsString('mgv-site-header-spacer', $html);
             }
         }
 
         $this->actingAs($this->admin)->post('/admin/settings', [
-            'site_name'            => 'Pankh LMS',
+            'site_name'            => 'MGV Learn',
             'default_currency'     => 'USD',
             'registration_enabled' => '1',
             'top_strip_enabled'    => '1',
@@ -140,16 +140,16 @@ final class PublicSiteTest extends FeatureTestCase
         $scrolling = $this->get('/');
         $scrolling->assertOK();
         $scrolling->assertSee('New batch starts &lt;Monday&gt;');
-        $scrolling->assertDontSee('pankh-top-strip--fixed');
+        $scrolling->assertDontSee('mgv-top-strip--fixed');
         $scrollHtml = (string) $scrolling->getBody();
-        $stripPos   = strpos($scrollHtml, 'pankh-top-strip');
-        $headerPos  = strpos($scrollHtml, '<header class="pankh-site-header sticky-top">');
+        $stripPos   = strpos($scrollHtml, 'mgv-top-strip');
+        $headerPos  = strpos($scrollHtml, '<header class="mgv-site-header sticky-top">');
         $this->assertIsInt($stripPos);
         $this->assertIsInt($headerPos);
         $this->assertLessThan($headerPos, $stripPos);
 
         $this->actingAs($this->admin)->post('/admin/settings', [
-            'site_name'            => 'Pankh LMS',
+            'site_name'            => 'MGV Learn',
             'default_currency'     => 'USD',
             'registration_enabled' => '1',
             'top_strip_enabled'    => '0',
@@ -159,14 +159,14 @@ final class PublicSiteTest extends FeatureTestCase
         $this->withSession([]);
         $hidden = $this->get('/');
         $hidden->assertOK();
-        $hidden->assertDontSee('pankh-top-strip');
+        $hidden->assertDontSee('mgv-top-strip');
         $hidden->assertDontSee('New batch starts Monday');
     }
 
     public function testTopStripLinksStayVisibleAndSafe(): void
     {
         $this->actingAs($this->admin)->post('/admin/settings', [
-            'site_name'            => 'Pankh LMS',
+            'site_name'            => 'MGV Learn',
             'default_currency'     => 'USD',
             'registration_enabled' => '1',
             'top_strip_enabled'    => '1',
@@ -183,13 +183,13 @@ final class PublicSiteTest extends FeatureTestCase
         $this->assertStringContainsString('>details</a>', $html);
         $this->assertStringNotContainsString('onclick', $html);
         $this->assertStringNotContainsString('javascript:', $html);
-        $this->assertStringContainsString('.pankh-top-strip a:any-link', file_get_contents(FCPATH . 'assets/css/pankh.css'));
+        $this->assertStringContainsString('.mgv-top-strip a:any-link', file_get_contents(FCPATH . 'assets/css/mgv.css'));
     }
 
     public function testInvalidBrandColorIsRejected(): void
     {
         $this->actingAs($this->admin)->post('/admin/settings', [
-            'site_name'            => 'Pankh LMS',
+            'site_name'            => 'MGV Learn',
             'default_currency'     => 'USD',
             'registration_enabled' => '1',
             'brand_color'          => 'red; } body { display:none',
@@ -570,7 +570,7 @@ final class PublicSiteTest extends FeatureTestCase
     {
         $config            = config(Email::class);
         $config->fromEmail = 'noreply@example.com';
-        $config->fromName  = 'Pankh LMS';
+        $config->fromName  = 'MGV Learn';
         $config->protocol  = 'smtp';
         $config->SMTPHost  = 'smtp.example.com';
 

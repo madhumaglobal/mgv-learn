@@ -8,7 +8,7 @@ use CodeIgniter\Config\BaseConfig;
  * Upload storage and limits for course media.
  *
  * Files are stored under `writable/` (outside the public web root) and are only
- * ever served through Pankh LMS controllers. Override any value from `.env`,
+ * ever served through MGV Learn controllers. Override any value from `.env`,
  * e.g. `uploads.pdfMaxKb = 51200`.
  */
 class Uploads extends BaseConfig

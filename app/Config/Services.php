@@ -23,7 +23,7 @@ use CodeIgniter\Config\BaseService;
 /**
  * Services Configuration file.
  *
- * Application-specific shared services for Pankh LMS.
+ * Application-specific shared services for MGV Learn.
  */
 class Services extends BaseService
 {

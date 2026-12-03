@@ -17,12 +17,12 @@ $back = '<a href="' . url_to('admin.payments') . '" class="btn btn-outline-secon
 
 <div class="row g-3 g-lg-4">
     <div class="col-lg-7">
-        <div class="pankh-card mb-4">
-            <div class="pankh-card__header d-flex justify-content-between align-items-center">
+        <div class="mgv-card mb-4">
+            <div class="mgv-card__header d-flex justify-content-between align-items-center">
                 <h2 class="h6 fw-semibold mb-0">Payment</h2>
                 <?= status_badge($payment['status']) ?>
             </div>
-            <div class="pankh-card__body">
+            <div class="mgv-card__body">
                 <dl class="row small mb-0">
                     <dt class="col-sm-4 text-muted-ink fw-medium">Gateway</dt>
                     <dd class="col-sm-8 text-capitalize"><?= esc(str_replace('_', ' ', $payment['payment_gateway'])) ?></dd>
@@ -55,12 +55,12 @@ $back = '<a href="' . url_to('admin.payments') . '" class="btn btn-outline-secon
             </div>
         </div>
 
-        <div class="pankh-card mb-4">
-            <div class="pankh-card__header">
+        <div class="mgv-card mb-4">
+            <div class="mgv-card__header">
                 <h2 class="h6 fw-semibold mb-0">Gateway metadata</h2>
                 <div class="small text-muted-ink">Safe fields only — card, bank account, UPI, email and phone details are never stored.</div>
             </div>
-            <div class="pankh-card__body">
+            <div class="mgv-card__body">
                 <?php if ($metadata === []): ?>
                     <p class="small text-muted-ink mb-0">No metadata recorded yet.</p>
                 <?php else: ?>
@@ -74,15 +74,15 @@ $back = '<a href="' . url_to('admin.payments') . '" class="btn btn-outline-secon
             </div>
         </div>
 
-        <div class="pankh-card">
-            <div class="pankh-card__header">
+        <div class="mgv-card">
+            <div class="mgv-card__header">
                 <h2 class="h6 fw-semibold mb-0">Webhook deliveries for this order</h2>
             </div>
             <?php if ($webhookEvents === []): ?>
-                <div class="pankh-card__body"><p class="small text-muted-ink mb-0">No webhook deliveries matched this order.</p></div>
+                <div class="mgv-card__body"><p class="small text-muted-ink mb-0">No webhook deliveries matched this order.</p></div>
             <?php else: ?>
                 <div class="table-responsive">
-                    <table class="table pankh-table align-middle mb-0 small">
+                    <table class="table mgv-table align-middle mb-0 small">
                         <thead><tr><th scope="col">Event</th><th scope="col">Payment</th><th scope="col">Result</th><th scope="col">Processed</th></tr></thead>
                         <tbody>
                             <?php foreach ($webhookEvents as $event): ?>
@@ -104,12 +104,12 @@ $back = '<a href="' . url_to('admin.payments') . '" class="btn btn-outline-secon
     </div>
 
     <div class="col-lg-5">
-        <div class="pankh-card mb-4">
-            <div class="pankh-card__header d-flex justify-content-between align-items-center">
+        <div class="mgv-card mb-4">
+            <div class="mgv-card__header d-flex justify-content-between align-items-center">
                 <h2 class="h6 fw-semibold mb-0">Order</h2>
                 <?= status_badge($order['payment_status']) ?>
             </div>
-            <div class="pankh-card__body">
+            <div class="mgv-card__body">
                 <dl class="row small mb-0">
                     <dt class="col-5 text-muted-ink fw-medium">Order number</dt>
                     <dd class="col-7 font-monospace text-break"><?= esc($order['order_number']) ?></dd>
@@ -129,8 +129,8 @@ $back = '<a href="' . url_to('admin.payments') . '" class="btn btn-outline-secon
             </div>
         </div>
 
-        <div class="pankh-card">
-            <div class="pankh-card__header">
+        <div class="mgv-card">
+            <div class="mgv-card__header">
                 <h2 class="h6 fw-semibold mb-0">All attempts on this order</h2>
             </div>
             <ul class="list-group list-group-flush small">

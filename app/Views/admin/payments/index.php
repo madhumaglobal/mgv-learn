@@ -15,8 +15,8 @@
 ?>
 <?= view('partials/page_header', ['pageTitle' => $pageTitle, 'pageSubtitle' => $pageSubtitle], ['saveData' => false]) ?>
 
-<div class="pankh-card mb-4" data-testid="gateway-status">
-    <div class="pankh-card__header d-flex flex-wrap align-items-center justify-content-between gap-2">
+<div class="mgv-card mb-4" data-testid="gateway-status">
+    <div class="mgv-card__header d-flex flex-wrap align-items-center justify-content-between gap-2">
         <div>
             <h2 class="h6 fw-semibold mb-0">Payment gateway settings</h2>
             <div class="small text-muted-ink">Configured via <code>.env</code> (takes precedence) or <a href="<?= url_to('admin.settings') ?>#settings-commerce">Settings &rarr; Commerce</a>. Secret values are never displayed.</div>
@@ -27,7 +27,7 @@
             <span class="badge rounded-pill text-bg-danger fw-medium"><i class="bi bi-x me-1" aria-hidden="true"></i>Checkout disabled</span>
         <?php endif; ?>
     </div>
-    <div class="pankh-card__body">
+    <div class="mgv-card__body">
         <div class="row g-3 small">
             <div class="col-sm-6 col-xl-2">
                 <div class="text-muted-ink fw-medium">Gateway</div>
@@ -95,9 +95,9 @@
         'text'  => 'Payments are recorded here when a student starts checkout for a paid course.',
     ], ['saveData' => false]) ?>
 <?php else: ?>
-    <div class="pankh-card">
+    <div class="mgv-card">
         <div class="table-responsive">
-            <table class="table pankh-table align-middle mb-0">
+            <table class="table mgv-table align-middle mb-0">
                 <thead>
                     <tr>
                         <th scope="col">Gateway IDs</th>

@@ -67,7 +67,7 @@ class Exceptions extends BaseConfig
         'signature',
         'server/RAZORPAY_KEY_SECRET',
         'server/RAZORPAY_WEBHOOK_SECRET',
-        'server/PANKH_ADMIN_PASSWORD',
+        'server/MGV_ADMIN_PASSWORD',
         'server/database.default.password',
         'server/email.SMTPPass',
         'server/encryption.key',

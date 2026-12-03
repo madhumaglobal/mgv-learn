@@ -21,13 +21,13 @@ $newButton = '<div class="d-flex flex-wrap gap-2">'
 <?= $this->section('content') ?>
     <?= view('partials/page_header', ['pageTitle' => $pageTitle, 'pageSubtitle' => $pageSubtitle, 'actionsHtml' => $newButton], ['saveData' => false]) ?>
 
-    <div class="pankh-card mb-4">
-        <div class="pankh-card__header">
+    <div class="mgv-card mb-4">
+        <div class="mgv-card__header">
             <h2 class="h6 fw-semibold mb-0">
                 <i class="bi bi-type-h2 me-2 text-primary" aria-hidden="true"></i>Section heading &amp; text
             </h2>
         </div>
-        <div class="pankh-card__body">
+        <div class="mgv-card__body">
             <form method="post" action="<?= esc(url_to('admin.testimonials.section'), 'attr') ?>" novalidate>
                 <?= csrf_field() ?>
                 <div class="row g-3">
@@ -89,8 +89,8 @@ $newButton = '<div class="d-flex flex-wrap gap-2">'
     </div>
 
     <?php if ($items === []): ?>
-        <div class="pankh-empty-state">
-            <div class="pankh-empty-state__icon">
+        <div class="mgv-empty-state">
+            <div class="mgv-empty-state__icon">
                 <i class="bi bi-chat-quote" aria-hidden="true"></i>
             </div>
             <h2 class="h5 mb-2">No testimonials yet</h2>
@@ -102,7 +102,7 @@ $newButton = '<div class="d-flex flex-wrap gap-2">'
             </a>
         </div>
     <?php else: ?>
-        <div class="pankh-card overflow-hidden">
+        <div class="mgv-card overflow-hidden">
             <div class="table-responsive">
                 <table class="table align-middle mb-0">
                     <thead class="table-light">
@@ -187,7 +187,7 @@ $newButton = '<div class="d-flex flex-wrap gap-2">'
                                     <?php endif; ?>
                                 </td>
                                 <td>
-                                    <span class="pankh-badge <?= $isPublished ? 'pankh-badge--success' : 'pankh-badge--muted' ?>">
+                                    <span class="mgv-badge <?= $isPublished ? 'mgv-badge--success' : 'mgv-badge--muted' ?>">
                                         <?= $isPublished ? 'Published' : 'Draft' ?>
                                     </span>
                                 </td>

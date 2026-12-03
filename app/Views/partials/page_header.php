@@ -7,11 +7,11 @@
  * @var string|null $actionsHtml Optional pre-rendered HTML for right-side actions
  */
 ?>
-<div class="pankh-page-header">
+<div class="mgv-page-header">
     <div>
-        <h1 class="pankh-page-header__title"><?= esc($pageTitle) ?></h1>
+        <h1 class="mgv-page-header__title"><?= esc($pageTitle) ?></h1>
         <?php if (! empty($pageSubtitle)): ?>
-            <p class="pankh-page-header__subtitle"><?= esc($pageSubtitle) ?></p>
+            <p class="mgv-page-header__subtitle"><?= esc($pageSubtitle) ?></p>
         <?php endif; ?>
     </div>
     <?php if (! empty($actionsHtml)): ?>

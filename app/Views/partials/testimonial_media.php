@@ -13,19 +13,19 @@ $isVertical = ($item['video_orientation'] ?? TestimonialModel::ORIENTATION_HORIZ
 $fileUrl    = $isVideo ? testimonial_video_url($item['video_file'] ?? null) : null;
 $embed      = $isVideo && $fileUrl === null ? VideoEmbed::parse((string) ($item['video_url'] ?? '')) : null;
 $imageUrl   = ! $isVideo && ! empty($item['image']) ? site_asset_url((string) $item['image']) : null;
-$mediaClass = $isVertical ? 'pankh-testimonial-card__media--vertical' : 'pankh-testimonial-card__media--horizontal';
+$mediaClass = $isVertical ? 'mgv-testimonial-card__media--vertical' : 'mgv-testimonial-card__media--horizontal';
 $authorName = trim((string) ($item['author_name'] ?? ''));
 $videoTitle = ($isVertical ? 'Vertical video testimonial' : 'Video testimonial') . ($authorName !== '' ? ' by ' . $authorName : '');
 $imageAlt   = $authorName !== '' ? $authorName : 'Testimonial';
 ?>
 <?php if ($fileUrl !== null): ?>
-    <div class="pankh-testimonial-card__media <?= esc($mediaClass, 'attr') ?>">
+    <div class="mgv-testimonial-card__media <?= esc($mediaClass, 'attr') ?>">
         <video controls playsinline preload="metadata"<?= ! empty($item['image']) && site_asset_url((string) $item['image']) !== null ? ' poster="' . esc(site_asset_url((string) $item['image']), 'attr') . '"' : '' ?>>
             <source src="<?= esc($fileUrl, 'attr') ?>" type="<?= str_ends_with((string) $item['video_file'], '.webm') ? 'video/webm' : 'video/mp4' ?>">
         </video>
     </div>
 <?php elseif ($embed !== null): ?>
-    <div class="pankh-testimonial-card__media <?= esc($mediaClass, 'attr') ?>">
+    <div class="mgv-testimonial-card__media <?= esc($mediaClass, 'attr') ?>">
         <iframe
             src="<?= esc($embed['embedUrl'], 'attr') ?>"
             title="<?= esc($videoTitle, 'attr') ?>"
@@ -35,7 +35,7 @@ $imageAlt   = $authorName !== '' ? $authorName : 'Testimonial';
             allowfullscreen></iframe>
     </div>
 <?php elseif ($imageUrl !== null): ?>
-    <div class="pankh-testimonial-card__media--image">
+    <div class="mgv-testimonial-card__media--image">
         <img src="<?= esc($imageUrl, 'attr') ?>"
              alt="<?= esc($imageAlt, 'attr') ?>"
              loading="lazy"

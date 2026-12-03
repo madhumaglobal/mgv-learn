@@ -29,17 +29,17 @@ $onSale   = $course['access_type'] === 'paid' && $course['sale_price'] !== null 
     </div>
 </div>
 
-<div class="pankh-card overflow-hidden mb-4">
+<div class="mgv-card overflow-hidden mb-4">
     <div class="row g-0">
         <div class="col-lg-5">
             <?php if ($thumb !== null): ?>
-                <img src="<?= esc($thumb, 'attr') ?>" alt="" class="pankh-preview-cover">
+                <img src="<?= esc($thumb, 'attr') ?>" alt="" class="mgv-preview-cover">
             <?php else: ?>
-                <div class="pankh-preview-cover pankh-preview-cover--empty" aria-hidden="true"><i class="bi bi-journal-bookmark"></i></div>
+                <div class="mgv-preview-cover mgv-preview-cover--empty" aria-hidden="true"><i class="bi bi-journal-bookmark"></i></div>
             <?php endif; ?>
         </div>
         <div class="col-lg-7">
-            <div class="pankh-card__body p-4 p-lg-5">
+            <div class="mgv-card__body p-4 p-lg-5">
                 <h2 class="h3 fw-bold mb-2 text-break"><?= esc($course['title']) ?></h2>
                 <?php if (! empty($course['short_description'])): ?>
                     <p class="text-secondary-ink mb-3"><?= esc($course['short_description']) ?></p>
@@ -82,13 +82,13 @@ $onSale   = $course['access_type'] === 'paid' && $course['sale_price'] !== null 
 
 <div class="row g-4">
     <div class="col-lg-7">
-        <div class="pankh-card h-100">
-            <div class="pankh-card__header">
+        <div class="mgv-card h-100">
+            <div class="mgv-card__header">
                 <h3 class="h6 fw-semibold mb-0">About this course</h3>
             </div>
-            <div class="pankh-card__body">
+            <div class="mgv-card__body">
                 <?php if (! empty($course['description'])): ?>
-                    <div class="pankh-prose"><?= format_paragraphs($course['description']) ?></div>
+                    <div class="mgv-prose"><?= format_paragraphs($course['description']) ?></div>
                 <?php else: ?>
                     <p class="small text-muted-ink mb-0">No full description yet. Add one on the Details tab.</p>
                 <?php endif; ?>
@@ -97,15 +97,15 @@ $onSale   = $course['access_type'] === 'paid' && $course['sale_price'] !== null 
     </div>
 
     <div class="col-lg-5">
-        <div class="pankh-card">
-            <div class="pankh-card__header">
+        <div class="mgv-card">
+            <div class="mgv-card__header">
                 <h3 class="h6 fw-semibold mb-0">Curriculum</h3>
             </div>
             <?php if ($outline === []): ?>
-                <div class="pankh-card__body small text-muted-ink">No published lessons yet.</div>
+                <div class="mgv-card__body small text-muted-ink">No published lessons yet.</div>
             <?php else: ?>
                 <?php foreach ($outline as $section): ?>
-                    <div class="pankh-preview-section">
+                    <div class="mgv-preview-section">
                         <div class="fw-semibold small mb-1"><?= esc($section['title']) ?></div>
                         <ul class="list-unstyled mb-0">
                             <?php foreach ($section['lessons'] as $lesson): ?>

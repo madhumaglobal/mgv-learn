@@ -5,9 +5,9 @@ namespace App\Validation;
 use App\Libraries\VideoEmbed;
 
 /**
- * Custom validation rules for Pankh LMS.
+ * Custom validation rules for MGV Learn.
  */
-class PankhRules
+class MGVRules
 {
     /**
      * Accepts empty values or a plain YouTube/Vimeo link. Embed codes are rejected.

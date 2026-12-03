@@ -8,7 +8,7 @@
 $displayName = (string) ($currentUser['name'] ?? '');
 $initial     = $displayName !== '' ? mb_strtoupper(mb_substr($displayName, 0, 1)) : '?';
 ?>
-<header class="pankh-topbar">
+<header class="mgv-topbar">
     <div class="d-flex align-items-center gap-3 min-w-0">
         <button type="button" class="btn btn-outline-secondary btn-sm d-lg-none" @click="toggleSidebar()" aria-label="Toggle navigation menu">
             <i class="bi bi-list fs-5 lh-1"></i>
@@ -22,7 +22,7 @@ $initial     = $displayName !== '' ? mb_strtoupper(mb_substr($displayName, 0, 1)
         </a>
         <?php if (! empty($currentUser)): ?>
             <div class="d-flex align-items-center gap-2">
-                <span class="pankh-avatar" aria-hidden="true"><?= esc($initial) ?></span>
+                <span class="mgv-avatar" aria-hidden="true"><?= esc($initial) ?></span>
                 <div class="d-none d-sm-block lh-sm">
                     <div class="small fw-semibold text-dark"><?= esc($displayName) ?></div>
                     <div class="small text-muted-ink"><?= esc((string) $currentUser['email']) ?></div>

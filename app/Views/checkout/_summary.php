@@ -9,17 +9,17 @@
  */
 $thumb = $course !== null ? course_thumbnail_url($course['thumbnail'] ?? null) : null;
 ?>
-<div class="pankh-card">
-    <div class="pankh-card__header">
+<div class="mgv-card">
+    <div class="mgv-card__header">
         <h2 class="h6 fw-semibold mb-0">Order summary</h2>
     </div>
-    <div class="pankh-card__body">
+    <div class="mgv-card__body">
         <div class="d-flex gap-3 align-items-center mb-3">
-            <div class="pankh-checkout__thumb flex-shrink-0" aria-hidden="true">
+            <div class="mgv-checkout__thumb flex-shrink-0" aria-hidden="true">
                 <?php if ($thumb !== null): ?>
                     <img src="<?= esc($thumb, 'attr') ?>" alt="">
                 <?php else: ?>
-                    <span class="pankh-course-card__placeholder"><i class="bi bi-journal-bookmark"></i></span>
+                    <span class="mgv-course-card__placeholder"><i class="bi bi-journal-bookmark"></i></span>
                 <?php endif; ?>
             </div>
             <div class="min-w-0">

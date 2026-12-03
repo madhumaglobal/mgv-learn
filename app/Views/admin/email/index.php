@@ -39,11 +39,11 @@ $replyOn    = $oldVal('contact_autoreply', '0') === '1';
         <form method="post" action="<?= url_to('admin.email.update') ?>" novalidate x-data="{ protocol: '<?= esc($protocol, 'js') ?>' }">
             <?= csrf_field() ?>
 
-            <section class="pankh-card mb-4">
-                <div class="pankh-card__header">
+            <section class="mgv-card mb-4">
+                <div class="mgv-card__header">
                     <h2 class="h6 fw-semibold mb-0"><i class="bi bi-send-check me-2 text-primary" aria-hidden="true"></i>Sender &amp; SMTP</h2>
                 </div>
-                <div class="pankh-card__body">
+                <div class="mgv-card__body">
                     <fieldset class="row g-3" <?= $envLocked ? 'disabled' : '' ?>>
                         <div class="col-md-6">
                             <label for="field-mail_from_email" class="form-label fw-medium">From email</label>
@@ -124,11 +124,11 @@ $replyOn    = $oldVal('contact_autoreply', '0') === '1';
                 </div>
             </section>
 
-            <section class="pankh-card mb-4">
-                <div class="pankh-card__header">
+            <section class="mgv-card mb-4">
+                <div class="mgv-card__header">
                     <h2 class="h6 fw-semibold mb-0"><i class="bi bi-inbox me-2 text-primary" aria-hidden="true"></i>Contact form</h2>
                 </div>
-                <div class="pankh-card__body">
+                <div class="mgv-card__body">
                     <p class="small text-secondary-ink">Every message sent through the Contact page is saved under <a href="<?= url_to('admin.enquiries') ?>">Enquiries</a>. You can also receive a copy by email.</p>
                     <div class="row g-3">
                         <div class="col-12">
@@ -157,19 +157,19 @@ $replyOn    = $oldVal('contact_autoreply', '0') === '1';
                         </div>
                     </div>
                 </div>
-                <div class="pankh-card__header border-top border-bottom-0 d-flex justify-content-end">
+                <div class="mgv-card__header border-top border-bottom-0 d-flex justify-content-end">
                     <button type="submit" class="btn btn-primary"><i class="bi bi-check2 me-1" aria-hidden="true"></i>Save email settings</button>
                 </div>
             </section>
         </form>
 
-        <section class="pankh-card mb-4">
-            <div class="pankh-card__header">
+        <section class="mgv-card mb-4">
+            <div class="mgv-card__header">
                 <h2 class="h6 fw-semibold mb-0"><i class="bi bi-envelope-check me-2 text-primary" aria-hidden="true"></i>Send a test email</h2>
             </div>
             <form method="post" action="<?= url_to('admin.email.test') ?>" novalidate>
                 <?= csrf_field() ?>
-                <div class="pankh-card__body">
+                <div class="mgv-card__body">
                     <p class="small text-secondary-ink">Uses the <strong>saved</strong> settings above. Save any changes first.</p>
                     <div class="row g-2 align-items-end">
                         <div class="col-md-8">
@@ -187,8 +187,8 @@ $replyOn    = $oldVal('contact_autoreply', '0') === '1';
     </div>
 
     <div class="col-xl-3">
-        <div class="pankh-card">
-            <div class="pankh-card__body">
+        <div class="mgv-card">
+            <div class="mgv-card__body">
                 <h2 class="h6 fw-bold mb-3">Common SMTP settings</h2>
                 <ul class="list-unstyled small text-secondary-ink d-flex flex-column gap-2 mb-0">
                     <li><strong>Gmail:</strong> smtp.gmail.com · 587 · TLS · use an <em>App password</em></li>

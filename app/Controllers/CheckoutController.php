@@ -371,7 +371,7 @@ class CheckoutController extends BaseController
             'failureReason' => $failed ? $this->orders()->lastFailureReason($order) : null,
             'autoOpen'      => ! $failed && session()->getFlashdata('error') === null,
             'options'       => $gateway->checkoutOptions($order, $this->auth->user(), [
-                'business_name' => (string) $this->settings->get('site_name', $this->pankh->appName),
+                'business_name' => (string) $this->settings->get('site_name', $this->mgv->appName),
                 'description'   => $course['title'] ?? ('Order ' . $order['order_number']),
                 'theme_color'   => $this->settings->brandColor(),
             ]),

@@ -1,4 +1,4 @@
-# Pankh LMS — domain-root install.
+# MGV Learn — domain-root install.
 # Use this when the domain document root is the unzipped project folder.
 # Sensitive directories stay unreachable. Public files are served from public/.
 

@@ -12,27 +12,27 @@ $duration   = format_duration($course['total_duration'] ?? 0);
 $isExternal = ($course['access_type'] ?? '') === 'external';
 $priceLabel = course_price_label($course, $defaultCurrency);
 ?>
-<article class="pankh-course-card h-100">
-    <a href="<?= esc($url, 'attr') ?>" class="pankh-course-card__media" tabindex="-1" aria-hidden="true">
+<article class="mgv-course-card h-100">
+    <a href="<?= esc($url, 'attr') ?>" class="mgv-course-card__media" tabindex="-1" aria-hidden="true">
         <?php if ($thumb !== null): ?>
             <img src="<?= esc($thumb, 'attr') ?>" alt="" loading="lazy">
         <?php else: ?>
-            <span class="pankh-course-card__placeholder"><i class="bi bi-journal-bookmark"></i></span>
+            <span class="mgv-course-card__placeholder"><i class="bi bi-journal-bookmark"></i></span>
         <?php endif; ?>
         <?php if ($course['access_type'] === 'free'): ?>
-            <span class="pankh-course-card__tag">Free</span>
+            <span class="mgv-course-card__tag">Free</span>
         <?php elseif ($isExternal): ?>
-            <span class="pankh-course-card__tag"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>External</span>
+            <span class="mgv-course-card__tag"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>External</span>
         <?php endif; ?>
     </a>
-    <div class="pankh-course-card__body">
-        <h3 class="pankh-course-card__title">
+    <div class="mgv-course-card__body">
+        <h3 class="mgv-course-card__title">
             <a href="<?= esc($url, 'attr') ?>" class="stretched-link"><?= esc($course['title']) ?></a>
         </h3>
         <?php if (! empty($course['short_description'])): ?>
-            <p class="pankh-course-card__summary"><?= esc($course['short_description']) ?></p>
+            <p class="mgv-course-card__summary"><?= esc($course['short_description']) ?></p>
         <?php endif; ?>
-        <div class="pankh-course-card__footer">
+        <div class="mgv-course-card__footer">
             <span class="small text-muted-ink">
                 <?php if ($isExternal && $lessons === 0): ?>
                     <i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>External course
@@ -43,10 +43,10 @@ $priceLabel = course_price_label($course, $defaultCurrency);
                     <?php endif; ?>
                 <?php endif; ?>
             </span>
-            <span class="pankh-price">
+            <span class="mgv-price">
                 <?php if ($priceLabel !== ''): ?>
                     <?php if (course_on_sale($course)): ?>
-                        <span class="pankh-price__was"><?= esc(format_money($course['price'], $defaultCurrency)) ?></span>
+                        <span class="mgv-price__was"><?= esc(format_money($course['price'], $defaultCurrency)) ?></span>
                     <?php endif; ?>
                     <?= esc($priceLabel) ?>
                 <?php else: ?>

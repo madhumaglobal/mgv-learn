@@ -3,7 +3,7 @@
 namespace App\Libraries;
 
 /**
- * Secure password hashing helper for Pankh LMS.
+ * Secure password hashing helper for MGV Learn.
  *
  * Uses PHP's native Argon2id algorithm when available on the host PHP build,
  * falling back cleanly to PASSWORD_DEFAULT (Bcrypt) for shared hosting portability.

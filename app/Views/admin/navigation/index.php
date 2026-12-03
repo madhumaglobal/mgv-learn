@@ -60,13 +60,13 @@ $renderRow = static function (array $item, bool $isFirst, bool $isLast, bool $is
 
 <div class="row g-4">
     <div class="col-xl-7">
-        <div class="pankh-card">
-            <div class="pankh-card__header d-flex justify-content-between align-items-center">
+        <div class="mgv-card">
+            <div class="mgv-card__header d-flex justify-content-between align-items-center">
                 <h2 class="h6 fw-semibold mb-0">Header menu</h2>
                 <span class="small text-muted-ink"><?= esc(count($tree)) ?> of <?= esc($maxItems) ?> main items</span>
             </div>
             <?php if ($tree === []): ?>
-                <div class="pankh-card__body">
+                <div class="mgv-card__body">
                     <p class="text-secondary-ink mb-0">The header menu is empty. Add your first link using the form.</p>
                 </div>
             <?php else: ?>
@@ -86,9 +86,9 @@ $renderRow = static function (array $item, bool $isFirst, bool $isLast, bool $is
     </div>
 
     <div class="col-xl-5">
-        <div class="pankh-card" id="add-menu-item">
-            <div class="pankh-card__header"><h2 class="h6 fw-semibold mb-0">Add menu item</h2></div>
-            <div class="pankh-card__body">
+        <div class="mgv-card" id="add-menu-item">
+            <div class="mgv-card__header"><h2 class="h6 fw-semibold mb-0">Add menu item</h2></div>
+            <div class="mgv-card__body">
                 <?php if (count($tree) >= $maxItems): ?>
                     <p class="small text-secondary-ink">The main menu is full (<?= (int) $maxItems ?> items). You can still add items inside an existing dropdown by choosing a position.</p>
                 <?php endif; ?>

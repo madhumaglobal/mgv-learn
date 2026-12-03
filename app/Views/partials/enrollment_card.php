@@ -10,15 +10,15 @@ $canLearn = (bool) $enrollment['can_learn'];
 $started  = $enrollment['completed_lessons'] > 0 || ! empty($enrollment['last_accessed_at']);
 $finished = $enrollment['total_lessons'] > 0 && $percent >= 100;
 ?>
-<div class="pankh-card pankh-enrolled-card h-100">
-    <div class="pankh-enrolled-card__media" aria-hidden="true">
+<div class="mgv-card mgv-enrolled-card h-100">
+    <div class="mgv-enrolled-card__media" aria-hidden="true">
         <?php if ($thumb !== null): ?>
             <img src="<?= esc($thumb, 'attr') ?>" alt="" loading="lazy">
         <?php else: ?>
-            <span class="pankh-course-card__placeholder"><i class="bi bi-journal-bookmark"></i></span>
+            <span class="mgv-course-card__placeholder"><i class="bi bi-journal-bookmark"></i></span>
         <?php endif; ?>
     </div>
-    <div class="pankh-card__body d-flex flex-column flex-grow-1">
+    <div class="mgv-card__body d-flex flex-column flex-grow-1">
         <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
             <h3 class="h6 fw-semibold mb-0 text-break"><?= esc($enrollment['course_title']) ?></h3>
             <?php if ($finished && $canLearn): ?>

@@ -29,14 +29,14 @@ if ($rating === null && $quote === '' && ! $showAuthor && ! $showBadge) {
 
 $pad         = $compact ? 'p-3' : 'p-4';
 $nameClass   = $compact ? 'fw-semibold small text-truncate' : 'fw-semibold text-truncate';
-$quoteClass  = 'pankh-testimonial-card__quote' . ($compact ? ' small' : '') . ' mb-3 flex-grow-1';
+$quoteClass  = 'mgv-testimonial-card__quote' . ($compact ? ' small' : '') . ' mb-3 flex-grow-1';
 $avatarSize  = $compact ? 32 : 40;
-$avatarClass = 'pankh-testimonial-card__avatar' . ($compact ? ' pankh-testimonial-card__avatar--sm' : '') . ' flex-shrink-0';
+$avatarClass = 'mgv-testimonial-card__avatar' . ($compact ? ' mgv-testimonial-card__avatar--sm' : '') . ' flex-shrink-0';
 $badgeMax    = $compact ? '9rem' : '12rem';
 $authorPad   = $compact ? 'pt-2' : 'pt-3';
 $hasAbove    = $rating !== null || $quote !== '' || $showBadge;
 ?>
-<div class="pankh-testimonial-card__body d-flex flex-column flex-grow-1 <?= esc($pad, 'attr') ?>">
+<div class="mgv-testimonial-card__body d-flex flex-column flex-grow-1 <?= esc($pad, 'attr') ?>">
     <?php if ($rating !== null || $showBadge): ?>
         <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
             <?php if ($rating !== null): ?>

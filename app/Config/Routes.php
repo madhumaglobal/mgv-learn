@@ -3,7 +3,7 @@
 use CodeIgniter\Router\RouteCollection;
 
 /**
- * Pankh LMS Route Definitions
+ * MGV Learn Route Definitions
  *
  * Routing Conventions:
  * - Auto-routing is disabled (`Config\Routing::$autoRoute = false`).

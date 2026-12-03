@@ -89,7 +89,7 @@ final class PasswordResetTest extends FeatureTestCase
     {
         $config            = config(Email::class);
         $config->fromEmail = 'noreply@example.com';
-        $config->fromName  = 'Pankh LMS';
+        $config->fromName  = 'MGV Learn';
         $config->protocol  = 'smtp';
         $config->SMTPHost  = 'smtp.example.com';
 

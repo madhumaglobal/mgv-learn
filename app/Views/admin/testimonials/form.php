@@ -49,7 +49,7 @@ $backBtn  = '<a href="' . esc(url_to('admin.testimonials'), 'attr') . '" class="
                   novalidate>
                 <?= csrf_field() ?>
 
-                <div class="pankh-card p-4 mb-4">
+                <div class="mgv-card p-4 mb-4">
                     <h2 class="h6 text-uppercase text-body-secondary mb-3">Media format</h2>
 
                     <div class="mb-3">
@@ -122,7 +122,7 @@ $backBtn  = '<a href="' . esc(url_to('admin.testimonials'), 'attr') . '" class="
                             <label class="form-label d-block">Video orientation <span class="text-danger">*</span></label>
                             <div class="row g-2">
                                 <div class="col-12 col-sm-6">
-                                    <label class="pankh-choice-card d-flex align-items-start gap-2 p-3 border rounded cursor-pointer h-100"
+                                    <label class="mgv-choice-card d-flex align-items-start gap-2 p-3 border rounded cursor-pointer h-100"
                                            :class="orientation === 'horizontal' ? 'border-primary bg-primary-subtle bg-opacity-25' : ''">
                                         <input type="radio" class="form-check-input mt-1" name="video_orientation"
                                                value="<?= TestimonialModel::ORIENTATION_HORIZONTAL ?>"
@@ -137,7 +137,7 @@ $backBtn  = '<a href="' . esc(url_to('admin.testimonials'), 'attr') . '" class="
                                     </label>
                                 </div>
                                 <div class="col-12 col-sm-6">
-                                    <label class="pankh-choice-card d-flex align-items-start gap-2 p-3 border rounded cursor-pointer h-100"
+                                    <label class="mgv-choice-card d-flex align-items-start gap-2 p-3 border rounded cursor-pointer h-100"
                                            :class="orientation === 'vertical' ? 'border-primary bg-primary-subtle bg-opacity-25' : ''">
                                         <input type="radio" class="form-check-input mt-1" name="video_orientation"
                                                value="<?= TestimonialModel::ORIENTATION_VERTICAL ?>"
@@ -187,7 +187,7 @@ $backBtn  = '<a href="' . esc(url_to('admin.testimonials'), 'attr') . '" class="
                     </div>
                 </div>
 
-                <div class="pankh-card p-4 mb-4">
+                <div class="mgv-card p-4 mb-4">
                     <h2 class="h6 text-uppercase text-body-secondary mb-1">Learner &amp; testimonial details</h2>
                     <p class="small text-body-secondary mb-3">Optional. A testimonial can be just an image or a video.</p>
 
@@ -275,7 +275,7 @@ $backBtn  = '<a href="' . esc(url_to('admin.testimonials'), 'attr') . '" class="
         </div>
 
         <div class="col-12 col-lg-4">
-            <div class="pankh-card p-4 mb-4">
+            <div class="mgv-card p-4 mb-4">
                 <h2 class="h6 mb-2">How testimonials display</h2>
                 <ul class="small text-body-secondary mb-0 ps-3 d-flex flex-column gap-2">
                     <li>An image testimonial needs an image. A video testimonial needs an uploaded file or a YouTube / Vimeo link.</li>
@@ -285,7 +285,7 @@ $backBtn  = '<a href="' . esc(url_to('admin.testimonials'), 'attr') . '" class="
             </div>
 
             <?php if ($isEdit): ?>
-                <div class="pankh-card p-4 border-danger-subtle">
+                <div class="mgv-card p-4 border-danger-subtle">
                     <h2 class="h6 text-danger mb-2">Delete testimonial</h2>
                     <p class="small text-body-secondary mb-3">
                         This permanently removes the testimonial and its uploaded image.

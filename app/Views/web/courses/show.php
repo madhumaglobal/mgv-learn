@@ -17,7 +17,7 @@ $completedIds = $progress['completedIds'] ?? [];
 $typeCounts   = array_count_values(array_column(\App\Services\LearningService::lessonSequence($outline), 'lesson_type'));
 $duration     = format_duration($totalDuration);
 ?>
-<section class="pankh-course-hero">
+<section class="mgv-course-hero">
     <div class="container">
         <nav aria-label="Breadcrumb" class="mb-3">
             <ol class="breadcrumb small mb-0">
@@ -39,11 +39,11 @@ $duration     = format_duration($totalDuration);
                         <span class="badge rounded-pill text-bg-light border fw-medium"><i class="bi bi-star-fill text-warning me-1" aria-hidden="true"></i>Featured</span>
                     <?php endif; ?>
                 </div>
-                <h1 class="pankh-course-hero__title"><?= esc($course['title']) ?></h1>
+                <h1 class="mgv-course-hero__title"><?= esc($course['title']) ?></h1>
                 <?php if (! empty($course['short_description'])): ?>
                     <p class="lead text-secondary-ink mb-4"><?= esc($course['short_description']) ?></p>
                 <?php endif; ?>
-                <ul class="pankh-meta list-unstyled">
+                <ul class="mgv-meta list-unstyled">
                     <?php if ($lessonCount > 0): ?>
                         <li><i class="bi bi-layers" aria-hidden="true"></i><?= esc(count_label(count($outline), 'section')) ?></li>
                         <li><i class="bi bi-collection-play" aria-hidden="true"></i><?= esc(count_label($lessonCount, 'lesson')) ?></li>
@@ -61,14 +61,14 @@ $duration     = format_duration($totalDuration);
     <div class="container">
         <div class="row g-4 g-xl-5">
             <aside class="col-lg-4 order-lg-2">
-                <div class="pankh-course-aside">
-                    <div class="pankh-card overflow-hidden">
+                <div class="mgv-course-aside">
+                    <div class="mgv-card overflow-hidden">
                         <?php if ($thumb !== null): ?>
-                            <img src="<?= esc($thumb, 'attr') ?>" alt="" class="pankh-course-aside__cover">
+                            <img src="<?= esc($thumb, 'attr') ?>" alt="" class="mgv-course-aside__cover">
                         <?php else: ?>
-                            <div class="pankh-course-aside__cover pankh-course-card__placeholder" aria-hidden="true"><i class="bi bi-journal-bookmark"></i></div>
+                            <div class="mgv-course-aside__cover mgv-course-card__placeholder" aria-hidden="true"><i class="bi bi-journal-bookmark"></i></div>
                         <?php endif; ?>
-                        <div class="pankh-card__body p-4">
+                        <div class="mgv-card__body p-4">
                             <?= $this->include('web/courses/_enroll_panel') ?>
 
                             <?php if ($lessonCount > 0): ?>
@@ -90,17 +90,17 @@ $duration     = format_duration($totalDuration);
 
             <div class="col-lg-8 order-lg-1">
                 <?php if (! empty($course['description'])): ?>
-                    <div class="pankh-card mb-4">
-                        <div class="pankh-card__body p-4">
+                    <div class="mgv-card mb-4">
+                        <div class="mgv-card__body p-4">
                             <h2 class="h5 fw-bold mb-3">About this course</h2>
-                            <div class="pankh-prose"><?= format_paragraphs($course['description']) ?></div>
+                            <div class="mgv-prose"><?= format_paragraphs($course['description']) ?></div>
                         </div>
                     </div>
                 <?php endif; ?>
 
                 <?php if ($outline !== []): ?>
-                <div class="pankh-card" x-data="{ open: <?= esc(json_encode(array_fill(0, count($outline), true)), 'attr') ?> }">
-                    <div class="pankh-card__header d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <div class="mgv-card" x-data="{ open: <?= esc(json_encode(array_fill(0, count($outline), true)), 'attr') ?> }">
+                    <div class="mgv-card__header d-flex flex-wrap align-items-center justify-content-between gap-2">
                         <div>
                             <h2 class="h5 fw-bold mb-0">Curriculum</h2>
                             <div class="small text-muted-ink"><?= esc(count_label(count($outline), 'section')) ?> · <?= esc(count_label($lessonCount, 'lesson')) ?></div>
@@ -114,10 +114,10 @@ $duration     = format_duration($totalDuration);
 
                     <?php foreach ($outline as $index => $section): ?>
                         <?php $sectionDuration = format_duration(array_sum(array_column($section['lessons'], 'duration'))); ?>
-                        <div class="pankh-curriculum-section">
-                            <button type="button" class="pankh-curriculum-section__toggle" @click="open[<?= (int) $index ?>] = !open[<?= (int) $index ?>]"
+                        <div class="mgv-curriculum-section">
+                            <button type="button" class="mgv-curriculum-section__toggle" @click="open[<?= (int) $index ?>] = !open[<?= (int) $index ?>]"
                                     :aria-expanded="open[<?= (int) $index ?>] ? 'true' : 'false'" aria-controls="section-<?= (int) $section['id'] ?>">
-                                <i class="bi bi-chevron-down pankh-curriculum-section__chevron" :class="!open[<?= (int) $index ?>] && 'is-collapsed'" aria-hidden="true"></i>
+                                <i class="bi bi-chevron-down mgv-curriculum-section__chevron" :class="!open[<?= (int) $index ?>] && 'is-collapsed'" aria-hidden="true"></i>
                                 <span class="flex-grow-1 text-start">
                                     <span class="d-block fw-semibold"><?= esc($section['title']) ?></span>
                                     <?php if (! empty($section['description'])): ?>
@@ -136,7 +136,7 @@ $duration     = format_duration($totalDuration);
                                         ? url_to('student.learn.lesson', $slug, $lessonId)
                                         : ($isPreview ? url_to('web.courses.lesson', $slug, $lessonId) : null);
                                     ?>
-                                    <li class="pankh-curriculum-lesson">
+                                    <li class="mgv-curriculum-lesson">
                                         <i class="bi <?= $done ? 'bi-check-circle-fill text-success' : lesson_type_icon($lesson['lesson_type']) . ' text-muted-ink' ?>" aria-hidden="true"></i>
                                         <span class="flex-grow-1 min-w-0">
                                             <?php if ($href !== null): ?>

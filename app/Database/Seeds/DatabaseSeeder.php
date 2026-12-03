@@ -5,13 +5,13 @@ namespace App\Database\Seeds;
 use CodeIgniter\Database\Seeder;
 
 /**
- * Root database seeder for Pankh LMS.
+ * Root database seeder for MGV Learn.
  *
  * Run with: php spark db:seed DatabaseSeeder
  *
  * - Always seeds default settings and initial admin (from env vars in production).
  * - Seeds sample courses outside production, and also during the web installer
- *   when PANKH_SEED_DEMO=1. A later production `spark db:seed` does not add them.
+ *   when MGV_SEED_DEMO=1. A later production `spark db:seed` does not add them.
  */
 class DatabaseSeeder extends Seeder
 {

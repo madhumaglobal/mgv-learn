@@ -26,9 +26,9 @@ $showTestimonials = old('show_testimonials', null, false) !== null
 
     <div class="row g-4">
         <div class="col-xl-8">
-            <div class="pankh-card mb-4">
-                <div class="pankh-card__header"><h2 class="h6 fw-semibold mb-0">Page content</h2></div>
-                <div class="pankh-card__body">
+            <div class="mgv-card mb-4">
+                <div class="mgv-card__header"><h2 class="h6 fw-semibold mb-0">Page content</h2></div>
+                <div class="mgv-card__body">
                     <div class="mb-3">
                         <label for="field-title" class="form-label fw-medium">Title</label>
                         <input type="text" id="field-title" name="title" maxlength="200" required
@@ -57,9 +57,9 @@ $showTestimonials = old('show_testimonials', null, false) !== null
         </div>
 
         <div class="col-xl-4">
-            <div class="pankh-card mb-4">
-                <div class="pankh-card__header"><h2 class="h6 fw-semibold mb-0">Visibility</h2></div>
-                <div class="pankh-card__body">
+            <div class="mgv-card mb-4">
+                <div class="mgv-card__header"><h2 class="h6 fw-semibold mb-0">Visibility</h2></div>
+                <div class="mgv-card__body">
                     <div class="mb-3">
                         <label for="field-status" class="form-label fw-medium">Status</label>
                         <select id="field-status" name="status" class="form-select<?= invalid_class('status') ?>">
@@ -85,9 +85,9 @@ $showTestimonials = old('show_testimonials', null, false) !== null
                 </div>
             </div>
 
-            <div class="pankh-card mb-4">
-                <div class="pankh-card__header"><h2 class="h6 fw-semibold mb-0">Web address &amp; search</h2></div>
-                <div class="pankh-card__body">
+            <div class="mgv-card mb-4">
+                <div class="mgv-card__header"><h2 class="h6 fw-semibold mb-0">Web address &amp; search</h2></div>
+                <div class="mgv-card__body">
                     <div class="mb-3">
                         <label for="field-slug" class="form-label fw-medium">URL slug <span class="text-muted-ink fw-normal">(optional)</span></label>
                         <div class="input-group">
@@ -122,8 +122,8 @@ $showTestimonials = old('show_testimonials', null, false) !== null
 </form>
 
 <?php if ($isEdit): ?>
-    <div class="pankh-card border-danger-subtle mt-4">
-        <div class="pankh-card__body d-flex flex-wrap align-items-center justify-content-between gap-3">
+    <div class="mgv-card border-danger-subtle mt-4">
+        <div class="mgv-card__body d-flex flex-wrap align-items-center justify-content-between gap-3">
             <div>
                 <h2 class="h6 fw-semibold mb-1">Delete this page</h2>
                 <p class="small text-secondary-ink mb-0">This also removes any menu links that point to it.</p>

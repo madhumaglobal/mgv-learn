@@ -22,7 +22,7 @@ use CodeIgniter\Test\DatabaseTestTrait;
 use Tests\Support\UsesTemporaryUploads;
 
 /**
- * Verifies all 10 Pankh LMS migrations, models, constraints, transactional
+ * Verifies all 10 MGV Learn migrations, models, constraints, transactional
  * services, password hashing, auth service, and seeders.
  *
  * @internal
@@ -277,7 +277,7 @@ final class FoundationDatabaseTest extends CIUnitTestCase
         $this->assertSame(1, model(OrderItemModel::class)->countAllResults());
         $this->assertSame(1, model(PaymentModel::class)->countAllResults());
         $this->assertSame(1, model(LessonProgressModel::class)->countAllResults());
-        $this->assertSame('Pankh LMS', model(SettingModel::class)->getValue('site_name'));
+        $this->assertSame('MGV Learn', model(SettingModel::class)->getValue('site_name'));
 
         $pdfLesson = model(LessonModel::class)->where('lesson_type', LessonModel::TYPE_PDF)->first();
         $this->assertNotNull(service('uploadStorage')->path(UploadStorage::LESSON_FILES, $pdfLesson['attachment']));

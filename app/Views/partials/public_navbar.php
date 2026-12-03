@@ -17,20 +17,20 @@ $stripFixed = ! empty($topStripFixed);
 <?php if (! $stripFixed): ?>
     <?= view('partials/public_top_strip', [], ['saveData' => false]) ?>
 <?php endif; ?>
-<header class="pankh-site-header<?= $stripFixed ? ' pankh-site-header--fixed' : ' sticky-top' ?>">
+<header class="mgv-site-header<?= $stripFixed ? ' mgv-site-header--fixed' : ' sticky-top' ?>">
     <?php if ($stripFixed): ?>
         <?= view('partials/public_top_strip', [], ['saveData' => false]) ?>
     <?php endif; ?>
-    <nav class="navbar navbar-expand-lg pankh-public-navbar" aria-label="Primary navigation">
+    <nav class="navbar navbar-expand-lg mgv-public-navbar" aria-label="Primary navigation">
         <div class="container">
             <?= view('partials/brand_mark', ['brandHref' => url_to('web.home')]) ?>
 
-            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#pankhPublicNav" aria-controls="pankhPublicNav" aria-expanded="false" aria-label="Toggle navigation">
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mgvPublicNav" aria-controls="mgvPublicNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
-            <div class="collapse navbar-collapse" id="pankhPublicNav">
-                <ul class="navbar-nav pankh-public-nav mx-lg-auto mt-3 mt-lg-0">
+            <div class="collapse navbar-collapse" id="mgvPublicNav">
+                <ul class="navbar-nav mgv-public-nav mx-lg-auto mt-3 mt-lg-0">
                     <?php foreach ($links as $link): ?>
                         <?php
                         $kids        = $link['children'] ?? [];
@@ -43,18 +43,18 @@ $stripFixed = ! empty($topStripFixed);
                                 <a class="nav-link<?= $isActive ? ' active' : '' ?>"<?= $linkAttrs($link) ?><?= $isActive ? ' aria-current="page"' : '' ?>><?= esc($link['label']) ?></a>
                             </li>
                         <?php else: ?>
-                            <li class="nav-item dropdown pankh-dropdown<?= $link['url'] !== null ? ' pankh-dropdown--split' : '' ?><?= $isActive ? ' is-active' : '' ?>">
+                            <li class="nav-item dropdown mgv-dropdown<?= $link['url'] !== null ? ' mgv-dropdown--split' : '' ?><?= $isActive ? ' is-active' : '' ?>">
                                 <?php if ($link['url'] !== null): ?>
-                                    <a class="nav-link pankh-dropdown__link"<?= $linkAttrs($link) ?><?= $activeNav === $link['key'] ? ' aria-current="page"' : '' ?>><?= esc($link['label']) ?></a>
-                                    <button type="button" class="nav-link pankh-dropdown__caret" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
-                                        <i class="bi bi-chevron-down pankh-dropdown__chevron" aria-hidden="true"></i><span class="visually-hidden">Show <?= esc($link['label']) ?> menu</span>
+                                    <a class="nav-link mgv-dropdown__link"<?= $linkAttrs($link) ?><?= $activeNav === $link['key'] ? ' aria-current="page"' : '' ?>><?= esc($link['label']) ?></a>
+                                    <button type="button" class="nav-link mgv-dropdown__caret" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
+                                        <i class="bi bi-chevron-down mgv-dropdown__chevron" aria-hidden="true"></i><span class="visually-hidden">Show <?= esc($link['label']) ?> menu</span>
                                     </button>
                                 <?php else: ?>
-                                    <button type="button" class="nav-link pankh-dropdown__toggle" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
-                                        <span><?= esc($link['label']) ?></span><i class="bi bi-chevron-down pankh-dropdown__chevron" aria-hidden="true"></i>
+                                    <button type="button" class="nav-link mgv-dropdown__toggle" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
+                                        <span><?= esc($link['label']) ?></span><i class="bi bi-chevron-down mgv-dropdown__chevron" aria-hidden="true"></i>
                                     </button>
                                 <?php endif; ?>
-                                <ul class="dropdown-menu pankh-dropdown__menu">
+                                <ul class="dropdown-menu mgv-dropdown__menu">
                                     <?php foreach ($kids as $kid): ?>
                                         <li><a class="dropdown-item<?= $activeNav === $kid['key'] ? ' active' : '' ?>"<?= $linkAttrs($kid) ?><?= $activeNav === $kid['key'] ? ' aria-current="page"' : '' ?>><?= esc($kid['label']) ?></a></li>
                                     <?php endforeach; ?>
@@ -65,7 +65,7 @@ $stripFixed = ! empty($topStripFixed);
                 </ul>
 
                 <?php if ($homeRoute !== null || ! empty($studentLoginEnabled) || ! empty($headerCta)): ?>
-                    <ul class="navbar-nav pankh-public-nav pankh-public-nav--account align-items-lg-center mt-3 mt-lg-0 pb-3 pb-lg-0">
+                    <ul class="navbar-nav mgv-public-nav mgv-public-nav--account align-items-lg-center mt-3 mt-lg-0 pb-3 pb-lg-0">
                         <?php if ($homeRoute !== null): ?>
                             <li class="nav-item">
                                 <a class="nav-link" href="<?= url_to($isStudent ? 'student.courses' : $homeRoute) ?>">
@@ -103,5 +103,5 @@ $stripFixed = ! empty($topStripFixed);
     </nav>
 </header>
 <?php if ($stripFixed): ?>
-    <div class="pankh-site-header-spacer" aria-hidden="true"></div>
+    <div class="mgv-site-header-spacer" aria-hidden="true"></div>
 <?php endif; ?>

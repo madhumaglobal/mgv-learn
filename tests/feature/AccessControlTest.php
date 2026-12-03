@@ -106,7 +106,7 @@ final class AccessControlTest extends FeatureTestCase
     {
         $this->seed(DatabaseSeeder::class);
 
-        $student = model(UserModel::class)->findByEmail('student@pankhlms.local');
+        $student = model(UserModel::class)->findByEmail('student@mgvlms.local');
         $db      = db_connect();
 
         foreach (['pending' => '100.00', 'refunded' => '200.00', 'failed' => '300.00'] as $status => $total) {
@@ -191,12 +191,12 @@ final class AccessControlTest extends FeatureTestCase
     public function testStudentPagesShowOnlyTheirOwnEnrollmentsAndProgress(): void
     {
         $this->seed(DatabaseSeeder::class);
-        $student = model(UserModel::class)->findByEmail('student@pankhlms.local');
+        $student = model(UserModel::class)->findByEmail('student@mgvlms.local');
         $other   = $this->createUser(['name' => 'Other Learner', 'email' => 'other@example.com']);
 
         $dashboard = $this->actingAs($student)->get('/student');
         $dashboard->assertOK();
-        $dashboard->assertSee('Getting Started with Pankh LMS');
+        $dashboard->assertSee('Getting Started with MGV Learn');
         $dashboard->assertSee('1 of 2 lessons');
         $dashboard->assertSee('50%');
 
@@ -206,7 +206,7 @@ final class AccessControlTest extends FeatureTestCase
 
         $otherCourses = $this->actingAs($other)->get('/student/courses');
         $otherCourses->assertOK();
-        $otherCourses->assertDontSee('Getting Started with Pankh LMS');
+        $otherCourses->assertDontSee('Getting Started with MGV Learn');
         $otherCourses->assertSee('No courses yet');
     }
 

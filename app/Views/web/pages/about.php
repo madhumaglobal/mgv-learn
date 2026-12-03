@@ -68,10 +68,10 @@ $ctaPrimaryTarget   = $resolveUrl($a('about_cta_button_url'), url_to('web.course
 $ctaSecondaryLabel  = $a('about_cta_secondary_label');
 $ctaSecondaryTarget = $resolveUrl($a('about_cta_secondary_url'), url_to('web.contact'));
 ?>
-<section class="pankh-page-hero">
+<section class="mgv-page-hero">
     <div class="container">
         <?php if ($heroEyebrow !== ''): ?>
-            <span class="pankh-eyebrow mb-3"><i class="bi bi-stars" aria-hidden="true"></i><?= esc($heroEyebrow) ?></span>
+            <span class="mgv-eyebrow mb-3"><i class="bi bi-stars" aria-hidden="true"></i><?= esc($heroEyebrow) ?></span>
         <?php endif; ?>
         <h1 class="h2 fw-bold mb-2"><?= esc($heroTitle) ?></h1>
         <?php if ($heroSubtitle !== ''): ?>
@@ -86,7 +86,7 @@ $hasImage        = ! empty($storyImageUrl);
 $inlineSidebar   = ! $hasImage && $showSidebar;
 $separateSidebar = $hasImage && $showSidebar;
 ?>
-<section class="pankh-section">
+<section class="mgv-section">
     <div class="container">
         <div class="row g-4 g-lg-5 <?= $hasImage ? 'align-items-center' : 'align-items-start' ?>">
             <div class="<?= $hasImage ? 'col-lg-6' : ($inlineSidebar ? 'col-lg-7' : 'col-lg-9') ?>">
@@ -94,7 +94,7 @@ $separateSidebar = $hasImage && $showSidebar;
                     <h2 class="h4 fw-bold mb-3"><?= esc($storyTitle) ?></h2>
                 <?php endif; ?>
                 <?php if (trim($aboutContent) !== ''): ?>
-                    <div class="pankh-prose pankh-prose--lg"><?= format_paragraphs($aboutContent) ?></div>
+                    <div class="mgv-prose mgv-prose--lg"><?= format_paragraphs($aboutContent) ?></div>
                 <?php endif; ?>
 
                 <?php if ($primaryLabel !== '' || $secondaryLabel !== ''): ?>
@@ -111,14 +111,14 @@ $separateSidebar = $hasImage && $showSidebar;
 
             <?php if ($hasImage): ?>
                 <div class="col-lg-6">
-                    <div class="pankh-card overflow-hidden">
-                        <img src="<?= esc($storyImageUrl, 'attr') ?>" alt="<?= esc($storyTitle !== '' ? $storyTitle : $heroTitle, 'attr') ?>" class="pankh-about-story-img">
+                    <div class="mgv-card overflow-hidden">
+                        <img src="<?= esc($storyImageUrl, 'attr') ?>" alt="<?= esc($storyTitle !== '' ? $storyTitle : $heroTitle, 'attr') ?>" class="mgv-about-story-img">
                     </div>
                 </div>
             <?php elseif ($inlineSidebar): ?>
                 <div class="col-lg-5">
-                    <div class="pankh-card">
-                        <div class="pankh-card__body p-4">
+                    <div class="mgv-card">
+                        <div class="mgv-card__body p-4">
                             <?php if ($a('about_sidebar_title') !== ''): ?>
                                 <h2 class="h6 fw-bold mb-3"><?= esc($a('about_sidebar_title')) ?></h2>
                             <?php endif; ?>
@@ -126,7 +126,7 @@ $separateSidebar = $hasImage && $showSidebar;
                                 <ul class="list-unstyled mb-0 d-flex flex-column gap-3">
                                     <?php foreach ($highlights as $item): ?>
                                         <li class="d-flex gap-3">
-                                            <span class="pankh-feature-icon"><i class="bi <?= esc($item['icon'], 'attr') ?>" aria-hidden="true"></i></span>
+                                            <span class="mgv-feature-icon"><i class="bi <?= esc($item['icon'], 'attr') ?>" aria-hidden="true"></i></span>
                                             <div>
                                                 <?php if ($item['title'] !== ''): ?><div class="fw-semibold"><?= esc($item['title']) ?></div><?php endif; ?>
                                                 <?php if ($item['text'] !== ''): ?><div class="small text-secondary-ink"><?= esc($item['text']) ?></div><?php endif; ?>
@@ -151,8 +151,8 @@ $separateSidebar = $hasImage && $showSidebar;
         </div>
 
         <?php if ($separateSidebar && ($highlights !== [] || ($showStats && $stats['courses'] > 0))): ?>
-            <div class="pankh-card mt-5">
-                <div class="pankh-card__body p-4 p-lg-5">
+            <div class="mgv-card mt-5">
+                <div class="mgv-card__body p-4 p-lg-5">
                     <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
                         <?php if ($a('about_sidebar_title') !== ''): ?>
                             <h2 class="h5 fw-bold mb-0"><?= esc($a('about_sidebar_title')) ?></h2>
@@ -177,7 +177,7 @@ $separateSidebar = $hasImage && $showSidebar;
                             <?php foreach ($highlights as $item): ?>
                                 <div class="col-md-4">
                                     <div class="d-flex gap-3">
-                                        <span class="pankh-feature-icon"><i class="bi <?= esc($item['icon'], 'attr') ?>" aria-hidden="true"></i></span>
+                                        <span class="mgv-feature-icon"><i class="bi <?= esc($item['icon'], 'attr') ?>" aria-hidden="true"></i></span>
                                         <div>
                                             <?php if ($item['title'] !== ''): ?><div class="fw-semibold mb-1"><?= esc($item['title']) ?></div><?php endif; ?>
                                             <?php if ($item['text'] !== ''): ?><div class="small text-secondary-ink"><?= esc($item['text']) ?></div><?php endif; ?>
@@ -195,12 +195,12 @@ $separateSidebar = $hasImage && $showSidebar;
 
 <!-- Mission & Vision -->
 <?php if ($showMission && ($a('about_mission_title') !== '' || $hasMissionCards)): ?>
-    <section class="pankh-section pankh-band" aria-labelledby="about-mission-heading">
+    <section class="mgv-section mgv-band" aria-labelledby="about-mission-heading">
         <div class="container">
-            <div class="pankh-section-heading pankh-section-heading--center">
+            <div class="mgv-section-heading mgv-section-heading--center">
                 <div>
                     <?php if ($a('about_mission_eyebrow') !== ''): ?>
-                        <span class="pankh-section-eyebrow"><?= esc($a('about_mission_eyebrow')) ?></span>
+                        <span class="mgv-section-eyebrow"><?= esc($a('about_mission_eyebrow')) ?></span>
                     <?php endif; ?>
                     <?php if ($a('about_mission_title') !== ''): ?>
                         <h2 id="about-mission-heading"><?= esc($a('about_mission_title')) ?></h2>
@@ -212,9 +212,9 @@ $separateSidebar = $hasImage && $showSidebar;
                 <div class="row g-4">
                     <?php if ($missionTitle !== '' || $missionText !== ''): ?>
                         <div class="col-md-6">
-                            <div class="pankh-card h-100">
-                                <div class="pankh-card__body p-4 p-lg-5">
-                                    <span class="pankh-feature-icon mb-3"><i class="bi bi-bullseye" aria-hidden="true"></i></span>
+                            <div class="mgv-card h-100">
+                                <div class="mgv-card__body p-4 p-lg-5">
+                                    <span class="mgv-feature-icon mb-3"><i class="bi bi-bullseye" aria-hidden="true"></i></span>
                                     <?php if ($missionTitle !== ''): ?><h3 class="h5 fw-bold mb-2"><?= esc($missionTitle) ?></h3><?php endif; ?>
                                     <?php if ($missionText !== ''): ?><p class="text-secondary-ink mb-0"><?= esc($missionText) ?></p><?php endif; ?>
                                 </div>
@@ -223,9 +223,9 @@ $separateSidebar = $hasImage && $showSidebar;
                     <?php endif; ?>
                     <?php if ($visionTitle !== '' || $visionText !== ''): ?>
                         <div class="col-md-6">
-                            <div class="pankh-card h-100">
-                                <div class="pankh-card__body p-4 p-lg-5">
-                                    <span class="pankh-feature-icon mb-3"><i class="bi bi-compass" aria-hidden="true"></i></span>
+                            <div class="mgv-card h-100">
+                                <div class="mgv-card__body p-4 p-lg-5">
+                                    <span class="mgv-feature-icon mb-3"><i class="bi bi-compass" aria-hidden="true"></i></span>
                                     <?php if ($visionTitle !== ''): ?><h3 class="h5 fw-bold mb-2"><?= esc($visionTitle) ?></h3><?php endif; ?>
                                     <?php if ($visionText !== ''): ?><p class="text-secondary-ink mb-0"><?= esc($visionText) ?></p><?php endif; ?>
                                 </div>
@@ -240,12 +240,12 @@ $separateSidebar = $hasImage && $showSidebar;
 
 <!-- Core Principles / Values -->
 <?php if ($showValues && ($a('about_values_title') !== '' || $values !== [])): ?>
-    <section class="pankh-section" aria-labelledby="about-values-heading">
+    <section class="mgv-section" aria-labelledby="about-values-heading">
         <div class="container">
-            <div class="pankh-section-heading pankh-section-heading--center">
+            <div class="mgv-section-heading mgv-section-heading--center">
                 <div>
                     <?php if ($a('about_values_eyebrow') !== ''): ?>
-                        <span class="pankh-section-eyebrow"><?= esc($a('about_values_eyebrow')) ?></span>
+                        <span class="mgv-section-eyebrow"><?= esc($a('about_values_eyebrow')) ?></span>
                     <?php endif; ?>
                     <?php if ($a('about_values_title') !== ''): ?>
                         <h2 id="about-values-heading"><?= esc($a('about_values_title')) ?></h2>
@@ -260,8 +260,8 @@ $separateSidebar = $hasImage && $showSidebar;
                 <div class="row g-4">
                     <?php foreach ($values as $val): ?>
                         <div class="col-md-6 col-lg-3">
-                            <div class="pankh-feature-card pankh-feature-card--center h-100">
-                                <span class="pankh-feature-icon"><i class="bi <?= esc($val['icon'], 'attr') ?>" aria-hidden="true"></i></span>
+                            <div class="mgv-feature-card mgv-feature-card--center h-100">
+                                <span class="mgv-feature-icon"><i class="bi <?= esc($val['icon'], 'attr') ?>" aria-hidden="true"></i></span>
                                 <?php if ($val['title'] !== ''): ?><h3><?= esc($val['title']) ?></h3><?php endif; ?>
                                 <?php if ($val['text'] !== ''): ?><p><?= esc($val['text']) ?></p><?php endif; ?>
                             </div>
@@ -277,13 +277,13 @@ $separateSidebar = $hasImage && $showSidebar;
 <?php if ($showCta && ($a('about_cta_title') !== '' || $a('about_cta_text') !== '')): ?>
     <section class="pb-5">
         <div class="container">
-            <div class="pankh-cta">
+            <div class="mgv-cta">
                 <div>
                     <?php if ($a('about_cta_title') !== ''): ?>
                         <h2 class="h3 fw-bold mb-2"><?= esc($a('about_cta_title')) ?></h2>
                     <?php endif; ?>
                     <?php if ($a('about_cta_text') !== ''): ?>
-                        <p class="mb-0 pankh-cta__text"><?= esc($a('about_cta_text')) ?></p>
+                        <p class="mb-0 mgv-cta__text"><?= esc($a('about_cta_text')) ?></p>
                     <?php endif; ?>
                 </div>
                 <div class="d-flex flex-wrap gap-2 align-self-center">

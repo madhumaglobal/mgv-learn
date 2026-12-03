@@ -41,8 +41,8 @@ $sectionCount = count($outline);
     $isLast     = $index === $sectionCount - 1;
     $lessonList = $section['lessons'];
     ?>
-    <section class="pankh-card pankh-section mb-3" id="section-<?= $sectionId ?>" x-data="{ editing: <?= $hasErrors ? 'true' : 'false' ?> }">
-        <div class="pankh-card__header d-flex flex-wrap align-items-start justify-content-between gap-2">
+    <section class="mgv-card mgv-section mb-3" id="section-<?= $sectionId ?>" x-data="{ editing: <?= $hasErrors ? 'true' : 'false' ?> }">
+        <div class="mgv-card__header d-flex flex-wrap align-items-start justify-content-between gap-2">
             <div class="min-w-0" x-show="!editing">
                 <div class="small text-muted-ink fw-medium">Section <?= $index + 1 ?></div>
                 <h2 class="h6 fw-semibold mb-0 text-break"><?= esc($section['title']) ?></h2>
@@ -98,18 +98,18 @@ $sectionCount = count($outline);
         </div>
 
         <?php if ($lessonList === []): ?>
-            <div class="pankh-card__body text-center py-4">
+            <div class="mgv-card__body text-center py-4">
                 <p class="small text-secondary-ink mb-2">No lessons in this section yet.</p>
                 <a href="<?= url_to('admin.lessons.new', $courseId) ?>?section=<?= $sectionId ?>" class="btn btn-sm btn-primary">
                     <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Add lesson
                 </a>
             </div>
         <?php else: ?>
-            <ol class="list-unstyled mb-0 pankh-lesson-list">
+            <ol class="list-unstyled mb-0 mgv-lesson-list">
                 <?php foreach ($lessonList as $position => $lesson): ?>
                     <?php $lessonId = (int) $lesson['id']; ?>
-                    <li class="pankh-lesson-row">
-                        <span class="pankh-lesson-row__icon" aria-hidden="true"><i class="bi <?= lesson_type_icon($lesson['lesson_type']) ?>"></i></span>
+                    <li class="mgv-lesson-row">
+                        <span class="mgv-lesson-row__icon" aria-hidden="true"><i class="bi <?= lesson_type_icon($lesson['lesson_type']) ?>"></i></span>
                         <div class="min-w-0 flex-grow-1">
                             <a href="<?= url_to('admin.lessons.edit', $courseId, $lessonId) ?>" class="fw-medium text-dark text-decoration-none text-break"><?= esc($lesson['title']) ?></a>
                             <div class="d-flex flex-wrap align-items-center gap-2 small text-muted-ink">
@@ -150,7 +150,7 @@ $sectionCount = count($outline);
                     </li>
                 <?php endforeach; ?>
             </ol>
-            <div class="pankh-card__body border-top py-2">
+            <div class="mgv-card__body border-top py-2">
                 <a href="<?= url_to('admin.lessons.new', $courseId) ?>?section=<?= $sectionId ?>" class="btn btn-sm btn-link text-decoration-none px-0">
                     <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Add lesson to this section
                 </a>
@@ -160,14 +160,14 @@ $sectionCount = count($outline);
 <?php endforeach; ?>
 
 <?php $newHasErrors = $openForm === 'section-new'; ?>
-<section class="pankh-card<?= $sectionCount === 0 ? '' : ' mt-4' ?>" id="add-section">
-    <div class="pankh-card__header">
+<section class="mgv-card<?= $sectionCount === 0 ? '' : ' mt-4' ?>" id="add-section">
+    <div class="mgv-card__header">
         <h2 class="h6 fw-semibold mb-0"><?= $sectionCount === 0 ? 'Start with your first section' : 'Add a section' ?></h2>
         <?php if ($sectionCount === 0): ?>
             <p class="small text-secondary-ink mb-0 mt-1">Sections group related lessons, for example “Getting started” or “Week 1”.</p>
         <?php endif; ?>
     </div>
-    <form method="post" action="<?= url_to('admin.sections.create', $courseId) ?>" class="pankh-card__body" novalidate>
+    <form method="post" action="<?= url_to('admin.sections.create', $courseId) ?>" class="mgv-card__body" novalidate>
         <?= csrf_field() ?>
         <input type="hidden" name="form_key" value="section-new">
         <div class="row g-3">

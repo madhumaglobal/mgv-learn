@@ -306,7 +306,7 @@ final class EnquiriesAndEmailTest extends FeatureTestCase
         $this->actingAs($this->admin)->post('/admin/email', array_merge([
             'mail_protocol'        => 'smtp',
             'mail_from_email'      => 'sender@example.com',
-            'mail_from_name'       => 'Pankh Support',
+            'mail_from_name'       => 'MGV Support',
             'smtp_host'            => 'smtp.example.com',
             'smtp_port'            => '587',
             'smtp_encryption'      => 'tls',

@@ -12,8 +12,8 @@ $items     = [
     ['route' => 'student.profile', 'key' => 'profile', 'icon' => 'bi-person-circle', 'label' => 'My Profile'],
 ];
 ?>
-<aside class="pankh-sidebar pankh-sidebar--light" :class="{ 'is-open': sidebarOpen }" aria-label="Student navigation">
-    <div class="pankh-sidebar__header">
+<aside class="mgv-sidebar mgv-sidebar--light" :class="{ 'is-open': sidebarOpen }" aria-label="Student navigation">
+    <div class="mgv-sidebar__header">
         <?= view('partials/brand_mark', [
             'brandHref' => url_to('student.dashboard'),
             'badge'     => 'Student',
@@ -23,19 +23,19 @@ $items     = [
         </button>
     </div>
 
-    <div class="pankh-sidebar__body">
+    <div class="mgv-sidebar__body">
         <nav>
             <?php foreach ($items as $item): ?>
-                <a href="<?= url_to($item['route']) ?>" class="pankh-nav-link<?= $activeNav === $item['key'] ? ' active' : '' ?>"<?= $activeNav === $item['key'] ? ' aria-current="page"' : '' ?>>
+                <a href="<?= url_to($item['route']) ?>" class="mgv-nav-link<?= $activeNav === $item['key'] ? ' active' : '' ?>"<?= $activeNav === $item['key'] ? ' aria-current="page"' : '' ?>>
                     <i class="bi <?= $item['icon'] ?>" aria-hidden="true"></i>
                     <span><?= esc($item['label']) ?></span>
                 </a>
             <?php endforeach; ?>
-            <?= view('partials/logout_form', ['buttonClass' => 'pankh-nav-link pankh-nav-link--button', 'label' => 'Logout']) ?>
+            <?= view('partials/logout_form', ['buttonClass' => 'mgv-nav-link mgv-nav-link--button', 'label' => 'Logout']) ?>
         </nav>
     </div>
 
-    <div class="pankh-sidebar__footer">
-        <?= esc(config(\Config\Pankh::class)->appName) ?>
+    <div class="mgv-sidebar__footer">
+        <?= esc(config(\Config\MGV::class)->appName) ?>
     </div>
 </aside>

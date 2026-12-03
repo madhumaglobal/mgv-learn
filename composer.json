@@ -1,9 +1,9 @@
 {
-    "name": "pankh-lms/pankh-lms",
-    "description": "Pankh LMS — Open-source, self-hosted Learning Management System built on CodeIgniter 4.",
+    "name": "mgv-lms/mgv-lms",
+    "description": "MGV Learn — Open-source, self-hosted Learning Management System built on CodeIgniter 4.",
     "license": "MIT",
     "type": "project",
-    "homepage": "https://pankhlms.org",
+    "homepage": "https://mgvlms.org",
     "support": {
         "forum": "https://forum.codeigniter.com/",
         "source": "https://github.com/codeigniter4/CodeIgniter4",

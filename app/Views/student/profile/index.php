@@ -5,12 +5,12 @@
 
 <div class="row g-3 g-lg-4">
     <div class="col-lg-7">
-        <form method="post" action="<?= url_to('student.profile.update') ?>" class="pankh-card mb-4" novalidate>
+        <form method="post" action="<?= url_to('student.profile.update') ?>" class="mgv-card mb-4" novalidate>
             <?= csrf_field() ?>
-            <div class="pankh-card__header">
+            <div class="mgv-card__header">
                 <h2 class="h6 fw-semibold mb-0">Account details</h2>
             </div>
-            <div class="pankh-card__body">
+            <div class="mgv-card__body">
                 <div class="mb-3">
                     <label for="field-name" class="form-label fw-medium">Full name</label>
                     <input type="text" id="field-name" name="name" maxlength="150" required autocomplete="name"
@@ -35,19 +35,19 @@
                     <?= field_error('email_password') ?>
                 </div>
             </div>
-            <div class="pankh-card__header border-top border-bottom-0 d-flex justify-content-end">
+            <div class="mgv-card__header border-top border-bottom-0 d-flex justify-content-end">
                 <button type="submit" class="btn btn-primary">
                     <i class="bi bi-check2 me-1" aria-hidden="true"></i>Save changes
                 </button>
             </div>
         </form>
 
-        <form method="post" action="<?= url_to('student.profile.password') ?>" class="pankh-card" id="password" novalidate>
+        <form method="post" action="<?= url_to('student.profile.password') ?>" class="mgv-card" id="password" novalidate>
             <?= csrf_field() ?>
-            <div class="pankh-card__header">
+            <div class="mgv-card__header">
                 <h2 class="h6 fw-semibold mb-0">Change password</h2>
             </div>
-            <div class="pankh-card__body">
+            <div class="mgv-card__body">
                 <?= view('partials/password_input', [
                     'name'         => 'current_password',
                     'label'        => 'Current password',
@@ -67,7 +67,7 @@
                     'help'         => null,
                 ]) ?>
             </div>
-            <div class="pankh-card__header border-top border-bottom-0 d-flex justify-content-end">
+            <div class="mgv-card__header border-top border-bottom-0 d-flex justify-content-end">
                 <button type="submit" class="btn btn-primary">
                     <i class="bi bi-shield-lock me-1" aria-hidden="true"></i>Update password
                 </button>
@@ -76,11 +76,11 @@
     </div>
 
     <div class="col-lg-5">
-        <div class="pankh-card">
-            <div class="pankh-card__header">
+        <div class="mgv-card">
+            <div class="mgv-card__header">
                 <h2 class="h6 fw-semibold mb-0">Account</h2>
             </div>
-            <div class="pankh-card__body">
+            <div class="mgv-card__body">
                 <dl class="row small mb-0">
                     <dt class="col-5 text-muted-ink fw-medium">Account type</dt>
                     <dd class="col-7 text-capitalize"><?= esc((string) $currentUser['role']) ?></dd>

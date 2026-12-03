@@ -14,17 +14,17 @@ $builtIn   = [
 ?>
 <?= view('partials/page_header', ['pageTitle' => $pageTitle, 'pageSubtitle' => $pageSubtitle, 'actionsHtml' => $newButton], ['saveData' => false]) ?>
 
-<div class="pankh-card mb-4">
-    <div class="pankh-card__header d-flex flex-wrap align-items-center justify-content-between gap-2">
+<div class="mgv-card mb-4">
+    <div class="mgv-card__header d-flex flex-wrap align-items-center justify-content-between gap-2">
         <h2 class="h6 fw-semibold mb-0">Built-in pages</h2>
         <a href="<?= url_to('admin.settings') ?>" class="btn btn-sm btn-outline-secondary"><i class="bi bi-gear me-1" aria-hidden="true"></i>Settings</a>
     </div>
-    <div class="pankh-card__body">
+    <div class="mgv-card__body">
         <div class="row g-3">
             <?php foreach ($builtIn as $item): ?>
                 <div class="col-md-4">
                     <div class="d-flex gap-3">
-                        <span class="pankh-feature-icon"><i class="bi <?= esc($item['icon'], 'attr') ?>" aria-hidden="true"></i></span>
+                        <span class="mgv-feature-icon"><i class="bi <?= esc($item['icon'], 'attr') ?>" aria-hidden="true"></i></span>
                         <div>
                             <div class="fw-semibold"><?= esc($item['title']) ?></div>
                             <div class="small text-secondary-ink mb-2"><?= esc($item['text']) ?></div>
@@ -42,19 +42,19 @@ $builtIn   = [
 </div>
 
 <?php if ($pages === []): ?>
-    <div class="pankh-card">
-        <div class="pankh-empty-state">
-            <div class="pankh-empty-state__icon" aria-hidden="true"><i class="bi bi-file-earmark-text"></i></div>
-            <h2 class="pankh-empty-state__title">No custom pages yet</h2>
-            <p class="pankh-empty-state__text mb-3">Create pages such as Privacy Policy, Terms, or FAQ, then add them to your menu or footer.</p>
+    <div class="mgv-card">
+        <div class="mgv-empty-state">
+            <div class="mgv-empty-state__icon" aria-hidden="true"><i class="bi bi-file-earmark-text"></i></div>
+            <h2 class="mgv-empty-state__title">No custom pages yet</h2>
+            <p class="mgv-empty-state__text mb-3">Create pages such as Privacy Policy, Terms, or FAQ, then add them to your menu or footer.</p>
             <?= $newButton ?>
         </div>
     </div>
 <?php else: ?>
-    <div class="pankh-card">
-        <div class="pankh-card__header"><h2 class="h6 fw-semibold mb-0">Custom pages</h2></div>
+    <div class="mgv-card">
+        <div class="mgv-card__header"><h2 class="h6 fw-semibold mb-0">Custom pages</h2></div>
         <div class="table-responsive">
-            <table class="table pankh-table align-middle mb-0">
+            <table class="table mgv-table align-middle mb-0">
                 <thead>
                     <tr>
                         <th scope="col">Page</th>

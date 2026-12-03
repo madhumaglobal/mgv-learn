@@ -11,12 +11,12 @@ use CodeIgniter\HTTP\IncomingRequest;
 use CodeIgniter\HTTP\RedirectResponse;
 use CodeIgniter\HTTP\RequestInterface;
 use CodeIgniter\HTTP\ResponseInterface;
-use Config\Pankh;
+use Config\MGV;
 use Psr\Log\LoggerInterface;
 
 /**
  * BaseController provides shared helpers, configuration, and view rendering
- * conventions for all Pankh LMS controllers.
+ * conventions for all MGV Learn controllers.
  *
  * For security, declare any new helper methods as protected or private.
  */
@@ -41,9 +41,9 @@ abstract class BaseController extends Controller
      *
      * @var list<string>
      */
-    protected $helpers = ['url', 'form', 'pankh'];
+    protected $helpers = ['url', 'form', 'mgv'];
 
-    protected Pankh $pankh;
+    protected MGV $mgv;
 
     protected AuthService $auth;
 
@@ -56,13 +56,13 @@ abstract class BaseController extends Controller
     {
         parent::initController($request, $response, $logger);
 
-        $this->pankh    = config(Pankh::class);
+        $this->mgv    = config(MGV::class);
         $this->auth     = service('auth');
         $this->settings = service('siteSettings');
     }
 
     /**
-     * Render a view with shared Pankh LMS layout context.
+     * Render a view with shared MGV Learn layout context.
      *
      * @param array<string, mixed> $data
      */
@@ -73,9 +73,9 @@ abstract class BaseController extends Controller
             : '';
 
         $defaults = [
-            'appName'             => (string) $this->settings->get('site_name', $this->pankh->appName),
-            'appTagline'          => (string) $this->settings->get('site_tagline', $this->pankh->tagline),
-            'appVersion'          => $this->pankh->version,
+            'appName'             => (string) $this->settings->get('site_name', $this->mgv->appName),
+            'appTagline'          => (string) $this->settings->get('site_tagline', $this->mgv->tagline),
+            'appVersion'          => $this->mgv->version,
             'siteUrl'             => $this->settings->siteUrl(),
             'siteLogoUrl'         => site_asset_url($this->settings->siteLogo()),
             'siteFaviconUrl'      => site_asset_url($this->settings->siteFavicon()),

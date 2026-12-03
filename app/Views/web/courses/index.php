@@ -17,12 +17,12 @@ $filterUrl = static function (array $changes) use ($search, $access, $sort): str
 $sorts = ['order' => 'Featured order', 'newest' => 'Newest', 'title' => 'Title A–Z', 'price_low' => 'Price: low to high', 'price_high' => 'Price: high to low'];
 $total = $pager->getTotal();
 ?>
-<section class="pankh-page-hero">
+<section class="mgv-page-hero">
     <div class="container">
         <h1 class="h2 fw-bold mb-2">Courses</h1>
         <p class="text-secondary-ink mb-4">Find a course, try a free preview lesson, and enroll when you are ready.</p>
 
-        <form method="get" action="<?= url_to('web.courses') ?>" class="pankh-catalog-search" role="search">
+        <form method="get" action="<?= url_to('web.courses') ?>" class="mgv-catalog-search" role="search">
             <?php if ($access !== ''): ?><input type="hidden" name="access" value="<?= esc($access, 'attr') ?>"><?php endif; ?>
             <?php if ($sort !== 'order'): ?><input type="hidden" name="sort" value="<?= esc($sort, 'attr') ?>"><?php endif; ?>
             <label for="catalog-q" class="visually-hidden">Search courses</label>
@@ -36,7 +36,7 @@ $total = $pager->getTotal();
 <section class="py-4 py-lg-5">
     <div class="container">
         <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
-            <ul class="nav pankh-filter-pills gap-1" aria-label="Filter by price">
+            <ul class="nav mgv-filter-pills gap-1" aria-label="Filter by price">
                 <?php foreach (['' => 'All courses', 'free' => 'Free', 'paid' => 'Paid'] as $value => $label): ?>
                     <li class="nav-item">
                         <a class="nav-link<?= $access === $value ? ' active' : '' ?>" href="<?= esc($filterUrl(['access' => $value]), 'attr') ?>"<?= $access === $value ? ' aria-current="page"' : '' ?>><?= esc($label) ?></a>

@@ -19,7 +19,7 @@ $amountLabel = format_money($amount, $currency);
 $slug        = (string) $course['slug'];
 $initialMode = ($mode === 'login' || ! $registrationEnabled) ? 'login' : 'register';
 ?>
-<section class="pankh-section">
+<section class="mgv-section">
     <div class="container">
         <nav aria-label="Breadcrumb" class="mb-3">
             <ol class="breadcrumb small mb-0">
@@ -52,8 +52,8 @@ $initialMode = ($mode === 'login' || ! $registrationEnabled) ? 'login' : 'regist
 
             <div class="col-lg-7 order-lg-1">
                 <?php if (! $available): ?>
-                    <div class="pankh-card">
-                        <div class="pankh-card__body">
+                    <div class="mgv-card">
+                        <div class="mgv-card__body">
                             <div class="alert alert-warning small mb-3" role="status">
                                 <i class="bi bi-exclamation-circle me-1" aria-hidden="true"></i>Online payments are not available right now.
                             </div>
@@ -62,9 +62,9 @@ $initialMode = ($mode === 'login' || ! $registrationEnabled) ? 'login' : 'regist
                         </div>
                     </div>
                 <?php else: ?>
-                    <div class="pankh-card" x-data="{ mode: '<?= esc($initialMode, 'attr') ?>', busyRegister: false, busyLogin: false }">
+                    <div class="mgv-card" x-data="{ mode: '<?= esc($initialMode, 'attr') ?>', busyRegister: false, busyLogin: false }">
                         <?php if ($registrationEnabled): ?>
-                            <div class="pankh-card__header">
+                            <div class="mgv-card__header">
                                 <div class="nav nav-pills nav-fill gap-2" role="tablist" aria-label="Checkout account option">
                                     <button
                                         type="button"
@@ -92,7 +92,7 @@ $initialMode = ($mode === 'login' || ! $registrationEnabled) ? 'login' : 'regist
                             </div>
                         <?php endif; ?>
 
-                        <div class="pankh-card__body">
+                        <div class="mgv-card__body">
                             <?php if ($registrationEnabled): ?>
                                 <div class="<?= $initialMode !== 'register' ? 'd-none' : '' ?>" :class="{ 'd-none': mode !== 'register' }" x-show="mode === 'register'">
                                     <p class="small text-secondary-ink mb-3">

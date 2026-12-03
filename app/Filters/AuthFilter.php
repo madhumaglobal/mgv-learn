@@ -16,7 +16,7 @@ use CodeIgniter\HTTP\ResponseInterface;
  */
 class AuthFilter implements FilterInterface
 {
-    public const INTENDED_URL_KEY = 'pankh_intended_url';
+    public const INTENDED_URL_KEY = 'mgv_intended_url';
 
     public function before(RequestInterface $request, $arguments = null)
     {

@@ -24,11 +24,11 @@ $filters = [
 <?= $this->extend('layouts/public') ?>
 
 <?= $this->section('content') ?>
-<section class="pankh-page-hero border-bottom">
+<section class="mgv-page-hero border-bottom">
     <div class="container py-5">
         <div class="text-center mx-auto" style="max-width: 44rem;">
             <?php if ($eyebrow !== ''): ?>
-                <span class="pankh-kicker"><?= esc($eyebrow) ?></span>
+                <span class="mgv-kicker"><?= esc($eyebrow) ?></span>
             <?php endif; ?>
             <h1 class="display-6 fw-bold mt-2 mb-3"><?= esc($heading) ?></h1>
             <?php if ($subtitle !== ''): ?>
@@ -55,13 +55,13 @@ $filters = [
 <section class="py-5">
     <div class="container">
         <?php if ($items === []): ?>
-            <div class="pankh-card">
-                <div class="pankh-empty-state">
-                    <div class="pankh-empty-state__icon" aria-hidden="true">
+            <div class="mgv-card">
+                <div class="mgv-empty-state">
+                    <div class="mgv-empty-state__icon" aria-hidden="true">
                         <i class="bi bi-chat-quote"></i>
                     </div>
-                    <h2 class="pankh-empty-state__title">No testimonials yet</h2>
-                    <p class="pankh-empty-state__text mb-0">
+                    <h2 class="mgv-empty-state__title">No testimonials yet</h2>
+                    <p class="mgv-empty-state__text mb-0">
                         <?= $mediaFilter === 'all' ? 'Learner stories will appear here soon.' : 'No testimonials found for this filter.' ?>
                     </p>
                 </div>

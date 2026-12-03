@@ -33,7 +33,7 @@ $sectionEyebrow  = trim((string) $settingsService->get('testimonials_eyebrow', '
 $sectionHeading  = trim((string) $settingsService->get('testimonials_heading', 'What our learners say'));
 $sectionSubtitle = trim((string) $settingsService->get('testimonials_subtitle', 'Real feedback and outcomes from people learning with us.'));
 ?>
-<section class="pankh-testimonials-section py-5 border-top" aria-labelledby="pankh-testimonials-heading"
+<section class="mgv-testimonials-section py-5 border-top" aria-labelledby="mgv-testimonials-heading"
          data-load-mode="<?= esc($loadMode, 'attr') ?>"
          data-feed-url="<?= esc(url_to('web.testimonials.home_feed'), 'attr') ?>"
          data-next-page="<?= (int) $nextPage ?>"
@@ -41,34 +41,34 @@ $sectionSubtitle = trim((string) $settingsService->get('testimonials_subtitle', 
     <div class="container">
         <div class="text-center mx-auto mb-5" style="max-width: 40rem;">
             <?php if ($sectionEyebrow !== ''): ?>
-                <span class="pankh-kicker"><?= esc($sectionEyebrow) ?></span>
+                <span class="mgv-kicker"><?= esc($sectionEyebrow) ?></span>
             <?php endif; ?>
             <?php if ($sectionHeading !== ''): ?>
-                <h2 id="pankh-testimonials-heading" class="h2 mt-2 mb-2"><?= esc($sectionHeading) ?></h2>
+                <h2 id="mgv-testimonials-heading" class="h2 mt-2 mb-2"><?= esc($sectionHeading) ?></h2>
             <?php endif; ?>
             <?php if ($sectionSubtitle !== ''): ?>
                 <p class="text-body-secondary mb-0"><?= esc($sectionSubtitle) ?></p>
             <?php endif; ?>
         </div>
 
-        <div id="pankh-testimonials-vertical" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 g-3 justify-content-center<?= $horizontalVideos !== [] ? ' mb-5' : '' ?><?= $verticalItems === [] ? ' d-none' : '' ?>">
+        <div id="mgv-testimonials-vertical" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 g-3 justify-content-center<?= $horizontalVideos !== [] ? ' mb-5' : '' ?><?= $verticalItems === [] ? ' d-none' : '' ?>">
             <?= view('partials/testimonial_section_cards', ['items' => $verticalItems, 'variant' => 'vertical'], ['saveData' => false]) ?>
         </div>
 
-        <div id="pankh-testimonials-horizontal" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 justify-content-center<?= $horizontalVideos === [] ? ' d-none' : '' ?>">
+        <div id="mgv-testimonials-horizontal" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 justify-content-center<?= $horizontalVideos === [] ? ' d-none' : '' ?>">
             <?= view('partials/testimonial_section_cards', ['items' => $horizontalVideos, 'variant' => 'horizontal'], ['saveData' => false]) ?>
         </div>
 
         <div class="text-center mt-4">
             <?php if ($hasMore && $loadMode === 'scroll'): ?>
-                <div id="pankh-testimonials-loader" class="d-none py-2 text-body-secondary small" role="status" aria-live="polite">
+                <div id="mgv-testimonials-loader" class="d-none py-2 text-body-secondary small" role="status" aria-live="polite">
                     <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Loading more testimonials…
                 </div>
-                <div id="pankh-testimonials-sentinel" style="height: 1px;" aria-hidden="true"></div>
+                <div id="mgv-testimonials-sentinel" style="height: 1px;" aria-hidden="true"></div>
             <?php endif; ?>
             <div class="d-flex flex-wrap justify-content-center gap-2">
                 <?php if ($hasMore && $loadMode === 'button'): ?>
-                    <button type="button" id="pankh-testimonials-load-more" class="btn btn-outline-primary btn-sm px-3">
+                    <button type="button" id="mgv-testimonials-load-more" class="btn btn-outline-primary btn-sm px-3">
                         Load more
                     </button>
                 <?php endif; ?>
@@ -80,12 +80,12 @@ $sectionSubtitle = trim((string) $settingsService->get('testimonials_subtitle', 
         <?php if ($hasMore): ?>
             <script>
             (function () {
-                var section = document.querySelector('.pankh-testimonials-section');
-                var vertical = document.getElementById('pankh-testimonials-vertical');
-                var horizontal = document.getElementById('pankh-testimonials-horizontal');
-                var button = document.getElementById('pankh-testimonials-load-more');
-                var loader = document.getElementById('pankh-testimonials-loader');
-                var sentinel = document.getElementById('pankh-testimonials-sentinel');
+                var section = document.querySelector('.mgv-testimonials-section');
+                var vertical = document.getElementById('mgv-testimonials-vertical');
+                var horizontal = document.getElementById('mgv-testimonials-horizontal');
+                var button = document.getElementById('mgv-testimonials-load-more');
+                var loader = document.getElementById('mgv-testimonials-loader');
+                var sentinel = document.getElementById('mgv-testimonials-sentinel');
                 if (!section) {
                     return;
                 }

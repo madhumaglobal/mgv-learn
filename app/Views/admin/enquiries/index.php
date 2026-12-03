@@ -50,9 +50,9 @@ $tabUrl = static fn (string $tab): string => url_to('admin.enquiries') . ($tab !
         'text'  => ($search !== '' || $status !== '') ? 'Try a different search or filter.' : 'Messages sent through your Contact page will appear here.',
     ], ['saveData' => false]) ?>
 <?php else: ?>
-    <div class="pankh-card">
+    <div class="mgv-card">
         <div class="table-responsive">
-            <table class="table pankh-table align-middle mb-0">
+            <table class="table mgv-table align-middle mb-0">
                 <thead>
                     <tr>
                         <th scope="col">From</th>

@@ -12,8 +12,8 @@ final class CsrfProtectionTest extends FeatureTestCase
 
     public function testFormsRenderACsrfToken(): void
     {
-        $this->get('/login')->assertSee('name="pankh_csrf_token"');
-        $this->get('/register')->assertSee('name="pankh_csrf_token"');
+        $this->get('/login')->assertSee('name="mgv_csrf_token"');
+        $this->get('/register')->assertSee('name="mgv_csrf_token"');
     }
 
     public function testPostWithoutCsrfTokenIsRejected(): void

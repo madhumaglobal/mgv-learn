@@ -28,8 +28,8 @@
     </div>
 
     <div class="col-lg-5">
-        <div class="pankh-card">
-            <div class="pankh-card__body">
+        <div class="mgv-card">
+            <div class="mgv-card__body">
                 <?php if ($available): ?>
                     <form method="post" action="<?= url_to('student.checkout.start', $course['slug']) ?>"
                           x-data="{ busy: false }" @submit="if (busy) { $event.preventDefault() } busy = true">

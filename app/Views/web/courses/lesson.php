@@ -25,8 +25,8 @@ $duration = format_duration($lesson['duration']);
 
         <div class="row g-4">
             <div class="col-lg-8">
-                <article class="pankh-card">
-                    <div class="pankh-card__body p-4 p-lg-5">
+                <article class="mgv-card">
+                    <div class="mgv-card__body p-4 p-lg-5">
                         <div class="d-flex flex-wrap align-items-center gap-2 mb-2 small">
                             <span class="badge rounded-pill text-bg-info fw-medium">Free preview</span>
                             <span class="text-muted-ink"><i class="bi <?= lesson_type_icon($lesson['lesson_type']) ?> me-1" aria-hidden="true"></i><?= esc(lesson_type_label($lesson['lesson_type'])) ?><?= $duration !== '' ? ' · ' . esc($duration) : '' ?></span>
@@ -38,8 +38,8 @@ $duration = format_duration($lesson['duration']);
             </div>
 
             <aside class="col-lg-4">
-                <div class="pankh-card mb-4">
-                    <div class="pankh-card__body p-4">
+                <div class="mgv-card mb-4">
+                    <div class="mgv-card__body p-4">
                         <h2 class="h6 fw-bold mb-1"><?= esc($course['title']) ?></h2>
                         <p class="small text-secondary-ink mb-3">You are viewing a free preview. The full course has <?= esc(count_label($lessonCount, 'lesson')) ?>.</p>
                         <?php $previewPrice = course_price_label($course, $defaultCurrency); ?>
@@ -52,12 +52,12 @@ $duration = format_duration($lesson['duration']);
                 </div>
 
                 <?php if (count($previews) > 1): ?>
-                    <div class="pankh-card">
-                        <div class="pankh-card__header"><h2 class="h6 fw-semibold mb-0">Free previews</h2></div>
-                        <div class="pankh-card__body py-2">
+                    <div class="mgv-card">
+                        <div class="mgv-card__header"><h2 class="h6 fw-semibold mb-0">Free previews</h2></div>
+                        <div class="mgv-card__body py-2">
                             <?php foreach ($previews as $item): ?>
                                 <?php $current = (int) $item['id'] === (int) $lesson['id']; ?>
-                                <a href="<?= url_to('web.courses.lesson', $slug, (int) $item['id']) ?>" class="pankh-outline-link<?= $current ? ' is-current' : '' ?>"<?= $current ? ' aria-current="page"' : '' ?>>
+                                <a href="<?= url_to('web.courses.lesson', $slug, (int) $item['id']) ?>" class="mgv-outline-link<?= $current ? ' is-current' : '' ?>"<?= $current ? ' aria-current="page"' : '' ?>>
                                     <i class="bi <?= lesson_type_icon($item['lesson_type']) ?>" aria-hidden="true"></i>
                                     <span><?= esc($item['title']) ?></span>
                                 </a>

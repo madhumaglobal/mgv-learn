@@ -98,7 +98,7 @@ final class RazorpayGatewayTest extends CIUnitTestCase
         $options = (new RazorpayGateway($this->config()))->checkoutOptions(
             ['total' => '499.00', 'currency' => 'INR', 'gateway_order_id' => 'order_ABC123', 'order_number' => 'PKH-20261201-AAAAAAAA'],
             ['name' => 'Asha', 'email' => 'asha@example.com'],
-            ['business_name' => 'Pankh LMS', 'description' => '— Flight Basics', 'theme_color' => '#4f46e5']
+            ['business_name' => 'MGV Learn', 'description' => '— Flight Basics', 'theme_color' => '#4f46e5']
         );
 
         $this->assertSame('rzp_test_Abc123456789', $options['key']);

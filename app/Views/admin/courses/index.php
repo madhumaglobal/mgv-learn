@@ -18,8 +18,8 @@ $newButton = '<a href="' . url_to('admin.courses.new') . '" class="btn btn-prima
 ?>
 <?= view('partials/page_header', ['pageTitle' => $pageTitle, 'pageSubtitle' => $pageSubtitle, 'actionsHtml' => $newButton], ['saveData' => false]) ?>
 
-<div class="pankh-card mb-4">
-    <div class="pankh-card__body py-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
+<div class="mgv-card mb-4">
+    <div class="mgv-card__body py-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
         <div class="small text-secondary-ink">
             <i class="bi bi-chat-quote me-1 text-primary" aria-hidden="true"></i>
             <strong>Courses catalog page (<code>/courses</code>)</strong> — show or hide the before-footer testimonials section.
@@ -39,22 +39,22 @@ $newButton = '<a href="' . url_to('admin.courses.new') . '" class="btn btn-prima
 </div>
 
 <?php if ($counts['all'] === 0): ?>
-    <div class="pankh-card">
-        <div class="pankh-empty-state">
-            <div class="pankh-empty-state__icon" aria-hidden="true"><i class="bi bi-journal-plus"></i></div>
-            <h2 class="pankh-empty-state__title">Create your first course</h2>
-            <p class="pankh-empty-state__text mb-3">Add a title and pricing, then build the curriculum with sections and lessons.</p>
+    <div class="mgv-card">
+        <div class="mgv-empty-state">
+            <div class="mgv-empty-state__icon" aria-hidden="true"><i class="bi bi-journal-plus"></i></div>
+            <h2 class="mgv-empty-state__title">Create your first course</h2>
+            <p class="mgv-empty-state__text mb-3">Add a title and pricing, then build the curriculum with sections and lessons.</p>
             <?= $newButton ?>
         </div>
     </div>
 <?php else: ?>
-    <div class="pankh-card mb-4">
-        <div class="pankh-card__body d-flex flex-column flex-lg-row gap-3 align-items-lg-center justify-content-between">
-            <ul class="nav nav-pills pankh-filter-pills gap-1" aria-label="Filter by status">
+    <div class="mgv-card mb-4">
+        <div class="mgv-card__body d-flex flex-column flex-lg-row gap-3 align-items-lg-center justify-content-between">
+            <ul class="nav nav-pills mgv-filter-pills gap-1" aria-label="Filter by status">
                 <?php foreach ($filters as $value => $label): ?>
                     <li class="nav-item">
                         <a href="<?= esc($filterUrl($value), 'attr') ?>" class="nav-link<?= $status === $value ? ' active' : '' ?>"<?= $status === $value ? ' aria-current="page"' : '' ?>>
-                            <?= esc($label) ?> <span class="pankh-count"><?= esc(number_format($counts[$value === '' ? 'all' : $value])) ?></span>
+                            <?= esc($label) ?> <span class="mgv-count"><?= esc(number_format($counts[$value === '' ? 'all' : $value])) ?></span>
                         </a>
                     </li>
                 <?php endforeach; ?>
@@ -79,9 +79,9 @@ $newButton = '<a href="' . url_to('admin.courses.new') . '" class="btn btn-prima
             'text'  => 'Try a different search term or status filter.',
         ], ['saveData' => false]) ?>
     <?php else: ?>
-        <div class="pankh-card">
+        <div class="mgv-card">
             <div class="table-responsive">
-                <table class="table pankh-table align-middle mb-0">
+                <table class="table mgv-table align-middle mb-0">
                     <thead>
                         <tr>
                             <th scope="col">Course</th>
@@ -103,9 +103,9 @@ $newButton = '<a href="' . url_to('admin.courses.new') . '" class="btn btn-prima
                                 <td>
                                     <div class="d-flex align-items-center gap-3">
                                         <?php if ($thumb !== null): ?>
-                                            <img src="<?= esc($thumb, 'attr') ?>" alt="" class="pankh-thumb-sm" loading="lazy">
+                                            <img src="<?= esc($thumb, 'attr') ?>" alt="" class="mgv-thumb-sm" loading="lazy">
                                         <?php else: ?>
-                                            <span class="pankh-thumb-sm pankh-thumb-sm--empty" aria-hidden="true"><i class="bi bi-image"></i></span>
+                                            <span class="mgv-thumb-sm mgv-thumb-sm--empty" aria-hidden="true"><i class="bi bi-image"></i></span>
                                         <?php endif; ?>
                                         <div class="min-w-0">
                                             <a href="<?= url_to('admin.courses.edit', (int) $row['id']) ?>" class="fw-medium text-dark text-decoration-none"><?= esc($row['title']) ?></a>

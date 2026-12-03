@@ -83,7 +83,7 @@ final class SiteContentTest extends FeatureTestCase
 
     public function testPageContentIsEscapedAndUnsafeLinksAreNotRendered(): void
     {
-        helper('pankh');
+        helper('mgv');
 
         $raw  = format_page_content("<script>alert(1)</script>\n\n[bad](javascript:alert(1)) [good](https://example.com) [path](/courses) [proto](//evil.test)");
         $html = html_entity_decode($raw, ENT_QUOTES);
@@ -233,7 +233,7 @@ final class SiteContentTest extends FeatureTestCase
         $body = html_entity_decode($this->get('/')->getBody(), ENT_QUOTES);
 
         $this->assertStringContainsString('data-bs-toggle="dropdown"', $body);
-        $this->assertMatchesRegularExpression('#<button[^>]*pankh-dropdown__toggle[^>]*>\s*<span>Resources</span>#', $body);
+        $this->assertMatchesRegularExpression('#<button[^>]*mgv-dropdown__toggle[^>]*>\s*<span>Resources</span>#', $body);
         $this->assertStringContainsString('class="dropdown-item" href="https://example.com/help"', $body);
         $this->assertStringContainsString('>Our courses</a>', $body);
         // The heading itself is not a link.
@@ -248,10 +248,10 @@ final class SiteContentTest extends FeatureTestCase
         $this->withSession([]);
         $body = html_entity_decode($this->get('/')->getBody(), ENT_QUOTES);
 
-        $this->assertStringContainsString('pankh-dropdown--split', $body);
+        $this->assertStringContainsString('mgv-dropdown--split', $body);
         $this->assertStringContainsString('>Courses</a>', $body);
         $this->assertStringContainsString('>Free courses</a>', $body);
-        $this->assertStringContainsString('pankh-dropdown__caret', $body);
+        $this->assertStringContainsString('mgv-dropdown__caret', $body);
     }
 
     public function testActiveStateOfAChildHighlightsItsParent(): void
@@ -262,7 +262,7 @@ final class SiteContentTest extends FeatureTestCase
         $this->withSession([]);
         $body = $this->get('/about')->getBody();
 
-        $this->assertMatchesRegularExpression('#<li class="nav-item dropdown pankh-dropdown is-active">\s*<button[^>]*>\s*<span>More</span>#', $body);
+        $this->assertMatchesRegularExpression('#<li class="nav-item dropdown mgv-dropdown is-active">\s*<button[^>]*>\s*<span>More</span>#', $body);
     }
 
     public function testDropdownsAreOnlyOneLevelDeepAndGroupsStayTopLevel(): void

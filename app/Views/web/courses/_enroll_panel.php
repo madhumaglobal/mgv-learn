@@ -15,7 +15,7 @@
  */
 $slug = (string) $course['slug'];
 ?>
-<div class="pankh-enroll" id="enroll">
+<div class="mgv-enroll" id="enroll">
     <?php if ($cta === 'enrolled'): ?>
         <?php
         $percent  = (int) $progress['percent'];
@@ -63,9 +63,9 @@ $slug = (string) $course['slug'];
         $newTab      = (int) ($course['external_new_tab'] ?? 1) === 1;
         ?>
         <?php if ($priceLabel !== ''): ?>
-            <div class="pankh-enroll__price">
+            <div class="mgv-enroll__price">
                 <?php if (course_on_sale($course)): ?>
-                    <span class="pankh-price__was"><?= esc(format_money($course['price'], $defaultCurrency)) ?></span>
+                    <span class="mgv-price__was"><?= esc(format_money($course['price'], $defaultCurrency)) ?></span>
                 <?php endif; ?>
                 <span><?= esc($priceLabel) ?></span>
             </div>
@@ -87,9 +87,9 @@ $slug = (string) $course['slug'];
         <?php endif; ?>
 
     <?php else: ?>
-        <div class="pankh-enroll__price">
+        <div class="mgv-enroll__price">
             <?php if ($cta === 'paid' && course_on_sale($course)): ?>
-                <span class="pankh-price__was"><?= esc(format_money($course['price'], $defaultCurrency)) ?></span>
+                <span class="mgv-price__was"><?= esc(format_money($course['price'], $defaultCurrency)) ?></span>
             <?php endif; ?>
             <span><?= esc(course_price_label($course, $defaultCurrency)) ?></span>
         </div>

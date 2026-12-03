@@ -6,7 +6,7 @@
  * @var array<string, mixed> $page Published row from the pages table
  */
 ?>
-<section class="pankh-page-hero">
+<section class="mgv-page-hero">
     <div class="container">
         <h1 class="h2 fw-bold mb-0"><?= esc($page['title']) ?></h1>
     </div>
@@ -16,7 +16,7 @@
     <div class="container">
         <div class="row">
             <div class="col-lg-8">
-                <div class="pankh-prose pankh-prose--lg"><?= format_page_content($page['content'] ?? '') ?></div>
+                <div class="mgv-prose mgv-prose--lg"><?= format_page_content($page['content'] ?? '') ?></div>
             </div>
         </div>
     </div>

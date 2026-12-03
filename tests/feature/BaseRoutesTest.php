@@ -17,7 +17,7 @@ final class BaseRoutesTest extends CIUnitTestCase
         $result = $this->get('/');
 
         $result->assertOK();
-        $result->assertSee('Pankh LMS');
+        $result->assertSee('MGV Learn');
         $result->assertSee('Your Courses. Your Platform.');
     }
 

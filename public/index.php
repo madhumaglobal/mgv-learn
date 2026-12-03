@@ -44,11 +44,11 @@ if (getcwd() . DIRECTORY_SEPARATOR !== FCPATH) {
  * A fresh unzip has no .env file. Show the web installer before CodeIgniter
  * boots, then continue with a normal request once installation is finished.
  */
-$pankhRoot = dirname(__DIR__);
-require $pankhRoot . DIRECTORY_SEPARATOR . 'install' . DIRECTORY_SEPARATOR . 'Installer.php';
+$mgvRoot = dirname(__DIR__);
+require $mgvRoot . DIRECTORY_SEPARATOR . 'install' . DIRECTORY_SEPARATOR . 'Installer.php';
 
-if (PankhInstaller::needsInstall($pankhRoot)) {
-    PankhInstaller::serve($pankhRoot);
+if (MGVInstaller::needsInstall($mgvRoot)) {
+    MGVInstaller::serve($mgvRoot);
     exit;
 }
 

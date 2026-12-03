@@ -1,6 +1,6 @@
 <?php
 /**
- * Installer screen. Variables are provided by PankhInstaller::render().
+ * Installer screen. Variables are provided by MGVInstaller::render().
  *
  * @var list<array{label: string, ok: bool, detail: string}> $requirements
  * @var array<string, string> $errors
@@ -21,7 +21,7 @@ $field = static function (string $name) use ($old): string {
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= $done !== null ? 'Installation complete' : 'Install Pankh LMS' ?></title>
+    <title><?= $done !== null ? 'Installation complete' : 'Install MGV Learn' ?></title>
     <style>
         :root { color-scheme: light; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --blue:#1d4ed8; --bg:#f8fafc; }
         * { box-sizing: border-box; }
@@ -53,7 +53,7 @@ $field = static function (string $name) use ($old): string {
 <body>
 <main>
     <?php if ($done !== null): ?>
-        <h1>Pankh LMS is installed</h1>
+        <h1>MGV Learn is installed</h1>
         <p><?= $e($done['site_name']) ?> is ready. Sample courses, lessons, and a demo student were added so you can look around immediately.</p>
         <div class="card">
             <h2>Administrator</h2>
@@ -67,7 +67,7 @@ $field = static function (string $name) use ($old): string {
             </div>
         </div>
     <?php else: ?>
-        <h1>Install Pankh LMS</h1>
+        <h1>Install MGV Learn</h1>
         <p>Create the empty MySQL database first, then enter its details and the first administrator. Setup creates the tables, your admin account, and sample courses.</p>
 
         <?php if (isset($errors['form'])): ?>
@@ -143,7 +143,7 @@ $field = static function (string $name) use ($old): string {
                 </div>
             </div>
             <p>Sample courses and a demo student account are created automatically.</p>
-            <button type="submit"<?= $blocked ? ' disabled' : '' ?>>Install Pankh LMS</button>
+            <button type="submit"<?= $blocked ? ' disabled' : '' ?>>Install MGV Learn</button>
         </form>
 
         <section class="card">

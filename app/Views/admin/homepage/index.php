@@ -33,8 +33,8 @@ $viewHomeBtn = '<a href="' . url_to('web.home') . '" target="_blank" rel="noopen
             <?= csrf_field() ?>
 
             <!-- Hero -->
-            <section id="home-hero" class="pankh-card mb-4">
-                <div class="pankh-card__header d-flex align-items-center justify-content-between gap-2">
+            <section id="home-hero" class="mgv-card mb-4">
+                <div class="mgv-card__header d-flex align-items-center justify-content-between gap-2">
                     <h2 class="h6 fw-semibold mb-0"><i class="bi bi-stars me-2 text-primary" aria-hidden="true"></i>Hero section</h2>
                     <div class="form-check form-switch mb-0">
                         <input type="hidden" name="home_hero_show_course" value="0">
@@ -42,7 +42,7 @@ $viewHomeBtn = '<a href="' . url_to('web.home') . '" target="_blank" rel="noopen
                         <label class="form-check-label small fw-medium" for="field-home_hero_show_course">Show course card</label>
                     </div>
                 </div>
-                <div class="pankh-card__body">
+                <div class="mgv-card__body">
                     <div class="row g-3">
                         <div class="col-md-5">
                             <label for="field-home_hero_eyebrow" class="form-label fw-medium">Eyebrow badge <span class="text-muted-ink fw-normal">(optional)</span></label>
@@ -201,8 +201,8 @@ $viewHomeBtn = '<a href="' . url_to('web.home') . '" target="_blank" rel="noopen
             </section>
 
             <!-- Stats Bar -->
-            <section id="home-stats" class="pankh-card mb-4">
-                <div class="pankh-card__header d-flex align-items-center justify-content-between gap-2">
+            <section id="home-stats" class="mgv-card mb-4">
+                <div class="mgv-card__header d-flex align-items-center justify-content-between gap-2">
                     <h2 class="h6 fw-semibold mb-0"><i class="bi bi-bar-chart me-2 text-primary" aria-hidden="true"></i>Stats bar</h2>
                     <div class="form-check form-switch mb-0">
                         <input type="hidden" name="home_show_stats" value="0">
@@ -210,7 +210,7 @@ $viewHomeBtn = '<a href="' . url_to('web.home') . '" target="_blank" rel="noopen
                         <label class="form-check-label small fw-medium" for="field-home_show_stats">Show section</label>
                     </div>
                 </div>
-                <div class="pankh-card__body">
+                <div class="mgv-card__body">
                     <p class="small text-muted-ink mb-3">Automatically shows published course and lesson counts when courses exist, alongside two customizable highlights.</p>
                     <div class="row g-3">
                         <div class="col-md-6">
@@ -230,8 +230,8 @@ $viewHomeBtn = '<a href="' . url_to('web.home') . '" target="_blank" rel="noopen
             </section>
 
             <!-- Featured Courses -->
-            <section id="home-featured" class="pankh-card mb-4">
-                <div class="pankh-card__header d-flex align-items-center justify-content-between gap-2">
+            <section id="home-featured" class="mgv-card mb-4">
+                <div class="mgv-card__header d-flex align-items-center justify-content-between gap-2">
                     <h2 class="h6 fw-semibold mb-0"><i class="bi bi-star me-2 text-primary" aria-hidden="true"></i>Featured courses</h2>
                     <div class="form-check form-switch mb-0">
                         <input type="hidden" name="home_show_featured" value="0">
@@ -239,7 +239,7 @@ $viewHomeBtn = '<a href="' . url_to('web.home') . '" target="_blank" rel="noopen
                         <label class="form-check-label small fw-medium" for="field-home_show_featured">Show section</label>
                     </div>
                 </div>
-                <div class="pankh-card__body">
+                <div class="mgv-card__body">
                     <div class="row g-3">
                         <div class="col-md-4">
                             <label for="field-home_featured_eyebrow" class="form-label fw-medium">Eyebrow</label>
@@ -270,8 +270,8 @@ $viewHomeBtn = '<a href="' . url_to('web.home') . '" target="_blank" rel="noopen
             </section>
 
             <!-- Recently Published Courses -->
-            <section id="home-recent" class="pankh-card mb-4">
-                <div class="pankh-card__header d-flex align-items-center justify-content-between gap-2">
+            <section id="home-recent" class="mgv-card mb-4">
+                <div class="mgv-card__header d-flex align-items-center justify-content-between gap-2">
                     <h2 class="h6 fw-semibold mb-0"><i class="bi bi-clock-history me-2 text-primary" aria-hidden="true"></i>Recently published courses</h2>
                     <div class="form-check form-switch mb-0">
                         <input type="hidden" name="home_show_recent" value="0">
@@ -279,7 +279,7 @@ $viewHomeBtn = '<a href="' . url_to('web.home') . '" target="_blank" rel="noopen
                         <label class="form-check-label small fw-medium" for="field-home_show_recent">Show section</label>
                     </div>
                 </div>
-                <div class="pankh-card__body">
+                <div class="mgv-card__body">
                     <div class="row g-3">
                         <div class="col-md-4">
                             <label for="field-home_recent_eyebrow" class="form-label fw-medium">Eyebrow</label>
@@ -328,8 +328,8 @@ $viewHomeBtn = '<a href="' . url_to('web.home') . '" target="_blank" rel="noopen
             </section>
 
             <!-- Features / Why learn here -->
-            <section id="home-why" class="pankh-card mb-4">
-                <div class="pankh-card__header d-flex align-items-center justify-content-between gap-2">
+            <section id="home-why" class="mgv-card mb-4">
+                <div class="mgv-card__header d-flex align-items-center justify-content-between gap-2">
                     <h2 class="h6 fw-semibold mb-0"><i class="bi bi-grid-1x2 me-2 text-primary" aria-hidden="true"></i>Features section</h2>
                     <div class="form-check form-switch mb-0">
                         <input type="hidden" name="home_show_why" value="0">
@@ -337,7 +337,7 @@ $viewHomeBtn = '<a href="' . url_to('web.home') . '" target="_blank" rel="noopen
                         <label class="form-check-label small fw-medium" for="field-home_show_why">Show section</label>
                     </div>
                 </div>
-                <div class="pankh-card__body">
+                <div class="mgv-card__body">
                     <div class="row g-3 mb-4">
                         <div class="col-md-4">
                             <label for="field-home_why_eyebrow" class="form-label fw-medium">Eyebrow</label>
@@ -380,8 +380,8 @@ $viewHomeBtn = '<a href="' . url_to('web.home') . '" target="_blank" rel="noopen
             </section>
 
             <!-- How It Works -->
-            <section id="home-how" class="pankh-card mb-4">
-                <div class="pankh-card__header d-flex align-items-center justify-content-between gap-2">
+            <section id="home-how" class="mgv-card mb-4">
+                <div class="mgv-card__header d-flex align-items-center justify-content-between gap-2">
                     <h2 class="h6 fw-semibold mb-0"><i class="bi bi-list-ol me-2 text-primary" aria-hidden="true"></i>How it works</h2>
                     <div class="form-check form-switch mb-0">
                         <input type="hidden" name="home_show_how" value="0">
@@ -389,7 +389,7 @@ $viewHomeBtn = '<a href="' . url_to('web.home') . '" target="_blank" rel="noopen
                         <label class="form-check-label small fw-medium" for="field-home_show_how">Show section</label>
                     </div>
                 </div>
-                <div class="pankh-card__body">
+                <div class="mgv-card__body">
                     <div class="row g-3 mb-4">
                         <div class="col-md-4">
                             <label for="field-home_how_eyebrow" class="form-label fw-medium">Eyebrow</label>
@@ -426,8 +426,8 @@ $viewHomeBtn = '<a href="' . url_to('web.home') . '" target="_blank" rel="noopen
             </section>
 
             <!-- Bottom CTA Banner -->
-            <section id="home-cta" class="pankh-card mb-4">
-                <div class="pankh-card__header d-flex align-items-center justify-content-between gap-2">
+            <section id="home-cta" class="mgv-card mb-4">
+                <div class="mgv-card__header d-flex align-items-center justify-content-between gap-2">
                     <h2 class="h6 fw-semibold mb-0"><i class="bi bi-megaphone me-2 text-primary" aria-hidden="true"></i>Bottom call-to-action banner</h2>
                     <div class="form-check form-switch mb-0">
                         <input type="hidden" name="home_show_cta" value="0">
@@ -435,7 +435,7 @@ $viewHomeBtn = '<a href="' . url_to('web.home') . '" target="_blank" rel="noopen
                         <label class="form-check-label small fw-medium" for="field-home_show_cta">Show section</label>
                     </div>
                 </div>
-                <div class="pankh-card__body">
+                <div class="mgv-card__body">
                     <div class="row g-3">
                         <div class="col-md-5">
                             <label for="field-home_cta_title" class="form-label fw-medium">Heading</label>
@@ -478,8 +478,8 @@ $viewHomeBtn = '<a href="' . url_to('web.home') . '" target="_blank" rel="noopen
                 </div>
             </section>
 
-            <section class="pankh-card mb-4">
-                <div class="pankh-card__header d-flex align-items-center justify-content-between gap-2">
+            <section class="mgv-card mb-4">
+                <div class="mgv-card__header d-flex align-items-center justify-content-between gap-2">
                     <h2 class="h6 fw-semibold mb-0"><i class="bi bi-chat-quote me-2 text-primary" aria-hidden="true"></i>Testimonials section</h2>
                     <div class="form-check form-switch mb-0">
                         <input type="hidden" name="home_show_testimonials" value="0">
@@ -487,7 +487,7 @@ $viewHomeBtn = '<a href="' . url_to('web.home') . '" target="_blank" rel="noopen
                         <label class="form-check-label small fw-medium" for="field-home_show_testimonials">Show on homepage</label>
                     </div>
                 </div>
-                <div class="pankh-card__body small text-secondary-ink">
+                <div class="mgv-card__body small text-secondary-ink">
                     Toggle off to hide the before-footer testimonials section on the homepage.
                 </div>
             </section>

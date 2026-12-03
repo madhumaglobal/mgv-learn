@@ -13,6 +13,6 @@ if ($text === '') {
 
 $fixed = ! empty($topStripFixed);
 ?>
-<div class="pankh-top-strip<?= $fixed ? ' pankh-top-strip--fixed' : '' ?>" role="region" aria-label="Announcement">
-    <div class="container pankh-top-strip__inner"><?= top_strip_html($text) ?></div>
+<div class="mgv-top-strip<?= $fixed ? ' mgv-top-strip--fixed' : '' ?>" role="region" aria-label="Announcement">
+    <div class="container mgv-top-strip__inner"><?= top_strip_html($text) ?></div>
 </div>

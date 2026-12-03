@@ -17,11 +17,11 @@ use CodeIgniter\Database\Seeder;
  * Seeds realistic sample LMS data.
  *
  * Runs in development and testing. In production it runs only for the web
- * installer (PANKH_SEED_DEMO=1), which is not written into `.env`.
+ * installer (MGV_SEED_DEMO=1), which is not written into `.env`.
  */
 class SampleDataSeeder extends Seeder
 {
-    public const DEMO_STUDENT_EMAIL    = 'student@pankhlms.local';
+    public const DEMO_STUDENT_EMAIL    = 'student@mgvlms.local';
     public const DEMO_STUDENT_PASSWORD = 'Student!Dev123';
 
     public static function demoSeedEnabled(): bool
@@ -30,7 +30,7 @@ class SampleDataSeeder extends Seeder
             return true;
         }
 
-        $flag = $_ENV['PANKH_SEED_DEMO'] ?? $_SERVER['PANKH_SEED_DEMO'] ?? getenv('PANKH_SEED_DEMO');
+        $flag = $_ENV['MGV_SEED_DEMO'] ?? $_SERVER['MGV_SEED_DEMO'] ?? getenv('MGV_SEED_DEMO');
 
         return $flag === '1' || $flag === 'true';
     }
@@ -69,12 +69,12 @@ class SampleDataSeeder extends Seeder
         }
 
         // 2. Sample Free Course
-        $freeCourse = $courses->findBySlug('getting-started-with-pankh-lms');
+        $freeCourse = $courses->findBySlug('getting-started-with-mgv-lms');
 
         if ($freeCourse === null) {
             $freeCourseId = $courses->insert([
-                'title'             => 'Getting Started with Pankh LMS',
-                'slug'              => 'getting-started-with-pankh-lms',
+                'title'             => 'Getting Started with MGV Learn',
+                'slug'              => 'getting-started-with-mgv-lms',
                 'short_description' => 'Learn how to launch, organize, and deliver your first self-hosted online course.',
                 'description'       => 'A practical walkthrough covering course structure, sections, text/video/PDF lessons, and student enrollments.',
                 'thumbnail'         => null,
@@ -101,7 +101,7 @@ class SampleDataSeeder extends Seeder
                 'title'       => 'Welcome to Your Self-Hosted LMS',
                 'slug'        => 'welcome-to-your-self-hosted-lms',
                 'lesson_type' => LessonModel::TYPE_TEXT,
-                'content'     => 'Welcome! This sample text lesson demonstrates structured course delivery in Pankh LMS.',
+                'content'     => 'Welcome! This sample text lesson demonstrates structured course delivery in MGV Learn.',
                 'video_url'   => null,
                 'attachment'  => null,
                 'duration'    => 180,

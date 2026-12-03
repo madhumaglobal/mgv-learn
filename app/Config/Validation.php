@@ -2,7 +2,7 @@
 
 namespace Config;
 
-use App\Validation\PankhRules;
+use App\Validation\MGVRules;
 use CodeIgniter\Config\BaseConfig;
 use CodeIgniter\Validation\StrictRules\CreditCardRules;
 use CodeIgniter\Validation\StrictRules\FileRules;
@@ -26,7 +26,7 @@ class Validation extends BaseConfig
         FormatRules::class,
         FileRules::class,
         CreditCardRules::class,
-        PankhRules::class,
+        MGVRules::class,
     ];
 
     /**

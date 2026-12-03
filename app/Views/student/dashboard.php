@@ -20,15 +20,15 @@
     $thumb   = course_thumbnail_url($row['course_thumbnail'] ?? null);
     $started = $row['completed_lessons'] > 0 || ! empty($row['last_accessed_at']);
     ?>
-    <section class="pankh-continue mb-4" aria-labelledby="continue-heading">
-        <div class="pankh-continue__media" aria-hidden="true">
+    <section class="mgv-continue mb-4" aria-labelledby="continue-heading">
+        <div class="mgv-continue__media" aria-hidden="true">
             <?php if ($thumb !== null): ?>
                 <img src="<?= esc($thumb, 'attr') ?>" alt="">
             <?php else: ?>
-                <span class="pankh-course-card__placeholder"><i class="bi bi-journal-bookmark"></i></span>
+                <span class="mgv-course-card__placeholder"><i class="bi bi-journal-bookmark"></i></span>
             <?php endif; ?>
         </div>
-        <div class="pankh-continue__body">
+        <div class="mgv-continue__body">
             <div class="small fw-semibold text-uppercase text-primary mb-1" id="continue-heading" style="letter-spacing: .05em;"><?= $started ? 'Continue learning' : 'Start learning' ?></div>
             <h2 class="h5 fw-bold mb-1 text-break"><?= esc($row['course_title']) ?></h2>
             <p class="small text-secondary-ink mb-3">

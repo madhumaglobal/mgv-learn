@@ -7,7 +7,7 @@ use App\Models\UserModel;
 use CodeIgniter\Session\SessionInterface;
 
 /**
- * Session-based authentication service for Pankh LMS.
+ * Session-based authentication service for MGV Learn.
  *
  * - Passwords are verified with PasswordHasher (Argon2id / Bcrypt) and
  *   transparently rehashed when the algorithm or cost changes.
@@ -17,7 +17,7 @@ use CodeIgniter\Session\SessionInterface;
  */
 class AuthService
 {
-    public const SESSION_USER_ID = 'pankh_auth_user_id';
+    public const SESSION_USER_ID = 'mgv_auth_user_id';
 
     private UserModel $users;
     private PasswordHasher $hasher;

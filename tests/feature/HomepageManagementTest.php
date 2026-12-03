@@ -154,7 +154,7 @@ final class HomepageManagementTest extends FeatureTestCase
 
         $home->assertOK();
         $html = (string) $home->getBody();
-        $this->assertSame(8, substr_count($html, 'pankh-trust-stat"'));
+        $this->assertSame(8, substr_count($html, 'mgv-trust-stat"'));
         for ($i = 1; $i <= 8; $i++) {
             $home->assertSee('Highlight ' . $i);
             $this->assertStringContainsString('data-count="' . ($i * 10) . '"', $html);
@@ -186,7 +186,7 @@ final class HomepageManagementTest extends FeatureTestCase
         $after->assertSee('Kept two');
         $after->assertDontSee('Highlight 3');
         $after->assertDontSee('Highlight 8');
-        $this->assertSame(2, substr_count((string) $after->getBody(), 'pankh-trust-stat"'));
+        $this->assertSame(2, substr_count((string) $after->getBody(), 'mgv-trust-stat"'));
     }
 
     public function testAdminCanHideTheHeroCourseCard(): void
@@ -196,8 +196,8 @@ final class HomepageManagementTest extends FeatureTestCase
         $this->withSession([]);
         $shown = $this->get('/');
         $shown->assertOK();
-        $shown->assertSeeElement('.pankh-hero__showcase');
-        $this->assertStringNotContainsString('pankh-hero--full', (string) $shown->getBody());
+        $shown->assertSeeElement('.mgv-hero__showcase');
+        $this->assertStringNotContainsString('mgv-hero--full', (string) $shown->getBody());
         $shown->assertSee('Hero Showcase Course');
 
         $form = $this->actingAs($this->admin)->get('/admin/homepage');
@@ -212,9 +212,9 @@ final class HomepageManagementTest extends FeatureTestCase
         $hidden = $this->get('/');
         $hidden->assertOK();
         $html = (string) $hidden->getBody();
-        $this->assertStringContainsString('pankh-hero pankh-hero--full', $html);
-        $this->assertStringNotContainsString('pankh-hero__showcase', $html);
-        $this->assertStringNotContainsString('pankh-hero__panel', $html);
+        $this->assertStringContainsString('mgv-hero mgv-hero--full', $html);
+        $this->assertStringNotContainsString('mgv-hero__showcase', $html);
+        $this->assertStringNotContainsString('mgv-hero__panel', $html);
         $this->assertStringContainsString('class="col-12"', $html);
         $hidden->assertSee('Hero Showcase Course');
     }

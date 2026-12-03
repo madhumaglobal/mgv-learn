@@ -10,9 +10,9 @@
         'text'  => 'Students who register on your site will appear here.',
     ]) ?>
 <?php else: ?>
-    <div class="pankh-card">
+    <div class="mgv-card">
         <div class="table-responsive">
-            <table class="table pankh-table align-middle mb-0">
+            <table class="table mgv-table align-middle mb-0">
                 <thead>
                     <tr>
                         <th scope="col">Name</th>

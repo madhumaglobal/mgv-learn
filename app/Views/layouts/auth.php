@@ -3,16 +3,16 @@
 <head>
     <?= $this->include('partials/head') ?>
 </head>
-<body class="pankh-auth">
+<body class="mgv-auth">
     <?= view('partials/public_top_strip', [], ['saveData' => false]) ?>
-    <main class="pankh-auth__main">
-        <div class="pankh-auth__container">
+    <main class="mgv-auth__main">
+        <div class="mgv-auth__container">
             <div class="text-center mb-4">
                 <?= view('partials/brand_mark', ['brandHref' => url_to('web.home')]) ?>
             </div>
 
-            <div class="pankh-card">
-                <div class="pankh-card__body p-4 p-sm-5">
+            <div class="mgv-card">
+                <div class="mgv-card__body p-4 p-sm-5">
                     <?= $this->include('partials/flash_messages') ?>
                     <?= $this->renderSection('content') ?>
                 </div>

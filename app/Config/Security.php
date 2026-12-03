@@ -33,7 +33,7 @@ class Security extends BaseConfig
      *
      * Token name for Cross Site Request Forgery protection.
      */
-    public string $tokenName = 'pankh_csrf_token';
+    public string $tokenName = 'mgv_csrf_token';
 
     /**
      * --------------------------------------------------------------------------
@@ -51,7 +51,7 @@ class Security extends BaseConfig
      *
      * Cookie name for Cross Site Request Forgery protection.
      */
-    public string $cookieName = 'pankh_csrf_cookie';
+    public string $cookieName = 'mgv_csrf_cookie';
 
     /**
      * --------------------------------------------------------------------------

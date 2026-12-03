@@ -52,11 +52,11 @@ $razorpayMode      = $oldVal('razorpay_mode', 'test');
             <?= csrf_field() ?>
 
             <!-- General -->
-            <section id="settings-general" class="pankh-card mb-4">
-                <div class="pankh-card__header">
+            <section id="settings-general" class="mgv-card mb-4">
+                <div class="mgv-card__header">
                     <h2 class="h6 fw-semibold mb-0"><i class="bi bi-sliders me-2 text-primary" aria-hidden="true"></i>General</h2>
                 </div>
-                <div class="pankh-card__body">
+                <div class="mgv-card__body">
                     <div class="row g-3">
                         <div class="col-md-6">
                             <label for="field-site_name" class="form-label fw-medium">Website name</label>
@@ -140,7 +140,7 @@ $razorpayMode      = $oldVal('razorpay_mode', 'test');
                             <label for="field-site_favicon" class="form-label fw-medium">Favicon <span class="text-muted-ink fw-normal">(optional)</span></label>
                             <?php if ($faviconUrl !== null): ?>
                                 <div class="d-flex align-items-center gap-3 mb-2 p-2 border rounded bg-light">
-                                    <img src="<?= esc($faviconUrl, 'attr') ?>" alt="Current favicon" class="pankh-settings-preview--favicon rounded">
+                                    <img src="<?= esc($faviconUrl, 'attr') ?>" alt="Current favicon" class="mgv-settings-preview--favicon rounded">
                                     <div class="form-check mb-0">
                                         <input class="form-check-input" type="checkbox" id="field-remove_site_favicon" name="remove_site_favicon" value="1">
                                         <label class="form-check-label small" for="field-remove_site_favicon">Remove current favicon</label>
@@ -157,12 +157,12 @@ $razorpayMode      = $oldVal('razorpay_mode', 'test');
             </section>
 
             <!-- Branding -->
-            <section id="settings-branding" class="pankh-card mb-4">
-                <div class="pankh-card__header d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <section id="settings-branding" class="mgv-card mb-4">
+                <div class="mgv-card__header d-flex flex-wrap align-items-center justify-content-between gap-2">
                     <h2 class="h6 fw-semibold mb-0"><i class="bi bi-palette me-2 text-primary" aria-hidden="true"></i>Branding &amp; public pages</h2>
                     <a href="<?= url_to('admin.homepage') ?>" class="btn btn-sm btn-outline-primary"><i class="bi bi-house-gear me-1" aria-hidden="true"></i>Edit all homepage sections</a>
                 </div>
-                <div class="pankh-card__body">
+                <div class="mgv-card__body">
                     <div class="row g-3">
                         <div class="col-md-6">
                             <label for="field-brand_color" class="form-label fw-medium">Primary color</label>
@@ -190,7 +190,7 @@ $razorpayMode      = $oldVal('razorpay_mode', 'test');
                             <label for="field-site_logo" class="form-label fw-medium">Website logo <span class="text-muted-ink fw-normal">(optional)</span></label>
                             <?php if ($logoUrl !== null): ?>
                                 <div class="d-flex flex-wrap align-items-center gap-3 mb-2 p-2 border rounded bg-light">
-                                    <img src="<?= esc($logoUrl, 'attr') ?>" alt="Current website logo" class="pankh-settings-preview">
+                                    <img src="<?= esc($logoUrl, 'attr') ?>" alt="Current website logo" class="mgv-settings-preview">
                                     <div class="form-check mb-0">
                                         <input class="form-check-input" type="checkbox" id="field-remove_site_logo" name="remove_site_logo" value="1">
                                         <label class="form-check-label small" for="field-remove_site_logo">Remove current logo</label>
@@ -239,11 +239,11 @@ $razorpayMode      = $oldVal('razorpay_mode', 'test');
             </section>
 
             <!-- Social media -->
-            <section id="settings-social" class="pankh-card mb-4">
-                <div class="pankh-card__header">
+            <section id="settings-social" class="mgv-card mb-4">
+                <div class="mgv-card__header">
                     <h2 class="h6 fw-semibold mb-0"><i class="bi bi-share me-2 text-primary" aria-hidden="true"></i>Social media</h2>
                 </div>
-                <div class="pankh-card__body">
+                <div class="mgv-card__body">
                     <p class="small text-secondary-ink">Paste the full address of each profile. Icons appear in the website footer for the profiles you fill in; empty fields are not shown. WhatsApp uses the WhatsApp number under General.</p>
                     <div class="row g-3">
                         <?php foreach (\App\Services\SettingsService::SOCIAL_NETWORKS as $network => [$networkLabel, $networkIcon, $networkExample]): ?>
@@ -262,8 +262,8 @@ $razorpayMode      = $oldVal('razorpay_mode', 'test');
             </section>
 
             <!-- Commerce -->
-            <section id="settings-commerce" class="pankh-card mb-4" x-data="{ checkoutMode: '<?= esc($checkoutMode, 'js') ?>', headerCta: <?= $headerCtaOn ? 'true' : 'false' ?> }">
-                <div class="pankh-card__header d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <section id="settings-commerce" class="mgv-card mb-4" x-data="{ checkoutMode: '<?= esc($checkoutMode, 'js') ?>', headerCta: <?= $headerCtaOn ? 'true' : 'false' ?> }">
+                <div class="mgv-card__header d-flex flex-wrap align-items-center justify-content-between gap-2">
                     <h2 class="h6 fw-semibold mb-0"><i class="bi bi-credit-card me-2 text-primary" aria-hidden="true"></i>Commerce</h2>
                     <span class="badge rounded-pill text-bg-info fw-medium" x-show="checkoutMode === 'external_link'"<?= $checkoutMode !== 'external_link' ? ' x-cloak' : '' ?>><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>External / affiliate links</span>
                     <span x-show="checkoutMode !== 'external_link'"<?= $checkoutMode === 'external_link' ? ' x-cloak' : '' ?>>
@@ -274,7 +274,7 @@ $razorpayMode      = $oldVal('razorpay_mode', 'test');
                         <?php endif; ?>
                     </span>
                 </div>
-                <div class="pankh-card__body">
+                <div class="mgv-card__body">
                     <div class="row g-3">
                         <div class="col-12">
                             <label for="field-checkout_mode" class="form-label fw-medium">Course selling mode</label>
@@ -482,11 +482,11 @@ $razorpayMode      = $oldVal('razorpay_mode', 'test');
             </section>
 
             <!-- Learning -->
-            <section id="settings-learning" class="pankh-card mb-4" x-data="{ studentLogin: <?= $studentLoginOn ? 'true' : 'false' ?> }">
-                <div class="pankh-card__header">
+            <section id="settings-learning" class="mgv-card mb-4" x-data="{ studentLogin: <?= $studentLoginOn ? 'true' : 'false' ?> }">
+                <div class="mgv-card__header">
                     <h2 class="h6 fw-semibold mb-0"><i class="bi bi-mortarboard me-2 text-primary" aria-hidden="true"></i>Learning</h2>
                 </div>
-                <div class="pankh-card__body">
+                <div class="mgv-card__body">
                     <div class="row g-3">
                         <div class="col-md-6">
                             <label for="field-default_course_access" class="form-label fw-medium">Default course access</label>

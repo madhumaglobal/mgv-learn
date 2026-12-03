@@ -34,8 +34,8 @@ $amountLabel = format_money($order['total'], $order['currency']);
     </div>
 
     <div class="col-lg-5">
-        <div class="pankh-card" x-data="pankhCheckout({ optionsId: 'pankh-checkout-options', autoOpen: <?= $available && $autoOpen ? 'true' : 'false' ?> })">
-            <div class="pankh-card__body">
+        <div class="mgv-card" x-data="mgvCheckout({ optionsId: 'mgv-checkout-options', autoOpen: <?= $available && $autoOpen ? 'true' : 'false' ?> })">
+            <div class="mgv-card__body">
                 <?php if (! $available): ?>
                     <div class="alert alert-warning small mb-0" role="status">
                         <i class="bi bi-exclamation-circle me-1" aria-hidden="true"></i>Online payments are not available right now. Please try again later.
@@ -92,7 +92,7 @@ $amountLabel = format_money($order['total'], $order['currency']);
 </div>
 
 <?php if ($available): ?>
-    <script type="application/json" id="pankh-checkout-options"><?= json_encode($options, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) ?></script>
+    <script type="application/json" id="mgv-checkout-options"><?= json_encode($options, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) ?></script>
 <?php endif; ?>
 <?= $this->endSection() ?>
 

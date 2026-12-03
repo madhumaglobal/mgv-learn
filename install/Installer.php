@@ -1,13 +1,13 @@
 <?php
 
 /**
- * First-run installer for Pankh LMS.
+ * First-run installer for MGV Learn.
  *
  * Loaded before CodeIgniter boots. A fresh copy has no `.env` file, so the
  * first visit shows this setup wizard. After it finishes, `.env` and
  * writable/installed.lock exist and the normal application handles requests.
  */
-final class PankhInstaller
+final class MGVInstaller
 {
     private const MIN_PHP = '8.2.0';
 
@@ -30,7 +30,7 @@ final class PankhInstaller
         $root = rtrim($root, DIRECTORY_SEPARATOR);
 
         if (session_status() !== PHP_SESSION_ACTIVE) {
-            session_name('pankh_install');
+            session_name('mgv_install');
             session_start();
         }
 
@@ -80,7 +80,7 @@ final class PankhInstaller
         $root = rtrim($root, DIRECTORY_SEPARATOR);
 
         if (! self::needsInstall($root)) {
-            throw new RuntimeException('Pankh LMS is already installed.');
+            throw new RuntimeException('MGV Learn is already installed.');
         }
 
         $input = self::normalize($input);
@@ -107,7 +107,7 @@ final class PankhInstaller
         $paths = new Config\Paths();
         require $paths->systemDirectory . '/Boot.php';
         require __DIR__ . '/InstallBoot.php';
-        PankhInstallBoot::bootForInstall($paths);
+        MGVInstallBoot::bootForInstall($paths);
 
         $buffer = ob_get_level();
         ob_start();
@@ -285,9 +285,9 @@ final class PankhInstaller
             'app.forceGlobalSecureRequests = ' . $secure,
             'app.CSPEnabled = false',
             '',
-            'pankh.appName = ' . self::encodeEnv($input['site_name']),
-            "pankh.tagline = 'Your Courses. Your Platform.'",
-            'pankh.supportEmail = ' . self::encodeEnv($input['admin_email']),
+            'mgv.appName = ' . self::encodeEnv($input['site_name']),
+            "mgv.tagline = 'Your Courses. Your Platform.'",
+            'mgv.supportEmail = ' . self::encodeEnv($input['admin_email']),
             '',
             'database.default.hostname = ' . self::encodeEnv($input['db_host']),
             'database.default.database = ' . self::encodeEnv($input['db_name']),
@@ -302,7 +302,7 @@ final class PankhInstaller
             'encryption.key = ' . self::encodeEnv($encryptionKey),
             '',
             "session.driver = 'CodeIgniter\\Session\\Handlers\\FileHandler'",
-            "session.cookieName = 'pankh_session'",
+            "session.cookieName = 'mgv_session'",
             'session.expiration = 7200',
             'cookie.secure = ' . $secure,
             '',
@@ -379,7 +379,7 @@ final class PankhInstaller
             'db_name'     => '',
             'db_user'     => '',
             'db_pass'     => '',
-            'site_name'   => 'Pankh LMS',
+            'site_name'   => 'MGV Learn',
             'site_url'    => self::detectedSiteUrl(),
             'admin_name'  => '',
             'admin_email' => '',
@@ -460,7 +460,7 @@ final class PankhInstaller
         $connection->close();
 
         if ($exists) {
-            throw new RuntimeException('That database already contains Pankh LMS tables. Use an empty database.');
+            throw new RuntimeException('That database already contains MGV Learn tables. Use an empty database.');
         }
     }
 
@@ -510,8 +510,8 @@ final class PankhInstaller
             'CI_ENVIRONMENT'                    => 'production',
             'app.baseURL'                       => $input['site_url'],
             'app.forceGlobalSecureRequests'     => $https ? 'true' : 'false',
-            'pankh.appName'                     => $input['site_name'],
-            'pankh.supportEmail'                => $input['admin_email'],
+            'mgv.appName'                     => $input['site_name'],
+            'mgv.supportEmail'                => $input['admin_email'],
             'database.default.hostname'         => $input['db_host'],
             'database.default.database'         => $input['db_name'],
             'database.default.username'         => $input['db_user'],
@@ -519,10 +519,10 @@ final class PankhInstaller
             'database.default.DBDriver'         => 'MySQLi',
             'database.default.port'             => (string) (int) $input['db_port'],
             'encryption.key'                    => $encryptionKey,
-            'PANKH_ADMIN_NAME'                  => $input['admin_name'],
-            'PANKH_ADMIN_EMAIL'                 => $input['admin_email'],
-            'PANKH_ADMIN_PASSWORD'              => $input['admin_password'],
-            'PANKH_SEED_DEMO'                   => '1',
+            'MGV_ADMIN_NAME'                  => $input['admin_name'],
+            'MGV_ADMIN_EMAIL'                 => $input['admin_email'],
+            'MGV_ADMIN_PASSWORD'              => $input['admin_password'],
+            'MGV_SEED_DEMO'                   => '1',
         ];
 
         foreach ($vars as $name => $value) {
@@ -534,7 +534,7 @@ final class PankhInstaller
 
     private static function forgetSecretEnvironment(): void
     {
-        foreach (['PANKH_ADMIN_PASSWORD', 'PANKH_SEED_DEMO'] as $name) {
+        foreach (['MGV_ADMIN_PASSWORD', 'MGV_SEED_DEMO'] as $name) {
             unset($_ENV[$name], $_SERVER[$name]);
             putenv($name);
         }
