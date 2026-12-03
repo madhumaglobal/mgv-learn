@@ -151,4 +151,21 @@ final class BlogTest extends FeatureTestCase
         $menu->assertSee('Blog');
         $menu->assertSee('web.blog');
     }
+
+    public function testThePostFormHasAFormattingEditor(): void
+    {
+        $admin = $this->createUser(['role' => UserModel::ROLE_ADMIN]);
+
+        $page = $this->actingAs($admin)->get('/admin/blog/new');
+        $page->assertOK();
+        $html = (string) $page->getBody();
+
+        $this->assertStringContainsString('data-mgv-editor', $html);
+        $this->assertStringContainsString('assets/js/mgv-editor.js', $html);
+        $this->assertStringContainsString('name="content"', $html);
+
+        foreach (['Bold', 'Italic', 'Heading', 'Subheading', 'Bulleted list', 'Numbered list', 'Link'] as $label) {
+            $this->assertStringContainsString('aria-label="' . $label . '"', $html);
+        }
+    }
 }

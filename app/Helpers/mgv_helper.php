@@ -289,7 +289,8 @@ if (! function_exists('format_page_content')) {
      *
      *   ## Heading / ### Smaller heading
      *   - bullet item            1. numbered item
-     *   **bold text**            [link text](https://example.com)
+     *   **bold text**            _italic text_
+     *   [link text](https://example.com)
      *
      * Blank lines separate paragraphs. Link URLs must pass SiteNavigation::safeUrl().
      */
@@ -303,7 +304,16 @@ if (! function_exists('format_page_content')) {
 
         $inline = static function (string $raw): string {
             $html = esc($raw);
-            $html = preg_replace('/\*\*(.+?)\*\*/s', '<strong>$1</strong>', $html) ?? $html;
+            $html = preg_replace_callback(
+                '/\*\*(.+?)\*\*/s',
+                static fn (array $match): string => '<strong>' . $match[1] . '</strong>',
+                $html
+            ) ?? $html;
+            $html = preg_replace_callback(
+                '/(?<![\w])_(.+?)_(?![\w])/s',
+                static fn (array $match): string => '<em>' . $match[1] . '</em>',
+                $html
+            ) ?? $html;
 
             return preg_replace_callback(
                 '/\[([^\]]+)\]\(([^)\s]+)\)/',

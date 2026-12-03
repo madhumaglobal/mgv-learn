@@ -47,7 +47,7 @@ $showTestimonials = old('show_testimonials', null, false) !== null
                                 <li>Leave a blank line between paragraphs.</li>
                                 <li><code>## Heading</code> and <code>### Smaller heading</code></li>
                                 <li><code>- Bullet item</code> and <code>1. Numbered item</code></li>
-                                <li><code>**bold text**</code></li>
+                                <li><code>**bold text**</code> and <code>_italic text_</code></li>
                                 <li><code>[link text](https://example.com)</code> or <code>[Courses](/courses)</code></li>
                             </ul>
                         </details>

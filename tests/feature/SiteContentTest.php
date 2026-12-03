@@ -94,6 +94,11 @@ final class SiteContentTest extends FeatureTestCase
         $this->assertStringContainsString('<a href="https://example.com" rel="noopener">good</a>', $html);
         $this->assertStringContainsString('/courses">path</a>', $html);
         $this->assertStringNotContainsString('href="//evil.test"', $html);
+
+        $styled = format_page_content('A _quiet_ note and **loud** words in file_name_here.');
+        $this->assertStringContainsString('<em>quiet</em>', $styled);
+        $this->assertStringContainsString('<strong>loud</strong>', $styled);
+        $this->assertStringNotContainsString('<em>', format_page_content('file_name_here'));
     }
 
     public function testSafeUrlAllowsOnlyExpectedSchemes(): void
