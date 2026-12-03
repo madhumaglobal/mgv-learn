@@ -246,7 +246,7 @@ final class AuthenticationTest extends FeatureTestCase
         $html = (string) $dashboard->getBody();
 
         $this->assertMatchesRegularExpression(
-            '/<div class="mgv-update-banner" role="status">[\s\S]*MGV Learn 9\.9\.9 is ready to install[\s\S]*This site is currently on version 1\.1\.0\.[\s\S]*<a class="btn btn-sm btn-warning" href="' . preg_quote(url_to('admin.updates'), '/') . '">Review update<\/a>[\s\S]*<\/div>/',
+            '/<div class="mgv-update-banner" role="status">[\s\S]*MGV Learn 9\.9\.9 is ready to install[\s\S]*This site is currently on version 1\.1\.1\.[\s\S]*<a class="btn btn-sm btn-warning" href="' . preg_quote(url_to('admin.updates'), '/') . '">Review update<\/a>[\s\S]*<\/div>/',
             $html
         );
         $this->assertSame(1, preg_match('/<div class="mgv-update-banner"[\s\S]*?<\/div>/', $html, $banner));

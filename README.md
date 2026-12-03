@@ -2,7 +2,7 @@
 
 MGV Learn is a free, self-hosted learning platform for creators, educators, coaching institutes, and organizations. You run it on your own website, publish courses, and let students preview lessons, enroll, and continue where they left off.
 
-The current release is **1.1.0**. It is built with PHP 8.2 and [CodeIgniter 4](https://codeigniter.com/).
+The current release is **1.1.1**. It is built with PHP 8.2 and [CodeIgniter 4](https://codeigniter.com/).
 
 ## What you can do
 
