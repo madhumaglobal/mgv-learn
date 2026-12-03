@@ -11,7 +11,6 @@ $activeNav   = $activeNav ?? '';
 $homeRoute   = ! empty($currentUser) ? \App\Services\AuthService::homeRouteFor((string) $currentUser['role']) : null;
 $isAdmin     = ! empty($currentUser) && ($currentUser['role'] ?? '') === 'admin';
 $displayName = (string) ($currentUser['name'] ?? '');
-$initial     = $displayName !== '' ? mb_strtoupper(mb_substr($displayName, 0, 1)) : '?';
 // Header links are managed in Admin → Navigation.
 $links      = \Config\Services::siteNavigation(false)->menu();
 $stripFixed = ! empty($topStripFixed);
@@ -101,11 +100,8 @@ $stripFixed = ! empty($topStripFixed);
             <?php if ($homeRoute !== null): ?>
                 <div class="dropdown mgv-account-menu mgv-public-account">
                     <button type="button" class="mgv-account-menu__toggle" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false" aria-label="Account menu for <?= esc($displayName, 'attr') ?>">
-                        <span class="mgv-avatar" aria-hidden="true"><?= esc($initial) ?></span>
-                        <span class="d-none d-sm-block lh-sm text-start">
-                            <span class="d-block small fw-semibold text-dark"><?= esc($displayName) ?></span>
-                            <span class="d-block small text-muted-ink"><?= esc((string) $currentUser['email']) ?></span>
-                        </span>
+                        <?= view('partials/account_avatar', ['currentUser' => $currentUser, 'displayName' => $displayName]) ?>
+                        <span class="d-none d-sm-block small fw-semibold text-dark"><?= esc($displayName) ?></span>
                         <i class="bi bi-chevron-down mgv-account-menu__chevron" aria-hidden="true"></i>
                     </button>
                     <ul class="dropdown-menu dropdown-menu-end mgv-account-menu__list">
@@ -116,11 +112,19 @@ $stripFixed = ! empty($topStripFixed);
                             </a>
                         </li>
                         <li>
-                            <a class="dropdown-item" href="<?= $isAdmin ? url_to('admin.settings') : url_to('student.profile') ?>">
-                                <i class="bi bi-gear" aria-hidden="true"></i>
-                                <span>Settings</span>
+                            <a class="dropdown-item" href="<?= $isAdmin ? url_to('admin.profile') : url_to('student.profile') ?>">
+                                <i class="bi bi-person" aria-hidden="true"></i>
+                                <span>Profile</span>
                             </a>
                         </li>
+                        <?php if ($isAdmin): ?>
+                            <li>
+                                <a class="dropdown-item" href="<?= url_to('admin.settings') ?>">
+                                    <i class="bi bi-gear" aria-hidden="true"></i>
+                                    <span>Settings</span>
+                                </a>
+                            </li>
+                        <?php endif; ?>
                         <li><hr class="dropdown-divider"></li>
                         <li>
                             <a class="dropdown-item" href="<?= $isAdmin ? url_to('admin.password') : url_to('student.profile') . '#password' ?>">

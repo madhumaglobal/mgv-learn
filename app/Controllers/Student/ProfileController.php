@@ -3,8 +3,10 @@
 namespace App\Controllers\Student;
 
 use App\Controllers\BaseController;
+use App\Exceptions\UploadException;
 use App\Libraries\PasswordHasher;
 use App\Libraries\PasswordPolicy;
+use App\Libraries\ProfilePhoto;
 use App\Models\UserModel;
 use CodeIgniter\HTTP\RedirectResponse;
 
@@ -57,15 +59,29 @@ class ProfileController extends BaseController
             return $this->redirectWithInput($formUrl, ['email_password' => 'Your current password is incorrect.']);
         }
 
-        $updated = $users->update($userId, [
+        $data = [
             'id'    => $userId,
             'name'  => $post['name'],
             'email' => $post['email'],
-        ]);
+        ];
+
+        try {
+            $avatar = (new ProfilePhoto())->resolve($this->request, $current);
+        } catch (UploadException $exception) {
+            return $this->redirectWithInput($formUrl, ['avatar' => $exception->getMessage()]);
+        }
+
+        if ($avatar !== ProfilePhoto::UNCHANGED) {
+            $data['avatar'] = $avatar;
+        }
+
+        $updated = $users->update($userId, $data);
 
         if (! $updated) {
             return $this->redirectWithInput($formUrl, $users->errors());
         }
+
+        $this->auth->refresh();
 
         return redirect()->to($formUrl)->with('success', 'Your profile has been updated.');
     }

@@ -23,6 +23,7 @@ class UserModel extends Model
 
     protected $allowedFields = [
         'name',
+        'avatar',
         'email',
         'password',
         'role',

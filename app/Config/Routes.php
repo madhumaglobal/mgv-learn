@@ -44,6 +44,7 @@ $routes->group('', ['namespace' => 'App\Controllers\Web'], static function (Rout
     $routes->get('media/course-thumbnails/(:segment)', 'MediaController::courseThumbnail/$1', ['as' => 'media.course.thumbnail']);
     $routes->get('media/site/(:segment)', 'MediaController::siteAsset/$1', ['as' => 'media.site.asset']);
     $routes->get('media/testimonials/(:segment)', 'MediaController::testimonialVideo/$1', ['as' => 'media.testimonial.video']);
+    $routes->get('media/avatars/(:segment)', 'MediaController::avatar/$1', ['as' => 'media.avatar']);
 });
 
 // --------------------------------------------------------------------
@@ -118,6 +119,8 @@ $routes->post('webhooks/([a-z0-9_]+)', 'WebhookController::handle/$1', ['as' => 
 // --------------------------------------------------------------------
 $routes->group('admin', ['namespace' => 'App\Controllers\Admin', 'filter' => ['auth:admin', 'role:admin']], static function (RouteCollection $routes): void {
     $routes->get('/', 'DashboardController::index', ['as' => 'admin.dashboard']);
+    $routes->get('profile', 'ProfileController::index', ['as' => 'admin.profile']);
+    $routes->post('profile', 'ProfileController::update', ['as' => 'admin.profile.update']);
     $routes->get('password', 'PasswordController::index', ['as' => 'admin.password']);
     $routes->post('password', 'PasswordController::update', ['as' => 'admin.password.update']);
     $routes->get('updates', 'UpdatesController::index', ['as' => 'admin.updates']);

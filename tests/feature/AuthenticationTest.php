@@ -211,9 +211,12 @@ final class AuthenticationTest extends FeatureTestCase
         $this->assertStringContainsString('mgv-account-menu', $html);
         $this->assertStringContainsString('aria-label="Account menu for ' . $admin['name'] . '"', $html);
         $this->assertMatchesRegularExpression(
-            '/mgv-account-menu[\s\S]*href="' . preg_quote(url_to('admin.settings'), '/') . '"[\s\S]*Settings[\s\S]*href="' . preg_quote(url_to('admin.password'), '/') . '"[\s\S]*Change password[\s\S]*action="' . preg_quote(url_to('web.logout'), '/') . '"[\s\S]*Logout/',
+            '/mgv-account-menu[\s\S]*href="' . preg_quote(url_to('admin.profile'), '/') . '"[\s\S]*Profile[\s\S]*href="' . preg_quote(url_to('admin.settings'), '/') . '"[\s\S]*Settings[\s\S]*href="' . preg_quote(url_to('admin.password'), '/') . '"[\s\S]*Change password[\s\S]*action="' . preg_quote(url_to('web.logout'), '/') . '"[\s\S]*Logout/',
             $html
         );
+        $this->assertSame(1, preg_match('/<button[^>]*mgv-account-menu__toggle[\s\S]*?<\/button>/', $html, $toggle));
+        $this->assertStringContainsString($admin['name'], $toggle[0]);
+        $this->assertStringNotContainsString($admin['email'], $toggle[0]);
         $this->assertSame(1, preg_match('/<aside class="mgv-sidebar[\s\S]*?<\/aside>/', $html, $sidebar));
         $this->assertStringNotContainsString('Settings', $sidebar[0]);
         $this->assertStringNotContainsString('Logout', $sidebar[0]);
@@ -291,9 +294,11 @@ final class AuthenticationTest extends FeatureTestCase
         $adminPage->assertOK();
         $adminHtml = (string) $adminPage->getBody();
         $this->assertMatchesRegularExpression(
-            '/mgv-account-menu[\s\S]*href="' . preg_quote(url_to('admin.dashboard'), '/') . '"[\s\S]*Dashboard[\s\S]*href="' . preg_quote(url_to('admin.settings'), '/') . '"[\s\S]*Settings[\s\S]*href="' . preg_quote(url_to('admin.password'), '/') . '"[\s\S]*Change password[\s\S]*action="' . preg_quote(url_to('web.logout'), '/') . '"[\s\S]*Logout/',
+            '/mgv-account-menu[\s\S]*href="' . preg_quote(url_to('admin.dashboard'), '/') . '"[\s\S]*Dashboard[\s\S]*href="' . preg_quote(url_to('admin.profile'), '/') . '"[\s\S]*Profile[\s\S]*href="' . preg_quote(url_to('admin.settings'), '/') . '"[\s\S]*Settings[\s\S]*href="' . preg_quote(url_to('admin.password'), '/') . '"[\s\S]*Change password[\s\S]*action="' . preg_quote(url_to('web.logout'), '/') . '"[\s\S]*Logout/',
             $adminHtml
         );
+        $this->assertSame(1, preg_match('/<button[^>]*mgv-account-menu__toggle[\s\S]*?<\/button>/', $adminHtml, $adminToggle));
+        $this->assertStringNotContainsString($admin['email'], $adminToggle[0]);
         $this->assertStringNotContainsString('Sign out', $adminHtml);
         $this->assertStringNotContainsString('My learning', $adminHtml);
         $this->assertMatchesRegularExpression(
@@ -312,9 +317,11 @@ final class AuthenticationTest extends FeatureTestCase
         $studentPage->assertOK();
         $studentHtml = (string) $studentPage->getBody();
         $this->assertMatchesRegularExpression(
-            '/mgv-account-menu[\s\S]*href="' . preg_quote(url_to('student.dashboard'), '/') . '"[\s\S]*Dashboard[\s\S]*href="' . preg_quote(url_to('student.profile'), '/') . '"[\s\S]*Settings[\s\S]*href="' . preg_quote(url_to('student.profile') . '#password', '/') . '"[\s\S]*Change password[\s\S]*action="' . preg_quote(url_to('web.logout'), '/') . '"[\s\S]*Logout/',
+            '/mgv-account-menu[\s\S]*href="' . preg_quote(url_to('student.dashboard'), '/') . '"[\s\S]*Dashboard[\s\S]*href="' . preg_quote(url_to('student.profile'), '/') . '"[\s\S]*Profile[\s\S]*href="' . preg_quote(url_to('student.profile') . '#password', '/') . '"[\s\S]*Change password[\s\S]*action="' . preg_quote(url_to('web.logout'), '/') . '"[\s\S]*Logout/',
             $studentHtml
         );
+        $this->assertSame(1, preg_match('/<button[^>]*mgv-account-menu__toggle[\s\S]*?<\/button>/', $studentHtml, $studentToggle));
+        $this->assertStringNotContainsString($student['email'], $studentToggle[0]);
         $this->assertStringNotContainsString(url_to('admin.settings'), $studentHtml);
     }
 

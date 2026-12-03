@@ -30,6 +30,16 @@ final class UploadStorageTest extends CIUnitTestCase
         parent::tearDown();
     }
 
+    public function testAvatarIsCenterCroppedToASquare(): void
+    {
+        $name = $this->storage->storeAvatar($this->uploaded($this->makePng(200, 80), 'wide.png'));
+        $path = $this->storage->path(UploadStorage::AVATARS, $name);
+
+        $this->assertNotNull($path);
+        $this->assertSame([256, 256], array_slice(getimagesize($path) ?: [], 0, 2));
+        $this->assertSame([$name], $this->storedFiles(UploadStorage::AVATARS));
+    }
+
     public function testThumbnailIsReencodedWithRandomNameAndPayloadStripped(): void
     {
         $source = $this->makePng(80, 45, '<?php system($_GET["c"]); ?>');

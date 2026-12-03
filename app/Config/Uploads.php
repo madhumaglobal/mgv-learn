@@ -50,6 +50,11 @@ class Uploads extends BaseConfig
     public int $faviconMaxKb = 512;
 
     /**
+     * Maximum profile photo upload size in kilobytes.
+     */
+    public int $avatarMaxKb = 2048;
+
+    /**
      * Maximum uploaded testimonial video size in kilobytes.
      * Also capped by PHP's upload_max_filesize and post_max_size.
      */

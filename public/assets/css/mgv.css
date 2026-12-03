@@ -946,6 +946,13 @@ body.mgv-auth:has(.mgv-top-strip--fixed) {
     font-weight: 700;
     font-size: 0.875rem;
     flex-shrink: 0;
+    object-fit: cover;
+}
+
+.mgv-avatar--lg {
+    width: 72px;
+    height: 72px;
+    font-size: 1.5rem;
 }
 
 .mgv-account-menu__toggle {

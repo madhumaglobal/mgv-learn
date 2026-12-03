@@ -193,4 +193,40 @@ class MediaController extends BaseController
 
         return $response;
     }
+
+    /**
+     * Serves a profile photo to its owner, or to an admin.
+     */
+    public function avatar(string $filename): DownloadResponse
+    {
+        $path = service('uploadStorage')->path(UploadStorage::AVATARS, $filename);
+
+        if ($path === null) {
+            throw PageNotFoundException::forPageNotFound();
+        }
+
+        $owner = model(UserModel::class)
+            ->select('id, status')
+            ->where('avatar', $filename)
+            ->first();
+        $viewer = $this->auth->user();
+
+        if (
+            $owner === null
+            || $owner['status'] !== UserModel::STATUS_ACTIVE
+            || $viewer === null
+            || ((int) $viewer['id'] !== (int) $owner['id'] && ! $this->auth->hasRole(UserModel::ROLE_ADMIN))
+        ) {
+            throw PageNotFoundException::forPageNotFound();
+        }
+
+        $extension = pathinfo($path, PATHINFO_EXTENSION);
+
+        return $this->inlineFile(
+            $path,
+            'profile.' . $extension,
+            self::IMAGE_TYPES[$extension],
+            'private, no-store'
+        );
+    }
 }

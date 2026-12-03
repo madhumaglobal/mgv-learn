@@ -6,7 +6,6 @@
  * @var array<string, mixed>|null $currentUser
  */
 $displayName = (string) ($currentUser['name'] ?? '');
-$initial     = $displayName !== '' ? mb_strtoupper(mb_substr($displayName, 0, 1)) : '?';
 $isAdmin     = ! empty($currentUser) && ($currentUser['role'] ?? '') === 'admin';
 $activeNav   = $activeNav ?? '';
 ?>
@@ -25,14 +24,17 @@ $activeNav   = $activeNav ?? '';
         <?php if ($isAdmin): ?>
             <div class="dropdown mgv-account-menu">
                 <button type="button" class="mgv-account-menu__toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Account menu for <?= esc($displayName, 'attr') ?>">
-                    <span class="mgv-avatar" aria-hidden="true"><?= esc($initial) ?></span>
-                    <span class="d-none d-sm-block lh-sm text-start">
-                        <span class="d-block small fw-semibold text-dark"><?= esc($displayName) ?></span>
-                        <span class="d-block small text-muted-ink"><?= esc((string) $currentUser['email']) ?></span>
-                    </span>
+                    <?= view('partials/account_avatar', ['currentUser' => $currentUser, 'displayName' => $displayName]) ?>
+                    <span class="d-none d-sm-block small fw-semibold text-dark"><?= esc($displayName) ?></span>
                     <i class="bi bi-chevron-down mgv-account-menu__chevron" aria-hidden="true"></i>
                 </button>
                 <ul class="dropdown-menu dropdown-menu-end mgv-account-menu__list">
+                    <li>
+                        <a class="dropdown-item<?= $activeNav === 'profile' ? ' active' : '' ?>" href="<?= url_to('admin.profile') ?>"<?= $activeNav === 'profile' ? ' aria-current="page"' : '' ?>>
+                            <i class="bi bi-person" aria-hidden="true"></i>
+                            <span>Profile</span>
+                        </a>
+                    </li>
                     <li>
                         <a class="dropdown-item<?= $activeNav === 'settings' ? ' active' : '' ?>" href="<?= url_to('admin.settings') ?>"<?= $activeNav === 'settings' ? ' aria-current="page"' : '' ?>>
                             <i class="bi bi-gear" aria-hidden="true"></i>
@@ -52,13 +54,10 @@ $activeNav   = $activeNav ?? '';
                 </ul>
             </div>
         <?php elseif (! empty($currentUser)): ?>
-            <div class="d-flex align-items-center gap-2">
-                <span class="mgv-avatar" aria-hidden="true"><?= esc($initial) ?></span>
-                <div class="d-none d-sm-block lh-sm">
-                    <div class="small fw-semibold text-dark"><?= esc($displayName) ?></div>
-                    <div class="small text-muted-ink"><?= esc((string) $currentUser['email']) ?></div>
-                </div>
-            </div>
+            <a href="<?= url_to('student.profile') ?>" class="d-flex align-items-center gap-2 text-decoration-none">
+                <?= view('partials/account_avatar', ['currentUser' => $currentUser, 'displayName' => $displayName]) ?>
+                <span class="d-none d-sm-block small fw-semibold text-dark"><?= esc($displayName) ?></span>
+            </a>
         <?php endif; ?>
     </div>
 </header>

@@ -5,12 +5,14 @@
 
 <div class="row g-3 g-lg-4">
     <div class="col-lg-7">
-        <form method="post" action="<?= url_to('student.profile.update') ?>" class="mgv-card mb-4" novalidate>
+        <form method="post" action="<?= url_to('student.profile.update') ?>" class="mgv-card mb-4" enctype="multipart/form-data" novalidate>
             <?= csrf_field() ?>
             <div class="mgv-card__header">
                 <h2 class="h6 fw-semibold mb-0">Account details</h2>
             </div>
             <div class="mgv-card__body">
+                <?= view('partials/profile_photo_field', ['currentUser' => $currentUser]) ?>
+
                 <div class="mb-3">
                     <label for="field-name" class="form-label fw-medium">Full name</label>
                     <input type="text" id="field-name" name="name" maxlength="150" required autocomplete="name"

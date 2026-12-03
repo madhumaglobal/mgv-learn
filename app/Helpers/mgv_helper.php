@@ -110,6 +110,20 @@ if (! function_exists('site_asset_url')) {
     }
 }
 
+if (! function_exists('avatar_url')) {
+    /**
+     * URL for a stored profile photo, or null when there is no photo.
+     */
+    function avatar_url(?string $filename): ?string
+    {
+        if ($filename === null || $filename === '' || preg_match('/^[a-f0-9]{32}\.(?:jpg|png|webp)$/', $filename) !== 1) {
+            return null;
+        }
+
+        return url_to('media.avatar', $filename);
+    }
+}
+
 if (! function_exists('testimonial_rating')) {
     /**
      * Star rating of 1–5, or null when the testimonial has no rating.

@@ -26,12 +26,14 @@ class UploadStorage
     public const LESSON_FILES       = 'lesson-files';
     public const SITE_BRANDING      = 'site-branding';
     public const TESTIMONIAL_VIDEOS = 'testimonial-videos';
+    public const AVATARS            = 'avatars';
 
     private const NAME_PATTERNS = [
         self::THUMBNAILS         => '/^[a-f0-9]{32}\.(?:jpg|png|webp)$/',
         self::LESSON_FILES       => '/^[a-f0-9]{32}\.pdf$/',
         self::SITE_BRANDING      => '/^[a-f0-9]{32}\.(?:jpg|png|webp)$/',
         self::TESTIMONIAL_VIDEOS => '/^[a-f0-9]{32}\.(?:mp4|webm)$/',
+        self::AVATARS            => '/^[a-f0-9]{32}\.(?:jpg|png|webp)$/',
     ];
 
     public function __construct(private readonly Uploads $config)
@@ -129,6 +131,25 @@ class UploadStorage
     }
 
     /**
+     * Validates, center-crops to a square, and stores a profile photo.
+     *
+     * @return string The stored filename
+     *
+     * @throws UploadException
+     */
+    public function storeAvatar(UploadedFile $file): string
+    {
+        $maxKb = self::effectiveMaxKb($this->config->avatarMaxKb);
+        $size  = $file->getSize();
+
+        if ($size !== false && $size > $maxKb * 1024) {
+            throw new UploadException('The profile photo must be ' . self::formatKb($maxKb) . ' or smaller.');
+        }
+
+        return $this->storeImage($file, self::AVATARS, 'profile photo', 3000, 256, 256, false, true);
+    }
+
+    /**
      * @throws UploadException
      */
     private function storeImage(
@@ -139,6 +160,7 @@ class UploadStorage
         int $outputWidth,
         ?int $fixedHeight = null,
         bool $forcePng = false,
+        bool $squareCrop = false,
     ): string {
         $source = $this->assertUploaded($file);
         $info   = @getimagesize($source);
@@ -168,9 +190,25 @@ class UploadStorage
             $extension = 'png';
         }
 
-        $targetWidth  = $fixedHeight !== null ? $outputWidth : min($width, $outputWidth);
-        $targetHeight = $fixedHeight ?? max(1, (int) round($height * $targetWidth / $width));
-        $canvas       = imagecreatetruecolor($targetWidth, $targetHeight);
+        $srcX = 0;
+        $srcY = 0;
+        $srcW = $width;
+        $srcH = $height;
+
+        if ($squareCrop) {
+            $side         = min($width, $height);
+            $srcX         = (int) (($width - $side) / 2);
+            $srcY         = (int) (($height - $side) / 2);
+            $srcW         = $side;
+            $srcH         = $side;
+            $targetWidth  = $outputWidth;
+            $targetHeight = $fixedHeight ?? $outputWidth;
+        } else {
+            $targetWidth  = $fixedHeight !== null ? $outputWidth : min($width, $outputWidth);
+            $targetHeight = $fixedHeight ?? max(1, (int) round($height * $targetWidth / $width));
+        }
+
+        $canvas = imagecreatetruecolor($targetWidth, $targetHeight);
 
         if ($extension !== 'jpg') {
             imagealphablending($canvas, false);
@@ -178,7 +216,7 @@ class UploadStorage
             imagefill($canvas, 0, 0, imagecolorallocatealpha($canvas, 0, 0, 0, 127));
         }
 
-        imagecopyresampled($canvas, $image, 0, 0, 0, 0, $targetWidth, $targetHeight, $width, $height);
+        imagecopyresampled($canvas, $image, 0, 0, $srcX, $srcY, $targetWidth, $targetHeight, $srcW, $srcH);
 
         $filename = $this->generateName($extension);
         $target   = $this->directory($category) . $filename;
