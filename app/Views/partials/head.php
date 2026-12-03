@@ -6,14 +6,44 @@
  * @var string $appTagline
  * @var string|null $pageTitle
  */
-$resolvedTitle = ! empty($pageTitle)
-    ? esc($pageTitle) . ' — ' . esc($appName)
+$documentTitle = trim((string) ($documentTitle ?? ''));
+$visibleTitle  = trim((string) ($pageTitle ?? ''));
+$titleSource   = $documentTitle !== '' ? $documentTitle : $visibleTitle;
+$resolvedTitle = $titleSource !== ''
+    ? esc($titleSource) . ' — ' . esc($appName)
     : esc($appName) . ' — ' . esc($appTagline);
+$description = trim((string) ($metaDescription ?? ''));
+$description = $description !== '' ? $description : $appName . ' — ' . $appTagline;
+$socialTitle = $titleSource !== '' ? $titleSource : $appName;
 ?>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="<?= esc(! empty($metaDescription) ? $metaDescription : $appName . ' — ' . $appTagline) ?>">
+<meta name="description" content="<?= esc($description) ?>">
 <title><?= $resolvedTitle ?></title>
+<?php if (! empty($canonicalUrl)): ?>
+<link rel="canonical" href="<?= esc($canonicalUrl, 'attr') ?>">
+<?php endif; ?>
+<?php if (! empty($sharePage)): ?>
+<meta property="og:site_name" content="<?= esc($appName, 'attr') ?>">
+<meta property="og:type" content="<?= esc(($ogType ?? 'website'), 'attr') ?>">
+<meta property="og:title" content="<?= esc($socialTitle, 'attr') ?>">
+<meta property="og:description" content="<?= esc($description, 'attr') ?>">
+<?php if (! empty($canonicalUrl)): ?>
+<meta property="og:url" content="<?= esc($canonicalUrl, 'attr') ?>">
+<?php endif; ?>
+<?php if (! empty($ogImage)): ?>
+<meta property="og:image" content="<?= esc($ogImage, 'attr') ?>">
+<?php endif; ?>
+<?php if (($ogType ?? '') === 'article' && ! empty($publishedTime)): ?>
+<meta property="article:published_time" content="<?= esc($publishedTime, 'attr') ?>">
+<?php endif; ?>
+<meta name="twitter:card" content="<?= ! empty($ogImage) ? 'summary_large_image' : 'summary' ?>">
+<meta name="twitter:title" content="<?= esc($socialTitle, 'attr') ?>">
+<meta name="twitter:description" content="<?= esc($description, 'attr') ?>">
+<?php if (! empty($ogImage)): ?>
+<meta name="twitter:image" content="<?= esc($ogImage, 'attr') ?>">
+<?php endif; ?>
+<?php endif; ?>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

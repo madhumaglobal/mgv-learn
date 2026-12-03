@@ -27,6 +27,7 @@ class UploadStorage
     public const SITE_BRANDING      = 'site-branding';
     public const TESTIMONIAL_VIDEOS = 'testimonial-videos';
     public const AVATARS            = 'avatars';
+    public const BLOG_IMAGES        = 'blog-images';
 
     private const NAME_PATTERNS = [
         self::THUMBNAILS         => '/^[a-f0-9]{32}\.(?:jpg|png|webp)$/',
@@ -34,6 +35,7 @@ class UploadStorage
         self::SITE_BRANDING      => '/^[a-f0-9]{32}\.(?:jpg|png|webp)$/',
         self::TESTIMONIAL_VIDEOS => '/^[a-f0-9]{32}\.(?:mp4|webm)$/',
         self::AVATARS            => '/^[a-f0-9]{32}\.(?:jpg|png|webp)$/',
+        self::BLOG_IMAGES        => '/^[a-f0-9]{32}\.(?:jpg|png|webp)$/',
     ];
 
     public function __construct(private readonly Uploads $config)
@@ -147,6 +149,31 @@ class UploadStorage
         }
 
         return $this->storeImage($file, self::AVATARS, 'profile photo', 3000, 256, 256, false, true);
+    }
+
+    /**
+     * Validates, re-encodes, and stores a blog featured image.
+     *
+     * @return string The stored filename
+     *
+     * @throws UploadException
+     */
+    public function storeBlogImage(UploadedFile $file): string
+    {
+        $maxKb = self::effectiveMaxKb($this->config->blogImageMaxKb);
+        $size  = $file->getSize();
+
+        if ($size !== false && $size > $maxKb * 1024) {
+            throw new UploadException('The featured image must be ' . self::formatKb($maxKb) . ' or smaller.');
+        }
+
+        return $this->storeImage(
+            $file,
+            self::BLOG_IMAGES,
+            'featured image',
+            $this->config->thumbnailMaxDimension,
+            $this->config->blogImageOutputWidth
+        );
     }
 
     /**

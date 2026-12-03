@@ -17,7 +17,7 @@ class PageModel extends Model
     /**
      * Slugs that would be confusing next to built-in pages.
      */
-    public const RESERVED_SLUGS = ['about', 'contact', 'courses', 'testimonials', 'login', 'register', 'admin', 'student'];
+    public const RESERVED_SLUGS = ['about', 'contact', 'courses', 'testimonials', 'blog', 'login', 'register', 'admin', 'student'];
 
     protected $table            = 'pages';
     protected $primaryKey       = 'id';

@@ -22,6 +22,7 @@ $items            = [
     ['route' => 'admin.payments', 'key' => 'payments', 'icon' => 'bi-credit-card', 'label' => 'Payments'],
     ['route' => 'admin.enquiries', 'key' => 'enquiries', 'icon' => 'bi-inbox', 'label' => 'Enquiries', 'badge' => $unreadEnquiries],
     ['route' => 'admin.pages', 'key' => 'pages', 'icon' => 'bi-file-earmark-text', 'label' => 'Pages'],
+    ['route' => 'admin.blog', 'key' => 'blog', 'icon' => 'bi-newspaper', 'label' => 'Blog'],
     ['route' => 'admin.testimonials', 'key' => 'testimonials', 'icon' => 'bi-chat-quote', 'label' => 'Testimonials'],
     ['route' => 'admin.navigation', 'key' => 'navigation', 'icon' => 'bi-signpost-split', 'label' => 'Navigation'],
     ['route' => 'admin.email', 'key' => 'email', 'icon' => 'bi-envelope-at', 'label' => 'Email'],

@@ -4,6 +4,7 @@ namespace App\Controllers\Web;
 
 use App\Controllers\BaseController;
 use App\Libraries\UploadStorage;
+use App\Models\BlogPostModel;
 use App\Models\CourseModel;
 use App\Models\TestimonialModel;
 use App\Models\UserModel;
@@ -227,6 +228,43 @@ class MediaController extends BaseController
             'profile.' . $extension,
             self::IMAGE_TYPES[$extension],
             'private, no-store'
+        );
+    }
+
+    /**
+     * Featured images of published posts are public. Draft images are visible
+     * to admins only, so the editor can preview them.
+     */
+    public function blogImage(string $filename): DownloadResponse
+    {
+        $path = service('uploadStorage')->path(UploadStorage::BLOG_IMAGES, $filename);
+
+        if ($path === null) {
+            throw PageNotFoundException::forPageNotFound();
+        }
+
+        $post = model(BlogPostModel::class)
+            ->select('id, status')
+            ->where('featured_image', $filename)
+            ->first();
+
+        if ($post === null) {
+            throw PageNotFoundException::forPageNotFound();
+        }
+
+        $public = $post['status'] === BlogPostModel::STATUS_PUBLISHED;
+
+        if (! $public && ! $this->auth->hasRole(UserModel::ROLE_ADMIN)) {
+            throw PageNotFoundException::forPageNotFound();
+        }
+
+        $extension = pathinfo($path, PATHINFO_EXTENSION);
+
+        return $this->inlineFile(
+            $path,
+            'post-' . $post['id'] . '.' . $extension,
+            self::IMAGE_TYPES[$extension],
+            $public ? 'public, max-age=86400' : 'private, no-store'
         );
     }
 }

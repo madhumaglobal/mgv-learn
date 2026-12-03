@@ -49,6 +49,7 @@ $showAccount = ! empty($currentUser) || ! empty($studentLoginEnabled);
                         <li><a href="<?= url_to('web.home') ?>">Home</a></li>
                         <li><a href="<?= url_to('web.courses') ?>">All courses</a></li>
                         <li><a href="<?= url_to('web.testimonials') ?>">Testimonials</a></li>
+                        <li><a href="<?= url_to('web.blog') ?>">Blog</a></li>
                         <li><a href="<?= url_to('web.about') ?>">About</a></li>
                         <li><a href="<?= url_to('web.contact') ?>">Contact</a></li>
                     </ul>

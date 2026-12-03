@@ -124,6 +124,20 @@ if (! function_exists('avatar_url')) {
     }
 }
 
+if (! function_exists('blog_image_url')) {
+    /**
+     * URL for a stored blog featured image, or null when there is no image.
+     */
+    function blog_image_url(?string $filename): ?string
+    {
+        if ($filename === null || $filename === '' || preg_match('/^[a-f0-9]{32}\.(?:jpg|png|webp)$/', $filename) !== 1) {
+            return null;
+        }
+
+        return url_to('media.blog.image', $filename);
+    }
+}
+
 if (! function_exists('testimonial_rating')) {
     /**
      * Star rating of 1–5, or null when the testimonial has no rating.

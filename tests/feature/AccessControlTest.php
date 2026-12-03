@@ -21,6 +21,7 @@ final class AccessControlTest extends FeatureTestCase
         '/admin/payments',
         '/admin/settings',
         '/admin/password',
+        '/admin/blog',
         '/admin/profile',
         '/admin/updates',
     ];

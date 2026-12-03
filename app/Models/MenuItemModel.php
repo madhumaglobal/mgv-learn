@@ -28,6 +28,7 @@ class MenuItemModel extends Model
         'web.home'         => ['Home', 'home'],
         'web.courses'      => ['Courses', 'courses'],
         'web.testimonials' => ['Testimonials', 'testimonials'],
+        'web.blog'         => ['Blog', 'blog'],
         'web.about'        => ['About', 'about'],
         'web.contact'      => ['Contact', 'contact'],
     ];

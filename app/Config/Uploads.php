@@ -55,6 +55,16 @@ class Uploads extends BaseConfig
     public int $avatarMaxKb = 2048;
 
     /**
+     * Maximum blog featured image upload size in kilobytes.
+     */
+    public int $blogImageMaxKb = 3072;
+
+    /**
+     * Featured images wider than this are scaled down when re-encoded.
+     */
+    public int $blogImageOutputWidth = 1200;
+
+    /**
      * Maximum uploaded testimonial video size in kilobytes.
      * Also capped by PHP's upload_max_filesize and post_max_size.
      */

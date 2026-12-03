@@ -6,7 +6,7 @@ The current release is **1.0.0**. It is built with PHP 8.2 and [CodeIgniter 4](h
 
 ## What you can do
 
-- Publish a public site with a homepage, course catalog, about page, contact page, and testimonials.
+- Publish a public site with a homepage, course catalog, about page, contact page, testimonials, and a blog.
 - Build courses from sections and lessons. A lesson can be text, video, or a PDF, and any lesson can be a free preview.
 - Let students create an account, enroll, mark lessons complete, and resume the last lesson.
 - Sell courses with Razorpay, or send students to an external payment link. Free courses can be joined without payment.
@@ -56,6 +56,7 @@ Work through these in the admin panel before you announce the site:
 3. **Payments.** Add Razorpay test keys while you are checking out a purchase, then switch to live keys on the real site. You can also use an external payment link instead of, or as well as, Razorpay.
 4. **Courses.** Replace the sample course, or create your own. Publish a course only when its lessons are ready. Mark a lesson as a free preview when visitors should open it before they enroll.
 5. **Pages and navigation.** Edit the about and contact pages, then check the header links.
+6. **Blog.** Write a post, add a featured image, and set the search title and description. Publish it when it should appear at `/blog`. Add Blog to the header from Navigation.
 
 Keep `.env` private. It holds the database password and the application encryption key. Do not commit it, and do not replace it when you install an update.
 

@@ -24,6 +24,8 @@ use CodeIgniter\Router\RouteCollection;
 $routes->group('', ['namespace' => 'App\Controllers\Web'], static function (RouteCollection $routes): void {
     $routes->get('/', 'HomeController::index', ['as' => 'web.home']);
     $routes->get('about', 'PageController::about', ['as' => 'web.about']);
+    $routes->get('blog', 'BlogController::index', ['as' => 'web.blog']);
+    $routes->get('blog/(:segment)', 'BlogController::show/$1', ['as' => 'web.blog.show']);
     $routes->get('testimonials', 'TestimonialController::index', ['as' => 'web.testimonials']);
     $routes->get('testimonials/feed', 'TestimonialController::feed', ['as' => 'web.testimonials.feed']);
     $routes->get('testimonials/home-feed', 'TestimonialController::homeFeed', ['as' => 'web.testimonials.home_feed']);
@@ -45,6 +47,7 @@ $routes->group('', ['namespace' => 'App\Controllers\Web'], static function (Rout
     $routes->get('media/site/(:segment)', 'MediaController::siteAsset/$1', ['as' => 'media.site.asset']);
     $routes->get('media/testimonials/(:segment)', 'MediaController::testimonialVideo/$1', ['as' => 'media.testimonial.video']);
     $routes->get('media/avatars/(:segment)', 'MediaController::avatar/$1', ['as' => 'media.avatar']);
+    $routes->get('media/blog/(:segment)', 'MediaController::blogImage/$1', ['as' => 'media.blog.image']);
 });
 
 // --------------------------------------------------------------------
@@ -169,6 +172,13 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Admin', 'filter' => ['a
     $routes->post('pages/about', 'BuiltInPagesController::updateAbout', ['as' => 'admin.pages.about.update']);
     $routes->get('pages/contact', 'BuiltInPagesController::contact', ['as' => 'admin.pages.contact']);
     $routes->post('pages/contact', 'BuiltInPagesController::updateContact', ['as' => 'admin.pages.contact.update']);
+
+    $routes->get('blog', 'BlogController::index', ['as' => 'admin.blog']);
+    $routes->get('blog/new', 'BlogController::new', ['as' => 'admin.blog.new']);
+    $routes->post('blog', 'BlogController::create', ['as' => 'admin.blog.create']);
+    $routes->get('blog/(:num)/edit', 'BlogController::edit/$1', ['as' => 'admin.blog.edit']);
+    $routes->post('blog/(:num)', 'BlogController::update/$1', ['as' => 'admin.blog.update']);
+    $routes->post('blog/(:num)/delete', 'BlogController::delete/$1', ['as' => 'admin.blog.delete']);
 
     $routes->get('pages', 'PagesController::index', ['as' => 'admin.pages']);
     $routes->get('pages/new', 'PagesController::new', ['as' => 'admin.pages.new']);
