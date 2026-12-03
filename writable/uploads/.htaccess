@@ -1,0 +1,15 @@
+# Uploaded files are served only through Pankh LMS controllers after access checks.
+<IfModule authz_core_module>
+    Require all denied
+</IfModule>
+<IfModule !authz_core_module>
+    Deny from all
+</IfModule>
+
+# Never execute scripts from this directory, even if the deny rules are bypassed.
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>

@@ -1,0 +1,18 @@
+# Pankh LMS — domain-root install.
+# Use this when the domain document root is the unzipped project folder.
+# Sensitive directories stay unreachable. Public files are served from public/.
+
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+
+	RewriteRule ^(?:app|writable|vendor|tests|install|build)(?:/|$) - [F,L]
+	RewriteRule ^(?:\.env|env|composer\.(?:json|lock)|spark|phpunit.*|preload\.php|README\.md)$ - [F,L]
+
+	RewriteCond %{REQUEST_FILENAME} -f
+	RewriteRule ^ - [L]
+
+	RewriteCond %{DOCUMENT_ROOT}/public/$1 -f
+	RewriteRule ^(.*)$ public/$1 [L]
+
+	RewriteRule ^ public/index.php [L]
+</IfModule>
