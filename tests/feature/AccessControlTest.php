@@ -21,6 +21,7 @@ final class AccessControlTest extends FeatureTestCase
         '/admin/payments',
         '/admin/settings',
         '/admin/password',
+        '/admin/updates',
     ];
 
     private const STUDENT_PAGES = [
@@ -43,6 +44,7 @@ final class AccessControlTest extends FeatureTestCase
     public function testGuestsCannotSubmitProtectedForms(): void
     {
         $this->post('/admin/settings', ['site_name' => 'Hijacked'])->assertRedirectTo(url_to('admin.login'));
+        $this->post('/admin/updates/check')->assertRedirectTo(url_to('admin.login'));
         $this->post('/student/profile', ['name' => 'Hijacked'])->assertRedirectTo(url_to('web.login'));
     }
 

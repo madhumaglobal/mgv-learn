@@ -18,6 +18,7 @@ use App\Services\OrderService;
 use App\Services\PasswordResetService;
 use App\Services\SettingsService;
 use App\Services\SiteNavigation;
+use App\Services\UpdateCheckService;
 use CodeIgniter\Config\BaseService;
 
 /**
@@ -172,5 +173,18 @@ class Services extends BaseService
         }
 
         return new ContactService(static::siteSettings(), static::siteMail(), model(ContactMessageModel::class));
+    }
+
+    /**
+     * Compares the installed release with the latest GitHub release. Shared so one
+     * admin page view reuses the cached result for the rest of the request.
+     */
+    public static function updateCheck(bool $getShared = true): UpdateCheckService
+    {
+        if ($getShared) {
+            return static::getSharedInstance('updateCheck');
+        }
+
+        return new UpdateCheckService();
     }
 }

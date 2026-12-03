@@ -18,5 +18,11 @@ class MGV extends BaseConfig
 
     public string $version = '1.0.0';
 
+    /**
+     * Temporary local preview. Set mgv.previewUpdate to a higher version, such as
+     * 1.1.0, to show the update banner and Updates page. Leave empty for the real check.
+     */
+    public string $previewUpdate = '';
+
     public string $supportEmail = '';
 }

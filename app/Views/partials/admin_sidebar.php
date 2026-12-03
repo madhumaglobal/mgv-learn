@@ -11,8 +11,10 @@ try {
 } catch (\Throwable $e) {
     $unreadEnquiries = 0; // The enquiries table may not exist until migrations have run.
 }
-$items     = [
+$availableUpdate = service('updateCheck')->availableUpdate();
+$items            = [
     ['route' => 'admin.dashboard', 'key' => 'dashboard', 'icon' => 'bi-speedometer2', 'label' => 'Dashboard'],
+    ['route' => 'admin.updates', 'key' => 'updates', 'icon' => 'bi-arrow-clockwise', 'label' => 'Updates', 'badge' => $availableUpdate !== null ? 1 : 0, 'badgeLabel' => ' update available'],
     ['route' => 'admin.courses', 'key' => 'courses', 'icon' => 'bi-journal-bookmark', 'label' => 'Courses'],
     ['route' => 'admin.students', 'key' => 'students', 'icon' => 'bi-people', 'label' => 'Students'],
     ['route' => 'admin.enrollments', 'key' => 'enrollments', 'icon' => 'bi-person-check', 'label' => 'Enrollments'],
@@ -44,7 +46,7 @@ $items     = [
                     <i class="bi <?= $item['icon'] ?>" aria-hidden="true"></i>
                     <span><?= esc($item['label']) ?></span>
                     <?php if (! empty($item['badge'])): ?>
-                        <span class="badge text-bg-primary rounded-pill ms-auto"><?= (int) $item['badge'] ?><span class="visually-hidden"> unread</span></span>
+                        <span class="badge <?= ($item['key'] ?? '') === 'updates' ? 'text-bg-warning' : 'text-bg-primary' ?> rounded-pill ms-auto"><?= (int) $item['badge'] ?><span class="visually-hidden"><?= esc($item['badgeLabel'] ?? ' unread') ?></span></span>
                     <?php endif; ?>
                 </a>
             <?php endforeach; ?>

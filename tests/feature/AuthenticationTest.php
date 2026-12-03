@@ -4,7 +4,10 @@ use App\Models\SettingModel;
 use App\Models\UserModel;
 use App\Services\AuthService;
 use App\Services\LoginThrottle;
+use App\Services\UpdateCheckService;
 use CodeIgniter\Exceptions\PageNotFoundException;
+use CodeIgniter\Test\Mock\MockCache;
+use Config\Services;
 use Tests\Support\FeatureTestCase;
 
 /**
@@ -203,6 +206,8 @@ final class AuthenticationTest extends FeatureTestCase
             '/<footer class="mgv-main-footer">[\s\S]*Build with <a href="https:\/\/madhumaglobal.com"[^>]*>' . preg_quote(config(\Config\MGV::class)->appName, '/') . '<\/a>[\s\S]*Version ' . preg_quote(config(\Config\MGV::class)->version, '/') . '[\s\S]*<\/footer>/',
             $html
         );
+        $this->assertSame(1, preg_match('/<footer class="mgv-main-footer">[\s\S]*?<\/footer>/', $html, $footer));
+        $this->assertStringNotContainsString('available', $footer[0]);
         $this->assertStringContainsString('mgv-account-menu', $html);
         $this->assertStringContainsString('aria-label="Account menu for ' . $admin['name'] . '"', $html);
         $this->assertMatchesRegularExpression(
@@ -214,6 +219,69 @@ final class AuthenticationTest extends FeatureTestCase
         $this->assertStringNotContainsString('Logout', $sidebar[0]);
         $this->assertStringNotContainsString('Build with', $sidebar[0]);
         $this->assertStringNotContainsString('Version', $sidebar[0]);
+        $this->assertStringContainsString('href="' . url_to('admin.updates') . '"', $sidebar[0]);
+        $this->assertStringNotContainsString('update available', $sidebar[0]);
+        $this->assertStringNotContainsString('mgv-update-banner', $html);
+    }
+
+    public function testAdminUpdateNoticeStaysUntilTheReleaseIsInstalled(): void
+    {
+        $admin = $this->createUser(['email' => 'boss@example.com', 'role' => UserModel::ROLE_ADMIN]);
+        Services::injectMock('updateCheck', new UpdateCheckService(
+            new MockCache(),
+            static fn (): array => [
+                'tag_name'   => 'v9.9.9',
+                'body'       => 'Fixes the header.',
+                'draft'      => false,
+                'prerelease' => false,
+            ],
+            '1.0.0'
+        ));
+
+        $dashboard = $this->actingAs($admin)->get('/admin');
+        $dashboard->assertOK();
+        $html = (string) $dashboard->getBody();
+
+        $this->assertMatchesRegularExpression(
+            '/<div class="mgv-update-banner" role="status">[\s\S]*MGV Learn 9\.9\.9 is ready to install[\s\S]*This site is currently on version 1\.0\.0\.[\s\S]*<a class="btn btn-sm btn-warning" href="' . preg_quote(url_to('admin.updates'), '/') . '">Review update<\/a>[\s\S]*<\/div>/',
+            $html
+        );
+        $this->assertSame(1, preg_match('/<div class="mgv-update-banner"[\s\S]*?<\/div>/', $html, $banner));
+        $this->assertStringNotContainsString('btn-close', $banner[0]);
+        $this->assertMatchesRegularExpression(
+            '/href="' . preg_quote(url_to('admin.updates'), '/') . '"[\s\S]*Updates[\s\S]*class="badge text-bg-warning rounded-pill ms-auto">1<span class="visually-hidden"> update available<\/span>/',
+            $html
+        );
+        $this->assertMatchesRegularExpression(
+            '/<footer class="mgv-main-footer">[\s\S]*<a class="mgv-main-footer__update" href="' . preg_quote(url_to('admin.updates'), '/') . '">Update to 9\.9\.9<\/a>[\s\S]*<\/footer>/',
+            $html
+        );
+
+        $updates = $this->actingAs($admin)->get('/admin/updates');
+        $updates->assertOK();
+        $updatesHtml = (string) $updates->getBody();
+        $updates->assertSee('MGV Learn 9.9.9 is ready to install');
+        $updates->assertSee('Ready to install');
+        $updates->assertSee('Currently installed');
+        $updates->assertSee('Fixes the header.');
+        $updates->assertSee('Install 9.9.9 when you are ready.');
+        $this->assertStringNotContainsString('github', strtolower($updatesHtml));
+        $this->assertStringContainsString('mgv-update-banner', $updatesHtml);
+
+        $check = $this->actingAs($admin)->post('/admin/updates/check');
+        $check->assertRedirectTo(url_to('admin.updates'));
+        $check->assertSessionHas('success', 'Checked for a new release.');
+    }
+
+    public function testUpdatesPageShowsTheInstalledReleaseWhenNothingIsNewer(): void
+    {
+        $admin = $this->createUser(['email' => 'boss@example.com', 'role' => UserModel::ROLE_ADMIN]);
+
+        $page = $this->actingAs($admin)->get('/admin/updates');
+        $page->assertOK();
+        $page->assertSee('latest release');
+        $page->assertSee('Check again');
+        $this->assertStringNotContainsString('mgv-update-banner', (string) $page->getBody());
     }
 
     public function testPublicHeaderAccountMenuHasDashboardSettingsAndLogout(): void
