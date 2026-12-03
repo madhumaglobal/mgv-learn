@@ -16,11 +16,11 @@ class MGV extends BaseConfig
 
     public string $tagline = 'Your Courses. Your Platform.';
 
-    public string $version = '1.0.0';
+    public string $version = '1.1.0';
 
     /**
      * Temporary local preview. Set mgv.previewUpdate to a higher version, such as
-     * 1.1.0, to show the update banner and Updates page. Leave empty for the real check.
+     * 1.2.0, to show the update banner and Updates page. Leave empty for the real check.
      */
     public string $previewUpdate = '';
 

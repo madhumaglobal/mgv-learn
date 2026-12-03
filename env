@@ -37,7 +37,7 @@ mgv.supportEmail = ''
 
 # Temporary preview of the admin update banner. Set a version higher than the
 # installed release, then remove this line when you are finished reviewing it.
-# mgv.previewUpdate = '1.1.0'
+# mgv.previewUpdate = '1.2.0'
 
 #--------------------------------------------------------------------
 # INITIAL ADMIN SEEDING (Required in production when running AdminUserSeeder)
