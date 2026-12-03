@@ -118,6 +118,8 @@ $routes->post('webhooks/([a-z0-9_]+)', 'WebhookController::handle/$1', ['as' => 
 // --------------------------------------------------------------------
 $routes->group('admin', ['namespace' => 'App\Controllers\Admin', 'filter' => ['auth:admin', 'role:admin']], static function (RouteCollection $routes): void {
     $routes->get('/', 'DashboardController::index', ['as' => 'admin.dashboard']);
+    $routes->get('password', 'PasswordController::index', ['as' => 'admin.password']);
+    $routes->post('password', 'PasswordController::update', ['as' => 'admin.password.update']);
 
     // Courses
     $routes->get('courses', 'CourseController::index', ['as' => 'admin.courses']);

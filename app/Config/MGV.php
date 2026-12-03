@@ -16,7 +16,7 @@ class MGV extends BaseConfig
 
     public string $tagline = 'Your Courses. Your Platform.';
 
-    public string $version = '0.1.0-dev';
+    public string $version = '1.0.0';
 
     public string $supportEmail = '';
 }

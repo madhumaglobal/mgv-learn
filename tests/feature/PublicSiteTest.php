@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\ContactMessageModel;
+use App\Services\SettingsService;
 use App\Models\CourseModel;
 use App\Models\LessonModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
@@ -196,7 +197,7 @@ final class PublicSiteTest extends FeatureTestCase
         ])->assertRedirectTo(url_to('admin.settings'));
 
         $this->assertArrayHasKey('brand_color', session('_ci_validation_errors'));
-        $this->assertSame('#1d4ed8', service('siteSettings')->brandColor());
+        $this->assertSame(SettingsService::DEFAULT_BRAND_COLOR, service('siteSettings')->brandColor());
     }
 
     // ------------------------------------------------------------------

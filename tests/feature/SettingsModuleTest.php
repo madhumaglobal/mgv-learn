@@ -59,7 +59,8 @@ final class SettingsModuleTest extends FeatureTestCase
         $home = $this->get('/');
         $home->assertOK();
         $home->assertSee('MGV Learn');
-        $home->assertDontSee('rel="icon"');
+        $home->assertSee('mg-logo.png');
+        $home->assertSee('mg-favicon.png');
     }
 
     public function testGeneralAndBrandingSettingsSaveAndRenderAcrossPublicSite(): void

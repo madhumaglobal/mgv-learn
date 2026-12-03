@@ -7,9 +7,11 @@
  * @var array<string, mixed>|null $currentUser
  * @var bool|null                 $registrationEnabled
  */
-$activeNav = $activeNav ?? '';
-$homeRoute = ! empty($currentUser) ? \App\Services\AuthService::homeRouteFor((string) $currentUser['role']) : null;
-$isStudent = ! empty($currentUser) && $currentUser['role'] === 'student';
+$activeNav   = $activeNav ?? '';
+$homeRoute   = ! empty($currentUser) ? \App\Services\AuthService::homeRouteFor((string) $currentUser['role']) : null;
+$isAdmin     = ! empty($currentUser) && ($currentUser['role'] ?? '') === 'admin';
+$displayName = (string) ($currentUser['name'] ?? '');
+$initial     = $displayName !== '' ? mb_strtoupper(mb_substr($displayName, 0, 1)) : '?';
 // Header links are managed in Admin → Navigation.
 $links      = \Config\Services::siteNavigation(false)->menu();
 $stripFixed = ! empty($topStripFixed);
@@ -64,21 +66,9 @@ $stripFixed = ! empty($topStripFixed);
                     <?php endforeach; ?>
                 </ul>
 
-                <?php if ($homeRoute !== null || ! empty($studentLoginEnabled) || ! empty($headerCta)): ?>
+                <?php if ($homeRoute === null && (! empty($studentLoginEnabled) || ! empty($headerCta))): ?>
                     <ul class="navbar-nav mgv-public-nav mgv-public-nav--account align-items-lg-center mt-3 mt-lg-0 pb-3 pb-lg-0">
-                        <?php if ($homeRoute !== null): ?>
-                            <li class="nav-item">
-                                <a class="nav-link" href="<?= url_to($isStudent ? 'student.courses' : $homeRoute) ?>">
-                                    <i class="bi <?= $isStudent ? 'bi-collection-play' : 'bi-grid-1x2' ?> me-1" aria-hidden="true"></i><?= $isStudent ? 'My learning' : 'Dashboard' ?>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <?= view('partials/logout_form', [
-                                    'buttonClass' => 'btn btn-outline-secondary btn-sm px-3 py-2 d-inline-flex align-items-center gap-1',
-                                    'label'       => 'Sign out',
-                                ]) ?>
-                            </li>
-                        <?php elseif (! empty($studentLoginEnabled)): ?>
+                        <?php if (! empty($studentLoginEnabled)): ?>
                             <li class="nav-item">
                                 <a class="nav-link" href="<?= url_to('web.login') ?>">Sign in</a>
                             </li>
@@ -97,8 +87,53 @@ $stripFixed = ! empty($topStripFixed);
                             </li>
                         <?php endif; ?>
                     </ul>
+                <?php elseif (! empty($headerCta)): ?>
+                    <ul class="navbar-nav mgv-public-nav mgv-public-nav--account align-items-lg-center mt-3 mt-lg-0 pb-3 pb-lg-0">
+                        <li class="nav-item">
+                            <a class="btn btn-primary btn-sm px-3 py-2" href="<?= esc($headerCta['url'], 'attr') ?>" data-testid="header-cta"<?= $headerCta['new_tab'] ? ' target="_blank" rel="noopener noreferrer"' : '' ?>>
+                                <?= esc($headerCta['label']) ?>
+                            </a>
+                        </li>
+                    </ul>
                 <?php endif; ?>
             </div>
+
+            <?php if ($homeRoute !== null): ?>
+                <div class="dropdown mgv-account-menu mgv-public-account">
+                    <button type="button" class="mgv-account-menu__toggle" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false" aria-label="Account menu for <?= esc($displayName, 'attr') ?>">
+                        <span class="mgv-avatar" aria-hidden="true"><?= esc($initial) ?></span>
+                        <span class="d-none d-sm-block lh-sm text-start">
+                            <span class="d-block small fw-semibold text-dark"><?= esc($displayName) ?></span>
+                            <span class="d-block small text-muted-ink"><?= esc((string) $currentUser['email']) ?></span>
+                        </span>
+                        <i class="bi bi-chevron-down mgv-account-menu__chevron" aria-hidden="true"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end mgv-account-menu__list">
+                        <li>
+                            <a class="dropdown-item" href="<?= url_to($homeRoute) ?>">
+                                <i class="bi bi-speedometer2" aria-hidden="true"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="<?= $isAdmin ? url_to('admin.settings') : url_to('student.profile') ?>">
+                                <i class="bi bi-gear" aria-hidden="true"></i>
+                                <span>Settings</span>
+                            </a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <a class="dropdown-item" href="<?= $isAdmin ? url_to('admin.password') : url_to('student.profile') . '#password' ?>">
+                                <i class="bi bi-shield-lock" aria-hidden="true"></i>
+                                <span>Change password</span>
+                            </a>
+                        </li>
+                        <li>
+                            <?= view('partials/logout_form', ['buttonClass' => 'dropdown-item', 'label' => 'Logout']) ?>
+                        </li>
+                    </ul>
+                </div>
+            <?php endif; ?>
         </div>
     </nav>
 </header>

@@ -4,10 +4,11 @@
    ========================================================================== */
 
 :root {
-    --mgv-primary: #1d4ed8;
-    --mgv-primary-hover: #1e40af;
-    --mgv-primary-soft: #eff6ff;
-    --mgv-primary-border: #bfdbfe;
+    --mgv-primary: #002970;
+    --mgv-primary-hover: #00225c;
+    --mgv-primary-soft: #ebeef4;
+    --mgv-primary-border: #b3bfd4;
+    --mgv-secondary: #002970;
 
     --mgv-ink: #0f172a;
     --mgv-ink-secondary: #475569;
@@ -18,9 +19,9 @@
     --mgv-border: #e2e8f0;
     --mgv-border-strong: #cbd5e1;
 
-    --mgv-admin-sidebar-bg: #0f172a;
+    --mgv-admin-sidebar-bg: #002970;
     --mgv-admin-sidebar-hover: rgba(255, 255, 255, 0.06);
-    --mgv-admin-sidebar-active: rgba(59, 130, 246, 0.18);
+    --mgv-admin-sidebar-active: rgba(255, 255, 255, 0.14);
     --mgv-admin-sidebar-text: #cbd5e1;
     --mgv-admin-sidebar-muted: #94a3b8;
 
@@ -30,8 +31,8 @@
     --mgv-radius-sm: 0.5rem;
 
     /* Bootstrap 5 overrides */
-    --bs-primary: #1d4ed8;
-    --bs-primary-rgb: 29, 78, 216;
+    --bs-primary: #002970;
+    --bs-primary-rgb: 0, 41, 112;
     --bs-body-font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --bs-body-color: var(--mgv-ink);
     --bs-body-bg: var(--mgv-bg);
@@ -84,12 +85,19 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .mgv-brand__logo {
-    max-height: 32px;
-    max-width: 140px;
+    max-height: 40px;
+    max-width: 72px;
     width: auto;
     height: auto;
     object-fit: contain;
     display: block;
+}
+
+.mgv-brand--inverse .mgv-brand__logo,
+.mgv-public-footer .mgv-brand__logo {
+    background-color: #ffffff;
+    border-radius: 0.4rem;
+    padding: 2px 4px;
 }
 
 .mgv-settings-preview {
@@ -289,6 +297,48 @@ body.mgv-auth:has(.mgv-top-strip--fixed) {
         margin-left: 1.5rem;
         gap: 1rem;
     }
+
+    .mgv-public-navbar .mgv-public-account {
+        margin-left: 0.75rem;
+    }
+
+    .mgv-public-navbar .mgv-account-menu > .dropdown-menu {
+        position: absolute;
+        top: calc(100% + 0.35rem);
+        right: 0;
+        left: auto;
+    }
+}
+
+.mgv-public-navbar .mgv-public-account {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 auto;
+}
+
+@media (max-width: 991.98px) {
+    .mgv-public-navbar .navbar-collapse {
+        order: 2;
+    }
+
+    .mgv-public-navbar .mgv-public-account {
+        order: 1;
+        margin-left: auto;
+    }
+
+    .mgv-public-navbar .mgv-public-account .mgv-account-menu__toggle {
+        width: auto;
+        max-width: 14rem;
+    }
+
+    .mgv-public-navbar .mgv-public-account > .dropdown-menu {
+        position: absolute;
+        top: calc(100% + 0.35rem);
+        right: 0;
+        left: auto;
+        width: max-content;
+        min-width: 12rem;
+    }
 }
 
 .mgv-public-navbar .nav-link:hover,
@@ -454,7 +504,7 @@ body.mgv-auth:has(.mgv-top-strip--fixed) {
 }
 
 .mgv-public-footer {
-    background-color: var(--mgv-secondary, #0f172a);
+    background-color: var(--mgv-secondary, #002970);
     border-top: 1px solid rgba(255, 255, 255, 0.08);
     color: rgba(226, 232, 240, 0.78);
     font-size: 0.875rem;
@@ -691,6 +741,37 @@ body.mgv-auth:has(.mgv-top-strip--fixed) {
     padding: 1.75rem 1.25rem 2.5rem;
 }
 
+.mgv-main-footer {
+    margin-top: auto;
+    border-top: 1px solid var(--mgv-border);
+    background-color: var(--mgv-surface);
+    color: var(--mgv-ink-muted);
+    padding: 0.875rem 1.25rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem 1.25rem;
+}
+
+.mgv-main-footer a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+.mgv-main-footer a:hover,
+.mgv-main-footer a:focus-visible {
+    color: var(--mgv-ink);
+}
+
+.mgv-main-footer__version {
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
 @media (min-width: 992px) {
     .mgv-topbar {
         padding: 0 2rem;
@@ -698,6 +779,10 @@ body.mgv-auth:has(.mgv-top-strip--fixed) {
 
     .mgv-content {
         padding: 2rem 2rem 3rem;
+    }
+
+    .mgv-main-footer {
+        padding: 0.875rem 2rem;
     }
 }
 
@@ -726,6 +811,68 @@ body.mgv-auth:has(.mgv-top-strip--fixed) {
     font-weight: 700;
     font-size: 0.875rem;
     flex-shrink: 0;
+}
+
+.mgv-account-menu__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: 16rem;
+    padding: 0.25rem 0.45rem 0.25rem 0.25rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.mgv-account-menu__toggle:hover,
+.mgv-account-menu__toggle:focus-visible,
+.mgv-account-menu__toggle.show {
+    background-color: #f1f5f9;
+}
+
+.mgv-account-menu__chevron {
+    font-size: 0.75rem;
+    color: var(--mgv-ink-muted);
+}
+
+.mgv-account-menu__list {
+    min-width: 12.5rem;
+    padding: 0.375rem;
+    border: 1px solid var(--mgv-border);
+    border-radius: 0.75rem;
+    box-shadow: 0 18px 40px -16px rgba(15, 23, 42, 0.25), 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.mgv-account-menu__list .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    width: 100%;
+    border: 0;
+    border-radius: 0.5rem;
+    background: transparent;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-align: left;
+    color: var(--mgv-ink-secondary);
+}
+
+.mgv-account-menu__list .dropdown-item i {
+    width: 1rem;
+    text-align: center;
+}
+
+.mgv-account-menu__list .dropdown-item:hover,
+.mgv-account-menu__list .dropdown-item:focus-visible,
+.mgv-account-menu__list .dropdown-item.active {
+    color: var(--mgv-primary);
+    background-color: var(--mgv-primary-soft);
+}
+
+.mgv-account-menu__list form {
+    margin: 0;
 }
 
 /* --------------------------------------------------------------------------

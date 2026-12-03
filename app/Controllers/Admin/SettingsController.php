@@ -163,12 +163,12 @@ class SettingsController extends BaseController
             'brand_color' => [
                 'label'  => 'Primary color',
                 'rules'  => 'required|regex_match[/^#[0-9a-f]{6}$/]',
-                'errors' => ['regex_match' => 'Use a hex color such as #1d4ed8.'],
+                'errors' => ['regex_match' => 'Use a hex color such as #002970.'],
             ],
             'secondary_color' => [
                 'label'  => 'Secondary color',
                 'rules'  => 'required|regex_match[/^#[0-9a-f]{6}$/]',
-                'errors' => ['regex_match' => 'Use a hex color such as #0f172a.'],
+                'errors' => ['regex_match' => 'Use a hex color such as #002970.'],
             ],
             'footer_text'   => ['label' => 'Footer text', 'rules' => 'permit_empty|string|max_length[300]|regex_match[/^[^\n]*$/]'],
             'hero_title'    => ['label' => 'Homepage headline', 'rules' => 'permit_empty|string|max_length[120]|regex_match[/^[^\n]*$/]'],

@@ -149,7 +149,7 @@ $razorpayMode      = $oldVal('razorpay_mode', 'test');
                             <?php endif; ?>
                             <input type="file" id="field-site_favicon" name="site_favicon" accept="image/png,image/jpeg,image/webp"
                                    class="form-control<?= invalid_class('site_favicon') ?>">
-                            <div class="form-text">Square PNG, JPG, or WebP up to <?= esc(\App\Libraries\UploadStorage::formatKb($faviconMaxKb)) ?>. Resized to 64×64 PNG automatically.</div>
+                            <div class="form-text">Square PNG, JPG, or WebP up to <?= esc(\App\Libraries\UploadStorage::formatKb($faviconMaxKb)) ?>. Resized to 64×64 PNG automatically. Leave this empty to keep the MG mark.</div>
                             <?= field_error('site_favicon') ?>
                         </div>
                     </div>
@@ -199,7 +199,7 @@ $razorpayMode      = $oldVal('razorpay_mode', 'test');
                             <?php endif; ?>
                             <input type="file" id="field-site_logo" name="site_logo" accept="image/png,image/jpeg,image/webp"
                                    class="form-control<?= invalid_class('site_logo') ?>">
-                            <div class="form-text">PNG, JPG, or WebP up to <?= esc(\App\Libraries\UploadStorage::formatKb($logoMaxKb)) ?>. Shown in the navbar, footer, and sidebars; defaults to the built-in emblem when empty.</div>
+                            <div class="form-text">PNG, JPG, or WebP up to <?= esc(\App\Libraries\UploadStorage::formatKb($logoMaxKb)) ?>. Shown in the header, footer, and sidebars. Leave this empty to keep the MG mark.</div>
                             <?= field_error('site_logo') ?>
                         </div>
 

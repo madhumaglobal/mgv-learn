@@ -23,7 +23,6 @@ $items     = [
     ['route' => 'admin.testimonials', 'key' => 'testimonials', 'icon' => 'bi-chat-quote', 'label' => 'Testimonials'],
     ['route' => 'admin.navigation', 'key' => 'navigation', 'icon' => 'bi-signpost-split', 'label' => 'Navigation'],
     ['route' => 'admin.email', 'key' => 'email', 'icon' => 'bi-envelope-at', 'label' => 'Email'],
-    ['route' => 'admin.settings', 'key' => 'settings', 'icon' => 'bi-gear', 'label' => 'Settings'],
 ];
 ?>
 <aside class="mgv-sidebar mgv-sidebar--dark" :class="{ 'is-open': sidebarOpen }" aria-label="Admin navigation">
@@ -49,11 +48,6 @@ $items     = [
                     <?php endif; ?>
                 </a>
             <?php endforeach; ?>
-            <?= view('partials/logout_form', ['buttonClass' => 'mgv-nav-link mgv-nav-link--button', 'label' => 'Logout']) ?>
         </nav>
-    </div>
-
-    <div class="mgv-sidebar__footer">
-        Build with <a href="https://madhumaglobal.com" target="_blank" rel="noopener noreferrer"><?= esc(config(\Config\MGV::class)->appName) ?></a>
     </div>
 </aside>

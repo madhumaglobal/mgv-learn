@@ -31,6 +31,10 @@ $items     = [
                     <span><?= esc($item['label']) ?></span>
                 </a>
             <?php endforeach; ?>
+            <a href="<?= url_to('student.profile') ?>#password" class="mgv-nav-link">
+                <i class="bi bi-shield-lock" aria-hidden="true"></i>
+                <span>Change password</span>
+            </a>
             <?= view('partials/logout_form', ['buttonClass' => 'mgv-nav-link mgv-nav-link--button', 'label' => 'Logout']) ?>
         </nav>
     </div>

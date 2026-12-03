@@ -16,6 +16,13 @@
                 <?= $this->include('partials/flash_messages') ?>
                 <?= $this->renderSection('content') ?>
             </main>
+
+            <footer class="mgv-main-footer">
+                <div>
+                    Build with <a href="https://madhumaglobal.com" target="_blank" rel="noopener noreferrer"><?= esc(config(\Config\MGV::class)->appName) ?></a>
+                </div>
+                <div class="mgv-main-footer__version">Version <?= esc($appVersion ?? config(\Config\MGV::class)->version) ?></div>
+            </footer>
         </div>
     </div>
 

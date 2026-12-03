@@ -195,14 +195,59 @@ final class AuthenticationTest extends FeatureTestCase
         $dashboard = $this->actingAs($admin)->get('/admin');
         $dashboard->assertOK();
         $html = (string) $dashboard->getBody();
-        $this->assertStringContainsString('mgv-sidebar__footer', $html);
-        $this->assertStringContainsString('href="https://madhumaglobal.com"', $html);
-        $this->assertStringContainsString('target="_blank"', $html);
         $this->assertMatchesRegularExpression(
-            '/Build with <a href="https:\/\/madhumaglobal.com"[^>]*>' . preg_quote(config(\Config\MGV::class)->appName, '/') . '<\/a>/',
+            '/<a href="' . preg_quote(url_to('web.home'), '/') . '" class="btn btn-outline-secondary[^"]*" target="_blank" rel="noopener noreferrer">/',
             $html
         );
-        $this->assertStringNotContainsString('v0.1.0-dev', $html);
+        $this->assertMatchesRegularExpression(
+            '/<footer class="mgv-main-footer">[\s\S]*Build with <a href="https:\/\/madhumaglobal.com"[^>]*>' . preg_quote(config(\Config\MGV::class)->appName, '/') . '<\/a>[\s\S]*Version ' . preg_quote(config(\Config\MGV::class)->version, '/') . '[\s\S]*<\/footer>/',
+            $html
+        );
+        $this->assertStringContainsString('mgv-account-menu', $html);
+        $this->assertStringContainsString('aria-label="Account menu for ' . $admin['name'] . '"', $html);
+        $this->assertMatchesRegularExpression(
+            '/mgv-account-menu[\s\S]*href="' . preg_quote(url_to('admin.settings'), '/') . '"[\s\S]*Settings[\s\S]*href="' . preg_quote(url_to('admin.password'), '/') . '"[\s\S]*Change password[\s\S]*action="' . preg_quote(url_to('web.logout'), '/') . '"[\s\S]*Logout/',
+            $html
+        );
+        $this->assertSame(1, preg_match('/<aside class="mgv-sidebar[\s\S]*?<\/aside>/', $html, $sidebar));
+        $this->assertStringNotContainsString('Settings', $sidebar[0]);
+        $this->assertStringNotContainsString('Logout', $sidebar[0]);
+        $this->assertStringNotContainsString('Build with', $sidebar[0]);
+        $this->assertStringNotContainsString('Version', $sidebar[0]);
+    }
+
+    public function testPublicHeaderAccountMenuHasDashboardSettingsAndLogout(): void
+    {
+        $admin = $this->createUser(['name' => 'Ada Admin', 'email' => 'ada@example.com', 'role' => UserModel::ROLE_ADMIN]);
+        $adminPage = $this->actingAs($admin)->get('/');
+        $adminPage->assertOK();
+        $adminHtml = (string) $adminPage->getBody();
+        $this->assertMatchesRegularExpression(
+            '/mgv-account-menu[\s\S]*href="' . preg_quote(url_to('admin.dashboard'), '/') . '"[\s\S]*Dashboard[\s\S]*href="' . preg_quote(url_to('admin.settings'), '/') . '"[\s\S]*Settings[\s\S]*href="' . preg_quote(url_to('admin.password'), '/') . '"[\s\S]*Change password[\s\S]*action="' . preg_quote(url_to('web.logout'), '/') . '"[\s\S]*Logout/',
+            $adminHtml
+        );
+        $this->assertStringNotContainsString('Sign out', $adminHtml);
+        $this->assertStringNotContainsString('My learning', $adminHtml);
+        $this->assertMatchesRegularExpression(
+            '/<div class="dropdown mgv-account-menu mgv-public-account">[\s\S]*<\/div>\s*<\/div>\s*<\/nav>/',
+            $adminHtml
+        );
+        $accountPos = strpos($adminHtml, 'mgv-public-account');
+        $this->assertNotFalse($accountPos);
+        $ctaPos = strpos($adminHtml, 'data-testid="header-cta"');
+        if ($ctaPos !== false) {
+            $this->assertLessThan($accountPos, $ctaPos);
+        }
+
+        $student = $this->createUser(['name' => 'Sam Student', 'email' => 'sam@example.com']);
+        $studentPage = $this->actingAs($student)->get('/');
+        $studentPage->assertOK();
+        $studentHtml = (string) $studentPage->getBody();
+        $this->assertMatchesRegularExpression(
+            '/mgv-account-menu[\s\S]*href="' . preg_quote(url_to('student.dashboard'), '/') . '"[\s\S]*Dashboard[\s\S]*href="' . preg_quote(url_to('student.profile'), '/') . '"[\s\S]*Settings[\s\S]*href="' . preg_quote(url_to('student.profile') . '#password', '/') . '"[\s\S]*Change password[\s\S]*action="' . preg_quote(url_to('web.logout'), '/') . '"[\s\S]*Logout/',
+            $studentHtml
+        );
+        $this->assertStringNotContainsString(url_to('admin.settings'), $studentHtml);
     }
 
     public function testLogoutRequiresPost(): void

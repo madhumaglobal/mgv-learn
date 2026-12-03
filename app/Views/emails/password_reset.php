@@ -25,7 +25,7 @@
                     This link expires in <?= esc((string) $minutes) ?> minutes and can be used once.
                 </p>
                 <p style="margin:0 0 24px;">
-                    <a href="<?= esc($resetUrl, 'attr') ?>" style="display:inline-block;padding:12px 20px;background:#1d4ed8;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:bold;">Reset password</a>
+                    <a href="<?= esc($resetUrl, 'attr') ?>" style="display:inline-block;padding:12px 20px;background:#002970;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:bold;">Reset password</a>
                 </p>
                 <p style="margin:0 0 8px;font-size:13px;color:#475569;">If the button does not work, copy this link into your browser:</p>
                 <p style="margin:0 0 24px;font-size:13px;word-break:break-all;"><?= esc($resetUrl) ?></p>

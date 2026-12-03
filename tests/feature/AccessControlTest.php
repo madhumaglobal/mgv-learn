@@ -20,6 +20,7 @@ final class AccessControlTest extends FeatureTestCase
         '/admin/orders',
         '/admin/payments',
         '/admin/settings',
+        '/admin/password',
     ];
 
     private const STUDENT_PAGES = [
@@ -275,5 +276,30 @@ final class AccessControlTest extends FeatureTestCase
         $stored = model(UserModel::class)->find($student['id']);
         $this->assertTrue(password_verify('BrandNew2026', $stored['password']));
         $this->assertSame((int) $student['id'], $_SESSION[AuthService::SESSION_USER_ID] ?? null);
+    }
+
+    public function testAdminCanChangePasswordWithCurrentPassword(): void
+    {
+        $admin = $this->createUser(['email' => 'boss@example.com', 'role' => UserModel::ROLE_ADMIN]);
+
+        $page = $this->actingAs($admin)->get('/admin/password');
+        $page->assertOK();
+        $page->assertSee('Change password');
+
+        $this->actingAs($admin)->post('/admin/password', [
+            'current_password' => 'Wrong12345',
+            'password'         => 'BrandNew2026',
+            'password_confirm' => 'BrandNew2026',
+        ]);
+        $this->assertArrayHasKey('current_password', $_SESSION['_ci_validation_errors'] ?? []);
+
+        $this->actingAs($admin)->post('/admin/password', [
+            'current_password' => 'Password123',
+            'password'         => 'BrandNew2026',
+            'password_confirm' => 'BrandNew2026',
+        ])->assertRedirectTo(url_to('admin.password'));
+
+        $stored = model(UserModel::class)->find($admin['id']);
+        $this->assertTrue(password_verify('BrandNew2026', $stored['password']));
     }
 }

@@ -25,8 +25,8 @@ use RuntimeException;
  */
 class SettingsService
 {
-    public const DEFAULT_BRAND_COLOR     = '#1d4ed8';
-    public const DEFAULT_SECONDARY_COLOR = '#0f172a';
+    public const DEFAULT_BRAND_COLOR     = '#002970';
+    public const DEFAULT_SECONDARY_COLOR = '#002970';
 
     /** Homepage hero counter boxes. Slots 1–3 ship with copy; 4–8 start empty. */
     public const HERO_TRUST_MAX = 8;
