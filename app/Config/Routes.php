@@ -217,4 +217,19 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Admin', 'filter' => ['a
 
     $routes->get('settings', 'SettingsController::index', ['as' => 'admin.settings']);
     $routes->post('settings', 'SettingsController::update', ['as' => 'admin.settings.update']);
+
+    $routes->get('services', 'ServicesController::index', ['as' => 'admin.services']);
+    $routes->get('license', 'ProductLicenseController::index', ['as' => 'admin.license']);
+    $routes->post('license', 'ProductLicenseController::activate', ['as' => 'admin.license.activate']);
+    $routes->post('license/remove', 'ProductLicenseController::remove', ['as' => 'admin.license.remove']);
+
+    $routes->get('support', 'SupportController::index', ['as' => 'admin.support']);
+    $routes->post('support/login', 'SupportController::login', ['as' => 'admin.support.login']);
+    $routes->post('support/connect', 'SupportController::connect', ['as' => 'admin.support.connect']);
+    $routes->get('support/callback', 'SupportController::callback', ['as' => 'admin.support.callback']);
+    $routes->post('support/logout', 'SupportController::logout', ['as' => 'admin.support.logout']);
+    $routes->get('support/tickets/new', 'SupportController::newTicket', ['as' => 'admin.support.new']);
+    $routes->post('support/tickets', 'SupportController::create', ['as' => 'admin.support.create']);
+    $routes->get('support/tickets/(:segment)', 'SupportController::show/$1', ['as' => 'admin.support.ticket']);
+    $routes->post('support/tickets/(:segment)/reply', 'SupportController::reply/$1', ['as' => 'admin.support.reply']);
 });

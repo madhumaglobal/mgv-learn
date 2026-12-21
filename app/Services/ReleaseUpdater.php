@@ -50,20 +50,26 @@ class ReleaseUpdater
 
     private ?BaseConnection $database;
 
+    /** @var (Closure(string): void)|null */
+    private ?Closure $downloadReporter;
+
     /**
      * @param (Closure(string): string)|null $downloader Returns a local zip path for a version
      * @param (Closure(): void)|null         $migrator   Runs database migrations
+     * @param (Closure(string): void)|null   $downloadReporter Records the update download with Madhuma Global
      */
     public function __construct(
         ?string $root = null,
         ?Closure $downloader = null,
         ?Closure $migrator = null,
         ?BaseConnection $database = null,
+        ?Closure $downloadReporter = null,
     ) {
-        $this->rootPath   = $root;
-        $this->downloader = $downloader;
-        $this->migrator   = $migrator;
-        $this->database   = $database;
+        $this->rootPath         = $root;
+        $this->downloader       = $downloader;
+        $this->migrator         = $migrator;
+        $this->database         = $database;
+        $this->downloadReporter = $downloadReporter;
     }
 
     /**
@@ -119,6 +125,7 @@ class ReleaseUpdater
 
         try {
             $this->download($version, $packageZip);
+            $this->reportDownload($version);
             $this->extract($packageZip, $extracted);
             $packageRoot = $this->packageRoot($extracted);
             $packaged    = $this->readVersion($packageRoot . 'app/Config/MGV.php');
@@ -296,6 +303,25 @@ class ReleaseUpdater
             @unlink($target);
 
             throw new UpdateException('The release could not be downloaded. Try again in a few minutes. Nothing was changed.');
+        }
+    }
+
+    private function reportDownload(string $version): void
+    {
+        try {
+            if ($this->downloadReporter !== null) {
+                ($this->downloadReporter)($version);
+
+                return;
+            }
+
+            if (ENVIRONMENT === 'testing') {
+                return;
+            }
+
+            service('updateDownloadReport')->record($version);
+        } catch (Throwable) {
+            // The update must continue if Madhuma Global is unreachable.
         }
     }
 

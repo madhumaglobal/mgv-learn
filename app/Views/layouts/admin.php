@@ -16,8 +16,10 @@
             service('releaseUpdater')->recoverIfNeeded();
             $installedVersion = (string) ($appVersion ?? config(\Config\MGV::class)->version);
             $availableUpdate  = service('updateCheck')->availableUpdate();
+            service('installationReport')->report();
             ?>
             <main class="mgv-content">
+                <?= $this->include('partials/admin_pro_banner') ?>
                 <?php if ($availableUpdate !== null): ?>
                     <div class="mgv-update-banner" role="status">
                         <div class="mgv-update-banner__copy">
@@ -36,7 +38,11 @@
 
             <footer class="mgv-main-footer">
                 <div>
-                    Build with <a href="https://madhumaglobal.com" target="_blank" rel="noopener noreferrer"><?= esc(config(\Config\MGV::class)->appName) ?></a>
+                    <?php
+                    $productName = config(\Config\MGV::class)->appName;
+                    $productUrl  = service('vendorSupport')->vendor()['productUrl'];
+                    ?>
+                    Build with <a href="<?= esc($productUrl, 'attr') ?>" target="_blank" rel="noopener noreferrer"><?= esc($productName) ?></a>
                 </div>
                 <div class="mgv-main-footer__version">
                     Version <?= esc($installedVersion) ?>

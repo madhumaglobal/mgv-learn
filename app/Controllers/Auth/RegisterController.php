@@ -5,6 +5,7 @@ namespace App\Controllers\Auth;
 use App\Controllers\BaseController;
 use App\Libraries\PasswordPolicy;
 use App\Models\UserModel;
+use CodeIgniter\Events\Events;
 use CodeIgniter\HTTP\RedirectResponse;
 
 class RegisterController extends BaseController
@@ -94,6 +95,7 @@ class RegisterController extends BaseController
         }
 
         $user = $users->find($userId);
+        Events::trigger('mgv.user.registered', $user);
         $this->auth->login($user);
 
         return redirect()->to($this->auth->pullIntendedUrl($user))

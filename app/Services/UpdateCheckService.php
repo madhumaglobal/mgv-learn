@@ -4,6 +4,7 @@ namespace App\Services;
 
 use Closure;
 use CodeIgniter\Cache\CacheInterface;
+use Config\MgOne;
 use Config\MGV;
 use Config\Services;
 use Throwable;
@@ -11,20 +12,17 @@ use Throwable;
 /**
  * Tells an admin when a newer MGV Learn release has been published.
  *
- * The source of truth is the latest stable GitHub release. The result is cached
- * for a day, including "nothing newer" and "GitHub could not be reached", so an
- * admin page does not call out on every request. The release page URL is built
- * here from the tag; a URL in the response is never shown.
+ * The source of truth is Madhuma Global. The result is cached for a day,
+ * including "nothing newer" and "Madhuma Global could not be reached", so an
+ * admin page does not call out on every request. If Madhuma Global is down,
+ * the site keeps running and simply shows no update notice. The product page
+ * URL is built here; a URL in the response is never shown.
  */
 class UpdateCheckService
 {
     public const CACHE_KEY = 'mgv_release_check';
 
     public const CACHE_TTL = 86400;
-
-    public const LATEST_RELEASE_URL = 'https://api.github.com/repos/madhumaglobal/mgv-learn/releases/latest';
-
-    private const RELEASE_PAGE = 'https://github.com/madhumaglobal/mgv-learn/releases/tag/v';
 
     private CacheInterface $cache;
 
@@ -43,9 +41,9 @@ class UpdateCheckService
      */
     public function __construct(?CacheInterface $cache = null, ?Closure $fetcher = null, ?string $installedVersion = null)
     {
-        $this->cache             = $cache ?? service('cache');
-        $this->fetcher           = $fetcher;
-        $this->installedVersion  = $installedVersion ?? config(MGV::class)->version;
+        $this->cache            = $cache ?? service('cache');
+        $this->fetcher          = $fetcher;
+        $this->installedVersion = $installedVersion ?? config(MGV::class)->version;
     }
 
     /**
@@ -66,7 +64,7 @@ class UpdateCheckService
     }
 
     /**
-     * Drops the cached result so the next check asks GitHub again.
+     * Drops the cached result so the next check asks Madhuma Global again.
      */
     public function forget(): void
     {
@@ -118,6 +116,13 @@ class UpdateCheckService
      */
     private function fetchLatestRelease(): ?array
     {
+        $mgOne = config(MgOne::class);
+        $base  = rtrim($mgOne->baseUrl, '/');
+
+        if ($base === '') {
+            return null;
+        }
+
         $client = Services::curlrequest([
             'timeout'         => 3,
             'connect_timeout' => 2,
@@ -125,21 +130,29 @@ class UpdateCheckService
             'allow_redirects' => false,
         ], null, null, false);
 
-        $response = $client->request('GET', self::LATEST_RELEASE_URL, [
-            'headers' => [
-                'Accept'               => 'application/vnd.github+json',
-                'User-Agent'           => 'MGV-Learn/' . $this->installedVersion,
-                'X-GitHub-Api-Version' => '2022-11-28',
-            ],
-        ]);
+        $response = $client->post(
+            $base . '/products/' . rawurlencode($mgOne->productCode) . '/public/updates/check',
+            [
+                'headers' => [
+                    'Accept'       => 'application/json',
+                    'Content-Type' => 'application/json',
+                    'User-Agent'   => 'MGV-Learn/' . $this->installedVersion,
+                ],
+                'json' => [
+                    'current_version' => $this->installedVersion,
+                    'channel'         => 'stable',
+                ],
+            ]
+        );
 
         if ($response->getStatusCode() !== 200) {
             return null;
         }
 
         $decoded = json_decode((string) $response->getBody(), true);
+        $data    = is_array($decoded) ? ($decoded['data'] ?? null) : null;
 
-        return is_array($decoded) ? $decoded : null;
+        return is_array($data) ? $data : null;
     }
 
     /**
@@ -149,20 +162,19 @@ class UpdateCheckService
      */
     private function noticeFromRelease(array $release): ?array
     {
-        if (! empty($release['draft']) || ! empty($release['prerelease'])) {
-            return null;
-        }
-
-        $version = $this->normalizeVersion($release['tag_name'] ?? null);
+        $latest  = is_array($release['latest_release'] ?? null) ? $release['latest_release'] : [];
+        $version = $this->normalizeVersion($release['latest_version'] ?? ($latest['version'] ?? ($release['version'] ?? null)));
 
         if ($version === null || version_compare($this->installedVersion, $version, '>=')) {
             return null;
         }
 
+        $notes = $latest['changelog'] ?? ($release['changelog'] ?? ($release['notes'] ?? ''));
+
         return [
             'version' => $version,
-            'url'     => self::RELEASE_PAGE . $version,
-            'notes'   => $this->plainNotes($release['body'] ?? ''),
+            'url'     => $this->productPageUrl(),
+            'notes'   => $this->plainNotes($notes),
         ];
     }
 
@@ -178,7 +190,7 @@ class UpdateCheckService
         $version = $this->normalizeVersion($cached['version'] ?? null);
         $url     = $cached['url'] ?? null;
 
-        if ($version === null || $url !== self::RELEASE_PAGE . $version) {
+        if ($version === null || $url !== $this->productPageUrl()) {
             return null;
         }
 
@@ -227,9 +239,16 @@ class UpdateCheckService
 
         return [
             'version' => $version,
-            'url'     => self::RELEASE_PAGE . $version,
+            'url'     => $this->productPageUrl(),
             'notes'   => 'Temporary preview of the update notice. Remove mgv.previewUpdate from .env when you are finished reviewing it.',
         ];
+    }
+
+    private function productPageUrl(): string
+    {
+        $base = rtrim(config(MGV::class)->vendorUrl !== '' ? config(MGV::class)->vendorUrl : 'https://madhumaglobal.com', '/');
+
+        return $base . '/products/mgv-learn';
     }
 
     private function normalizeVersion(mixed $tag): ?string

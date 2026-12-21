@@ -24,6 +24,11 @@ final class AccessControlTest extends FeatureTestCase
         '/admin/blog',
         '/admin/profile',
         '/admin/updates',
+        '/admin/support',
+        '/admin/support/tickets/new',
+        '/admin/support/callback',
+        '/admin/services',
+        '/admin/license',
     ];
 
     private const STUDENT_PAGES = [
@@ -48,7 +53,13 @@ final class AccessControlTest extends FeatureTestCase
         $this->post('/admin/settings', ['site_name' => 'Hijacked'])->assertRedirectTo(url_to('admin.login'));
         $this->post('/admin/updates/check')->assertRedirectTo(url_to('admin.login'));
         $this->post('/admin/updates/install')->assertRedirectTo(url_to('admin.login'));
+        $this->post('/admin/support/login', ['email' => 'x@example.com', 'password' => 'hijacked-password'])
+            ->assertRedirectTo(url_to('admin.login'));
+        $this->post('/admin/support/tickets', ['type' => 'support', 'subject' => 'Hijacked', 'message' => 'Please ignore this ticket.'])
+            ->assertRedirectTo(url_to('admin.login'));
         $this->post('/admin/profile', ['name' => 'Hijacked'])->assertRedirectTo(url_to('admin.login'));
+        $this->post('/admin/license', ['license_key' => 'MGVL-HIJACKED-KEY'])->assertRedirectTo(url_to('admin.login'));
+        $this->post('/admin/license/remove')->assertRedirectTo(url_to('admin.login'));
         $this->post('/student/profile', ['name' => 'Hijacked'])->assertRedirectTo(url_to('web.login'));
     }
 
@@ -69,6 +80,14 @@ final class AccessControlTest extends FeatureTestCase
 
         $this->actingAs($student)
             ->post('/admin/updates/install')
+            ->assertRedirectTo(url_to('student.dashboard'));
+
+        $this->actingAs($student)
+            ->post('/admin/support/tickets', ['type' => 'support', 'subject' => 'Hijacked', 'message' => 'Please ignore this ticket.'])
+            ->assertRedirectTo(url_to('student.dashboard'));
+
+        $this->actingAs($student)
+            ->post('/admin/license', ['license_key' => 'MGVL-HIJACKED-KEY'])
             ->assertRedirectTo(url_to('student.dashboard'));
 
         $this->assertNotSame('Hijacked', model(SettingModel::class)->getValue('site_name'));
@@ -311,5 +330,30 @@ final class AccessControlTest extends FeatureTestCase
 
         $stored = model(UserModel::class)->find($admin['id']);
         $this->assertTrue(password_verify('BrandNew2026', $stored['password']));
+    }
+
+    public function testAppsAndThemesAdminPagesAreRemoved(): void
+    {
+        $admin = $this->createUser(['email' => 'boss@example.com', 'role' => UserModel::ROLE_ADMIN]);
+
+        $missing = 0;
+
+        foreach (['/admin/apps', '/admin/apps/add', '/admin/themes', '/admin/themes/add'] as $path) {
+            try {
+                $this->actingAs($admin)->get($path);
+                $this->fail($path.' should not be routable.');
+            } catch (\CodeIgniter\Exceptions\PageNotFoundException) {
+                $missing++;
+            }
+        }
+
+        $this->assertSame(4, $missing);
+
+        $dashboard = $this->actingAs($admin)->get('/admin');
+        $dashboard->assertOK();
+        $dashboard->assertDontSee('/admin/apps');
+        $dashboard->assertDontSee('/admin/themes');
+        $dashboard->assertDontSee('/admin/services');
+        $dashboard->assertDontSee('marketplace');
     }
 }

@@ -16,11 +16,21 @@ use App\Services\LoginThrottle;
 use App\Services\MailService;
 use App\Services\OrderService;
 use App\Services\PasswordResetService;
+use App\Services\ProductProClient;
+use App\Services\ProductProLicense;
 use App\Services\SettingsService;
 use App\Services\SiteNavigation;
 use App\Services\ReleaseUpdater;
+use App\Services\InstallationReportService;
 use App\Services\UpdateCheckService;
+use App\Services\UpdateDownloadReportService;
+use App\Services\VendorSupportAccount;
+use App\Services\VendorSupportClient;
+use App\Services\VendorSupportService;
 use CodeIgniter\Config\BaseService;
+use CodeIgniter\Config\Services as AppServices;
+use CodeIgniter\View\View;
+use Config\View as ViewConfig;
 
 /**
  * Services Configuration file.
@@ -177,7 +187,7 @@ class Services extends BaseService
     }
 
     /**
-     * Compares the installed release with the latest GitHub release. Shared so one
+     * Compares the installed release with the latest Madhuma Global release. Shared so one
      * admin page view reuses the cached result for the rest of the request.
      */
     public static function updateCheck(bool $getShared = true): UpdateCheckService
@@ -187,6 +197,32 @@ class Services extends BaseService
         }
 
         return new UpdateCheckService();
+    }
+
+    /**
+     * Reports this site to Madhuma Global so staff can see active installations.
+     * Shared so layout and sidebar do not send two check-ins on one request.
+     */
+    public static function installationReport(bool $getShared = true): InstallationReportService
+    {
+        if ($getShared) {
+            return static::getSharedInstance('installationReport');
+        }
+
+        return new InstallationReportService();
+    }
+
+    /**
+     * Reports an update download to Madhuma Global. Failures are ignored so
+     * the site update can continue when Madhuma Global is unreachable.
+     */
+    public static function updateDownloadReport(bool $getShared = true): UpdateDownloadReportService
+    {
+        if ($getShared) {
+            return static::getSharedInstance('updateDownloadReport');
+        }
+
+        return new UpdateDownloadReportService();
     }
 
     /**
@@ -200,5 +236,62 @@ class Services extends BaseService
         }
 
         return new ReleaseUpdater();
+    }
+
+    public static function productProClient(bool $getShared = true): ProductProClient
+    {
+        if ($getShared) {
+            return static::getSharedInstance('productProClient');
+        }
+
+        return new ProductProClient();
+    }
+
+    public static function productProLicense(bool $getShared = true): ProductProLicense
+    {
+        if ($getShared) {
+            return static::getSharedInstance('productProLicense');
+        }
+
+        return new ProductProLicense();
+    }
+
+    public static function vendorSupport(bool $getShared = true): VendorSupportService
+    {
+        if ($getShared) {
+            return static::getSharedInstance('vendorSupport');
+        }
+
+        return new VendorSupportService();
+    }
+
+    public static function vendorSupportClient(bool $getShared = true): VendorSupportClient
+    {
+        if ($getShared) {
+            return static::getSharedInstance('vendorSupportClient');
+        }
+
+        return new VendorSupportClient();
+    }
+
+    public static function vendorSupportAccount(bool $getShared = true): VendorSupportAccount
+    {
+        if ($getShared) {
+            return static::getSharedInstance('vendorSupportAccount');
+        }
+
+        return new VendorSupportAccount();
+    }
+
+    public static function renderer(?string $viewPath = null, ?ViewConfig $config = null, bool $getShared = true)
+    {
+        if ($getShared) {
+            return static::getSharedInstance('renderer', $viewPath, $config);
+        }
+
+        $viewPath = in_array($viewPath, [null, '', '0'], true) ? (new Paths())->viewDirectory : $viewPath;
+        $config ??= config(ViewConfig::class);
+
+        return new View($config, $viewPath, AppServices::get('locator'), CI_DEBUG, AppServices::get('logger'));
     }
 }

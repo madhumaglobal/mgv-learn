@@ -15,6 +15,8 @@
  */
 $footerPages = \Config\Services::siteNavigation(false)->footerPages();
 $showAccount = ! empty($currentUser) || ! empty($studentLoginEnabled);
+$productName = config(\Config\MGV::class)->appName;
+$productUrl  = service('vendorSupport')->vendor()['productUrl'];
 ?>
 <footer class="mgv-public-footer mt-auto">
     <div class="mgv-public-footer__main">
@@ -132,7 +134,7 @@ $showAccount = ! empty($currentUser) || ! empty($studentLoginEnabled);
                 <?php endif; ?>
             </div>
             <div class="mgv-public-footer__credit">
-                Build with <a href="https://madhumaglobal.com" target="_blank" rel="noopener noreferrer"><?= esc($appName) ?></a>
+                Build with <a href="<?= esc($productUrl, 'attr') ?>" target="_blank" rel="noopener noreferrer"><?= esc($productName) ?></a>
             </div>
         </div>
     </div>

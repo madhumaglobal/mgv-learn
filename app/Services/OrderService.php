@@ -563,6 +563,8 @@ class OrderService
 
         $this->enrollments->enrollPaidOrder($order, $this->orderItems->forOrder((int) $order['id']));
 
+        \CodeIgniter\Events\Events::trigger('mgv.order.paid', $this->orders->find((int) $order['id']) ?? $order);
+
         return self::OUTCOME_PAID;
     }
 

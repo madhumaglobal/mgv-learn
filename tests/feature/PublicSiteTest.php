@@ -1,9 +1,10 @@
 <?php
 
 use App\Models\ContactMessageModel;
-use App\Services\SettingsService;
 use App\Models\CourseModel;
 use App\Models\LessonModel;
+use App\Models\SettingModel;
+use App\Services\SettingsService;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\Test\Mock\MockEmail;
 use Config\Email;
@@ -399,7 +400,9 @@ final class PublicSiteTest extends FeatureTestCase
 
         $body = $this->actingAs($student)->get('/contact')->getBody();
 
-        $this->assertStringNotContainsString('Signed In Student', $body);
+        // Name may appear in the account menu; the contact inputs must stay empty.
+        $this->assertMatchesRegularExpression('/id="contact-name"[^>]*\svalue=""/', $body);
+        $this->assertMatchesRegularExpression('/id="contact-email"[^>]*\svalue=""/', $body);
         $this->assertStringNotContainsString('signedin@example.com', $body);
     }
 
@@ -531,9 +534,29 @@ final class PublicSiteTest extends FeatureTestCase
         $page->assertSee(url_to('web.courses'));
         $page->assertSee(url_to('web.contact'));
         $page->assertSee(url_to('web.login'));
+        $productUrl = service('vendorSupport')->vendor()['productUrl'];
         $page->assertSee('Build with');
-        $page->assertSee('https://madhumaglobal.com');
+        $page->assertSee($productUrl);
+        $page->assertSee('>' . config(\Config\MGV::class)->appName . '</a>');
+        $page->assertDontSee('/open-source/mgv-learn');
         $page->assertDontSee('Powered by');
+    }
+
+    public function testPublicFooterCreditUsesTheProductNameNotTheSiteTitle(): void
+    {
+        model(SettingModel::class)->setValue('site_name', 'Academy of Demo');
+
+        $page = $this->get('/');
+        $page->assertOK();
+        $html = (string) $page->getBody();
+
+        $productUrl = service('vendorSupport')->vendor()['productUrl'];
+        $this->assertMatchesRegularExpression(
+            '/class="mgv-public-footer__credit">[\s\S]*Build with <a href="' . preg_quote($productUrl, '/') . '"[^>]*>' . preg_quote(config(\Config\MGV::class)->appName, '/') . '<\/a>/',
+            $html
+        );
+        $this->assertSame(1, preg_match('/class="mgv-public-footer__credit">[\s\S]*?<\/div>/', $html, $credit));
+        $this->assertStringNotContainsString('Academy of Demo', $credit[0]);
     }
 
     // ------------------------------------------------------------------

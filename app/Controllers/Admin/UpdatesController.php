@@ -27,7 +27,9 @@ class UpdatesController extends BaseController
     public function check(): RedirectResponse
     {
         service('updateCheck')->forget();
+        service('installationReport')->forget();
         service('updateCheck')->availableUpdate();
+        service('installationReport')->report();
 
         return redirect()->to(url_to('admin.updates'))->with('success', 'Checked for a new release.');
     }
@@ -51,6 +53,7 @@ class UpdatesController extends BaseController
         }
 
         service('updateCheck')->forget();
+        service('installationReport')->forget();
 
         return redirect()->to(url_to('admin.updates'))
             ->with('success', 'MGV Learn ' . $update['version'] . ' is installed. A backup of the previous release was saved first.');

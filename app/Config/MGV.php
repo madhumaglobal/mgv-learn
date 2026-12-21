@@ -25,4 +25,19 @@ class MGV extends BaseConfig
     public string $previewUpdate = '';
 
     public string $supportEmail = '';
+
+    /**
+     * Madhuma Global account and ticket Support. Override via mgv.vendor* env keys.
+     */
+    public string $vendorName = 'Madhuma Global';
+
+    public string $vendorUrl = 'https://madhumaglobal.com';
+
+    public string $vendorEmail = 'hi@madhumaglobal.com';
+
+    public string $vendorPhone = '+91 83589 95599';
+
+    public string $vendorPhoneTel = '+918358995599';
+
+    public string $vendorWhatsapp = '918358995599';
 }

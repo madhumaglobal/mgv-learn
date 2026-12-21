@@ -79,6 +79,90 @@ final class ReleaseUpdaterTest extends CIUnitTestCase
         $this->assertStringContainsString('still one', $backupSql);
     }
 
+    public function testASuccessfulInstallReportsTheDownload(): void
+    {
+        $this->requireZip();
+        $this->seedSite('1.0.0');
+        $this->connection = $this->database('before');
+        $zip = $this->zipPackage('1.2.0', [
+            'app/Config/MGV.php' => $this->mgv('1.2.0'),
+            'app/Old.php'        => 'NEW',
+        ]);
+        $reported = null;
+
+        $updater = new ReleaseUpdater(
+            $this->root,
+            static fn (string $version): string => $zip,
+            static function (): void {
+            },
+            $this->connection,
+            static function (string $version) use (&$reported): void {
+                $reported = $version;
+            }
+        );
+
+        $updater->install('1.2.0');
+
+        $this->assertSame('1.2.0', $reported);
+        $this->assertSame('NEW', file_get_contents($this->root . '/app/Old.php'));
+    }
+
+    public function testAFailedDownloadIsNotReported(): void
+    {
+        $this->requireZip();
+        $this->seedSite('1.0.0');
+        $this->connection = $this->database('before');
+        $reported = false;
+
+        $updater = new ReleaseUpdater(
+            $this->root,
+            static fn (): string => sys_get_temp_dir() . '/missing-mgv-release.zip',
+            static function (): void {
+            },
+            $this->connection,
+            static function () use (&$reported): void {
+                $reported = true;
+            }
+        );
+
+        try {
+            $updater->install('1.2.0');
+            $this->fail('A missing package should have stopped the install.');
+        } catch (UpdateException $exception) {
+            $this->assertStringContainsString('could not be downloaded', $exception->getMessage());
+        }
+
+        $this->assertFalse($reported);
+        $this->assertSame('OLD', file_get_contents($this->root . '/app/Old.php'));
+    }
+
+    public function testAFailedDownloadReportDoesNotStopTheInstall(): void
+    {
+        $this->requireZip();
+        $this->seedSite('1.0.0');
+        $this->connection = $this->database('before');
+        $zip = $this->zipPackage('1.2.0', [
+            'app/Config/MGV.php' => $this->mgv('1.2.0'),
+            'app/Old.php'        => 'NEW',
+        ]);
+
+        $updater = new ReleaseUpdater(
+            $this->root,
+            static fn (string $version): string => $zip,
+            static function (): void {
+            },
+            $this->connection,
+            static function (): void {
+                throw new RuntimeException('Madhuma Global is unreachable');
+            }
+        );
+
+        $updater->install('1.2.0');
+
+        $this->assertSame('NEW', file_get_contents($this->root . '/app/Old.php'));
+        $this->assertStringContainsString("\$version = '1.2.0'", (string) file_get_contents($this->root . '/app/Config/MGV.php'));
+    }
+
     public function testAFailedMigrationRestoresFilesAndTheDatabase(): void
     {
         $this->requireZip();

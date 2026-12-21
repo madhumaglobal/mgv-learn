@@ -15,7 +15,8 @@
     <div class="mgv-card__body">
         <?php if ($availableUpdate === null): ?>
             <p class="mb-2">Version <strong><?= esc($installedVersion) ?></strong> is the latest release.</p>
-            <p class="text-muted-ink mb-0">A check runs once a day. Use the button below to look again now.</p>
+            <p class="text-muted-ink mb-2">A check runs once a day. Use the button below to look again now.</p>
+            <p class="text-muted-ink mb-0">This site is running the current MGV Learn release.</p>
         <?php else: ?>
             <div class="mgv-update-summary">
                 <div class="mgv-update-summary__item mgv-update-summary__item--next">

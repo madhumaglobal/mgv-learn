@@ -8,6 +8,7 @@ use App\Models\EnrollmentModel;
 use App\Models\UserModel;
 use CodeIgniter\Database\BaseConnection;
 use CodeIgniter\Database\Exceptions\DatabaseException;
+use CodeIgniter\Events\Events;
 use Config\Database;
 use RuntimeException;
 
@@ -129,7 +130,9 @@ class EnrollmentService
                 throw new RuntimeException('Failed to create purchase enrollment: ' . implode(' ', $this->enrollments->errors()));
             }
 
-            $created[] = $this->enrollments->find($enrollmentId);
+            $enrollment = $this->enrollments->find($enrollmentId);
+            $created[]  = $enrollment;
+            Events::trigger('mgv.enrollment.created', $enrollment);
         }
 
         return $created;
@@ -200,7 +203,10 @@ class EnrollmentService
 
             $this->db->transCommit();
 
-            return $this->enrollments->find($enrollmentId);
+            $enrollment = $this->enrollments->find($enrollmentId);
+            Events::trigger('mgv.enrollment.created', $enrollment);
+
+            return $enrollment;
         } catch (DatabaseException $e) {
             $this->db->transRollback();
 

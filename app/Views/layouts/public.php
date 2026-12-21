@@ -4,6 +4,7 @@
     <?= $this->include('partials/head') ?>
 </head>
 <body class="d-flex flex-column min-vh-100">
+    <?php service('installationReport')->report(); ?>
     <?= $this->include('partials/public_navbar') ?>
 
     <main class="flex-grow-1">

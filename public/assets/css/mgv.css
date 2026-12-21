@@ -783,6 +783,137 @@ body.mgv-auth:has(.mgv-top-strip--fixed) {
     color: var(--mgv-primary-hover);
 }
 
+.mgv-pro-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+    margin: 0 0 1.25rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid #001d52;
+    border-left: 4px solid #f5b942;
+    border-radius: var(--mgv-radius);
+    background: linear-gradient(90deg, #002970 0%, #0b3d91 100%);
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(0, 41, 112, 0.18);
+}
+
+.mgv-pro-banner__copy {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.mgv-pro-banner__mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    flex-shrink: 0;
+    border: 0;
+    border-radius: 0.55rem;
+    background-color: #f5b942;
+    color: #3b2a05;
+    font-size: 0.95rem;
+}
+
+.mgv-pro-banner__title,
+.mgv-pro-banner__meta {
+    margin: 0;
+}
+
+.mgv-pro-banner__title {
+    color: #ffffff;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: -0.011em;
+    line-height: 1.35;
+}
+
+.mgv-pro-banner__meta {
+    margin-top: 0.1rem;
+    color: #d7e3f7;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.mgv-pro-banner__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.mgv-pro-banner .btn {
+    font-weight: 600;
+}
+
+.mgv-pro-banner__upgrade {
+    background-color: #f5b942;
+    border-color: #f5b942;
+    color: #3b2a05;
+}
+
+.mgv-pro-banner__upgrade:hover,
+.mgv-pro-banner__upgrade:focus-visible {
+    background-color: #e0a62c;
+    border-color: #e0a62c;
+    color: #2a1d03;
+}
+
+.mgv-pro-banner__setup {
+    background-color: #0f9d8a;
+    border-color: #0f9d8a;
+    color: #ffffff;
+}
+
+.mgv-pro-banner__setup:hover,
+.mgv-pro-banner__setup:focus-visible {
+    background-color: #0c8575;
+    border-color: #0c8575;
+    color: #ffffff;
+}
+
+.mgv-pro-banner__quote {
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: #002970;
+}
+
+.mgv-pro-banner__quote:hover,
+.mgv-pro-banner__quote:focus-visible {
+    background-color: #e8eef8;
+    border-color: #e8eef8;
+    color: #00225c;
+}
+
+.mgv-pro-banner__license {
+    color: #ffffff;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+.mgv-pro-banner__license:hover,
+.mgv-pro-banner__license:focus-visible {
+    color: #f5b942;
+}
+
+@media (max-width: 575.98px) {
+    .mgv-pro-banner {
+        padding: 0.7rem 0.85rem;
+    }
+
+    .mgv-pro-banner__actions {
+        width: 100%;
+    }
+}
+
 .mgv-update-banner {
     display: flex;
     flex-wrap: wrap;
@@ -2754,4 +2885,355 @@ body.mgv-auth:has(.mgv-top-strip--fixed) {
 .mgv-cropper-stage img {
     display: block;
     max-width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   Admin Support
+   -------------------------------------------------------------------------- */
+.mgv-support-account {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    padding: 0.9rem 1rem;
+    background-color: var(--mgv-surface);
+    border: 1px solid var(--mgv-border);
+    border-radius: var(--mgv-radius);
+}
+
+.mgv-support-account strong,
+.mgv-support-account .text-muted-ink {
+    display: inline-block;
+    margin-right: 0.5rem;
+}
+
+.mgv-support-progress {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.mgv-support-progress li {
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--mgv-border);
+    border-radius: var(--mgv-radius-sm);
+    color: var(--mgv-ink-muted);
+}
+
+.mgv-support-progress li.is-done {
+    border-color: var(--mgv-primary-border);
+    color: var(--mgv-ink);
+    background-color: var(--mgv-primary-soft);
+}
+
+.mgv-support-progress li.is-current {
+    box-shadow: 0 0 0 1px var(--mgv-primary);
+}
+
+.mgv-support-thread {
+    display: grid;
+    gap: 0.85rem;
+}
+
+.mgv-support-message {
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--mgv-border);
+    border-radius: var(--mgv-radius-sm);
+    background-color: var(--mgv-bg);
+}
+
+.mgv-support-message.is-staff {
+    background-color: var(--mgv-primary-soft);
+    border-color: var(--mgv-primary-border);
+}
+
+.mgv-support-message header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.45rem;
+    font-size: 0.875rem;
+}
+
+.mgv-support-contact {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+.mgv-support-contact__item {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.9rem 1rem;
+    background-color: var(--mgv-surface);
+    border: 1px solid var(--mgv-border);
+    border-radius: var(--mgv-radius);
+    color: inherit;
+    text-decoration: none;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.mgv-support-contact__item:hover,
+.mgv-support-contact__item:focus-visible {
+    border-color: var(--mgv-primary-border);
+    color: inherit;
+}
+
+.mgv-support-contact__icon,
+.mgv-support-service__icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.7rem;
+    background-color: var(--mgv-primary-soft);
+    color: var(--mgv-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1.1rem;
+}
+
+.mgv-support-contact__label {
+    display: block;
+    color: var(--mgv-ink-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.mgv-support-contact__value {
+    display: block;
+    font-weight: 600;
+    color: var(--mgv-ink);
+}
+
+.mgv-support-choice {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+}
+
+.mgv-support-choice__option {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--mgv-border);
+    border-radius: var(--mgv-radius-sm);
+    background-color: var(--mgv-bg);
+    cursor: pointer;
+}
+
+.mgv-support-choice__option i {
+    color: var(--mgv-primary);
+    font-size: 1.15rem;
+    margin-top: 0.1rem;
+}
+
+.mgv-support-choice__option strong,
+.mgv-support-choice__option small {
+    display: block;
+}
+
+.mgv-support-choice__option small {
+    color: var(--mgv-ink-muted);
+    font-weight: 400;
+    margin-top: 0.15rem;
+}
+
+.mgv-support-choice__option.is-active {
+    border-color: var(--mgv-primary);
+    background-color: var(--mgv-primary-soft);
+    box-shadow: 0 0 0 1px var(--mgv-primary);
+}
+
+.mgv-support-steps {
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+    counter-reset: support-step;
+}
+
+.mgv-support-steps li {
+    position: relative;
+    padding: 0 0 1rem 2.4rem;
+    counter-increment: support-step;
+}
+
+.mgv-support-steps li:last-child {
+    padding-bottom: 0;
+}
+
+.mgv-support-steps li::before {
+    content: counter(support-step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 999px;
+    background-color: var(--mgv-primary-soft);
+    color: var(--mgv-primary);
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mgv-support-steps strong,
+.mgv-support-steps span {
+    display: block;
+}
+
+.mgv-support-steps span {
+    color: var(--mgv-ink-muted);
+    font-size: 0.875rem;
+    margin-top: 0.15rem;
+}
+
+.mgv-support-services {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+}
+
+.mgv-support-service {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 1rem;
+    border: 1px solid var(--mgv-border);
+    border-radius: var(--mgv-radius-sm);
+    background-color: var(--mgv-surface);
+    color: inherit;
+    text-decoration: none;
+    min-height: 100%;
+}
+
+.mgv-support-service:hover,
+.mgv-support-service:focus-visible,
+.mgv-support-service.is-selected {
+    border-color: var(--mgv-primary-border);
+    color: inherit;
+}
+
+.mgv-support-service--upgrade {
+    border-color: #e0b84a;
+    background: linear-gradient(180deg, #fff6dc 0%, #ffffff 100%);
+    box-shadow: 0 0 0 1px rgba(245, 185, 66, 0.35);
+}
+
+.mgv-support-service--upgrade .mgv-support-service__icon {
+    background-color: #f5b942;
+    color: #3b2a05;
+}
+
+.mgv-support-service--upgrade .mgv-support-service__action {
+    color: #9a6700;
+}
+
+.mgv-support-service--setup {
+    border-color: #7dcdc0;
+    background: linear-gradient(180deg, #e7f8f5 0%, #ffffff 100%);
+}
+
+.mgv-support-service--setup .mgv-support-service__icon {
+    background-color: #0f9d8a;
+    color: #ffffff;
+}
+
+.mgv-support-service--setup .mgv-support-service__action {
+    color: #0c8575;
+}
+
+.mgv-support-service--quote {
+    border-color: #9eb0d4;
+    background: linear-gradient(180deg, #eaf0fb 0%, #ffffff 100%);
+}
+
+.mgv-support-service--quote .mgv-support-service__icon {
+    background-color: #002970;
+    color: #ffffff;
+}
+
+.mgv-support-service--quote .mgv-support-service__action {
+    color: #002970;
+}
+
+.mgv-support-service.is-selected {
+    background-color: var(--mgv-primary-soft);
+    box-shadow: 0 0 0 1px var(--mgv-primary);
+}
+
+.mgv-support-service__body {
+    flex: 1;
+    min-width: 0;
+}
+
+.mgv-support-service__body strong,
+.mgv-support-service__body span {
+    display: block;
+}
+
+.mgv-support-service__body span {
+    color: var(--mgv-ink-muted);
+    font-size: 0.875rem;
+    margin-top: 0.2rem;
+}
+
+.mgv-support-service__action {
+    color: var(--mgv-primary);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    white-space: nowrap;
+    margin-top: 0.15rem;
+}
+
+@media (min-width: 768px) {
+    .mgv-support-contact,
+    .mgv-support-choice,
+    .mgv-support-services,
+    .mgv-support-progress {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (min-width: 1200px) {
+    .mgv-support-contact {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Add App / Add Theme catalog
+   -------------------------------------------------------------------------- */
+.mgv-catalog-card--paid {
+    border-color: rgba(var(--bs-warning-rgb), 0.45);
+}
+
+.mgv-catalog-card__link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+.mgv-catalog-card__link:hover .mgv-catalog-card__title,
+.mgv-catalog-card__link:focus-visible .mgv-catalog-card__title {
+    color: var(--mgv-primary);
+    text-decoration: underline;
+}
+
+.mgv-catalog-search .input-group-text {
+    background-color: var(--mgv-surface);
 }

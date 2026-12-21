@@ -73,6 +73,13 @@ final class FoundationDatabaseTest extends CIUnitTestCase
                 "Expected table '{$table}' to exist after migration."
             );
         }
+
+        foreach (['apps', 'app_licenses', 'themes', 'theme_licenses'] as $table) {
+            $this->assertFalse(
+                $this->db->tableExists($table),
+                "Expected leftover table '{$table}' to be absent after migration."
+            );
+        }
     }
 
     public function testUserModelHashesPasswordAndAuthServiceAuthenticates(): void

@@ -203,7 +203,7 @@ final class AuthenticationTest extends FeatureTestCase
             $html
         );
         $this->assertMatchesRegularExpression(
-            '/<footer class="mgv-main-footer">[\s\S]*Build with <a href="https:\/\/madhumaglobal.com"[^>]*>' . preg_quote(config(\Config\MGV::class)->appName, '/') . '<\/a>[\s\S]*Version ' . preg_quote(config(\Config\MGV::class)->version, '/') . '[\s\S]*<\/footer>/',
+            '/<footer class="mgv-main-footer">[\s\S]*Build with <a href="' . preg_quote(service('vendorSupport')->vendor()['productUrl'], '/') . '"[^>]*>' . preg_quote(config(\Config\MGV::class)->appName, '/') . '<\/a>[\s\S]*Version ' . preg_quote(config(\Config\MGV::class)->version, '/') . '[\s\S]*<\/footer>/',
             $html
         );
         $this->assertSame(1, preg_match('/<footer class="mgv-main-footer">[\s\S]*?<\/footer>/', $html, $footer));
@@ -233,10 +233,11 @@ final class AuthenticationTest extends FeatureTestCase
         Services::injectMock('updateCheck', new UpdateCheckService(
             new MockCache(),
             static fn (): array => [
-                'tag_name'   => 'v9.9.9',
-                'body'       => 'Fixes the header.',
-                'draft'      => false,
-                'prerelease' => false,
+                'latest_version' => '9.9.9',
+                'latest_release' => [
+                    'version'   => '9.9.9',
+                    'changelog' => 'Fixes the header.',
+                ],
             ],
             '1.0.0'
         ));

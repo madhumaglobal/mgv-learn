@@ -75,10 +75,11 @@ final class UpdatesInstallTest extends FeatureTestCase
     private function releaseCheck(): UpdateCheckService
     {
         return new class(new MockCache(), static fn (): array => [
-            'tag_name'   => 'v9.9.9',
-            'body'       => 'Fixes the header.',
-            'draft'      => false,
-            'prerelease' => false,
+            'latest_version' => '9.9.9',
+            'latest_release' => [
+                'version'   => '9.9.9',
+                'changelog' => 'Fixes the header.',
+            ],
         ], '1.0.0') extends UpdateCheckService {
             public int $forgotten = 0;
 

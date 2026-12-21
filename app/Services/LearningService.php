@@ -7,6 +7,7 @@ use App\Models\EnrollmentModel;
 use App\Models\LessonModel;
 use App\Models\LessonProgressModel;
 use App\Models\UserModel;
+use CodeIgniter\Events\Events;
 use RuntimeException;
 
 /**
@@ -193,6 +194,15 @@ class LearningService
 
         if (! $saved) {
             throw new RuntimeException('Lesson progress could not be saved: ' . implode(' ', $this->progress->errors()));
+        }
+
+        if ($completed) {
+            Events::trigger('mgv.lesson.completed', [
+                'user_id'   => $userId,
+                'course_id' => (int) $lesson['course_id'],
+                'lesson_id' => (int) $lesson['id'],
+                'lesson'    => $lesson,
+            ]);
         }
     }
 }
