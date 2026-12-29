@@ -65,6 +65,16 @@ class Uploads extends BaseConfig
     public int $blogImageOutputWidth = 1200;
 
     /**
+     * Maximum upload size in kilobytes for an image placed inside editor content.
+     */
+    public int $contentImageMaxKb = 3072;
+
+    /**
+     * Editor content images wider than this are scaled down when re-encoded.
+     */
+    public int $contentImageOutputWidth = 1200;
+
+    /**
      * Maximum uploaded testimonial video size in kilobytes.
      * Also capped by PHP's upload_max_filesize and post_max_size.
      */

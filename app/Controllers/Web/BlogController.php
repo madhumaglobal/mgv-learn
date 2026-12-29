@@ -74,7 +74,8 @@ class BlogController extends BaseController
             return $excerpt;
         }
 
-        $plain = trim((string) preg_replace('/\s+/', ' ', strip_tags((string) ($post['content'] ?? ''))));
+        $content = (string) preg_replace('#^!\[[^\]\r\n]*\]\(/media/content/[^)\s]+\)$#m', '', (string) ($post['content'] ?? ''));
+        $plain   = trim((string) preg_replace('/\s+/', ' ', strip_tags($content)));
 
         return mb_substr($plain, 0, 160);
     }

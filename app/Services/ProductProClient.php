@@ -31,7 +31,7 @@ class ProductProClient
         $base = rtrim($this->mgOne()->baseUrl, '/');
 
         if ($base === '') {
-            throw new ProductProException('The Madhuma Global API URL is not configured.');
+            throw new ProductProException('The license API URL is not configured.');
         }
 
         $url = $base . '/products/' . rawurlencode($this->mgOne()->productCode) . '/pro/validate';
@@ -50,7 +50,7 @@ class ProductProClient
                 'http_errors' => false,
             ]);
         } catch (Throwable $e) {
-            throw new ProductProException('Madhuma Global could not be reached. Please try again.', 0, $e);
+            throw new ProductProException('The license service could not be reached. Please try again.', 0, $e);
         }
 
         $status  = $response->getStatusCode();

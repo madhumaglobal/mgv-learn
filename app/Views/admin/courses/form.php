@@ -64,11 +64,13 @@ $thumb        = $isEdit ? course_thumbnail_url($course['thumbnail'] ?? null) : n
                     </div>
 
                     <div>
-                        <label for="field-description" class="form-label fw-medium">Full description</label>
-                        <textarea id="field-description" name="description" rows="8" maxlength="20000"
-                                  class="form-control<?= invalid_class('description') ?>"><?= esc($value('description')) ?></textarea>
-                        <div class="form-text">Plain text. Leave a blank line between paragraphs.</div>
-                        <?= field_error('description') ?>
+                        <?= view('partials/rich_text_editor', [
+                            'editorField'       => 'description',
+                            'editorLabel'       => 'Full description',
+                            'editorValue'       => $value('description'),
+                            'editorPlaceholder' => 'Describe the course',
+                        ], ['saveData' => false]) ?>
+                        <div class="form-text">Headings, lists, bold, italic, links, and images appear on the course page as you add them here. Click an image to describe or remove it.</div>
                     </div>
                 </div>
             </div>
@@ -280,4 +282,8 @@ $thumb        = $isEdit ? course_thumbnail_url($course['thumbnail'] ?? null) : n
         </div>
     </div>
 <?php endif; ?>
+<?= $this->endSection() ?>
+
+<?= $this->section('scripts') ?>
+<script src="<?= base_url('assets/js/mgv-editor.js') ?>?v=<?= (int) @filemtime(FCPATH . 'assets/js/mgv-editor.js') ?>"></script>
 <?= $this->endSection() ?>

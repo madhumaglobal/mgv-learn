@@ -42,8 +42,8 @@ final class AdminProBannerAndServicesTest extends FeatureTestCase
         $page->assertSee('Support');
         $page->assertSee('Pro license');
         $page->assertDontSee('/admin/services');
-        $page->assertDontSee('Dismiss');
-        $page->assertDontSee('Close banner');
+        $page->assertSee('Dismiss');
+        $page->assertSee('mgv-pro-banner__dismiss');
 
         $courses = $this->actingAs($this->admin)->get('/admin/courses');
         $courses->assertOK();
@@ -90,6 +90,8 @@ final class AdminProBannerAndServicesTest extends FeatureTestCase
 
         $license = $this->actingAs($this->admin)->get('/admin/license');
         $license->assertSee('Pro is active');
+        $license->assertSee('data-vendor-logo');
+        $license->assertDontSee('Madhuma Global');
 
         $this->actingAs($this->admin)->post('/admin/license/remove')->assertRedirectTo(url_to('admin.license'));
         $this->assertFalse(service('siteSettings')->hasSecret('pro_license_key'));
@@ -119,6 +121,38 @@ final class AdminProBannerAndServicesTest extends FeatureTestCase
         $this->actingAs($student)->get('/admin/services')->assertRedirectTo(url_to('student.dashboard'));
         $this->actingAs($student)->get('/admin/license')->assertRedirectTo(url_to('student.dashboard'));
     }
+
+    public function testDismissingTheUpgradeBannerHidesItForTheRestOfTheDay(): void
+    {
+        $today = (new \DateTimeImmutable('now', new \DateTimeZone(app_timezone())))->format('Y-m-d');
+
+        $this->actingAs($this->admin)
+            ->post('/admin/pro-banner/dismiss')
+            ->assertRedirect();
+
+        service('superglobals')->setCookie('mgv_pro_banner_dismissed_on', $today);
+
+        $page = $this->actingAs($this->admin)->get('/admin');
+
+        $page->assertOK();
+        $page->assertDontSee('This site is on the free MGV Learn edition');
+        $page->assertDontSee('mgv-pro-banner__upgrade');
+    }
+
+    public function testTheUpgradeBannerReturnsTheNextDay(): void
+    {
+        $yesterday = (new \DateTimeImmutable('now', new \DateTimeZone(app_timezone())))
+            ->modify('-1 day')
+            ->format('Y-m-d');
+
+        service('superglobals')->setCookie('mgv_pro_banner_dismissed_on', $yesterday);
+
+        $page = $this->actingAs($this->admin)->get('/admin');
+
+        $page->assertOK();
+        $page->assertSee('Upgrade to Pro');
+        $page->assertSee('This site is on the free MGV Learn edition');
+    }
 }
 
 final class FakeProductProClient extends ProductProClient
@@ -129,7 +163,7 @@ final class FakeProductProClient extends ProductProClient
     public function validate(string $licenseKey, string $siteUrl): array
     {
         if ($this->unreachable) {
-            throw new ProductProException('Madhuma Global could not be reached. Please try again.');
+            throw new ProductProException('The license service could not be reached. Please try again.');
         }
 
         return [

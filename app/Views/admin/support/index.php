@@ -24,12 +24,15 @@
 
 <div class="mgv-support">
     <div class="mgv-support-account">
-        <div>
-            <span class="mgv-support-contact__label">Signed in as</span>
-            <strong><?= esc($account['name']) ?></strong>
-            <?php if (! empty($account['email'])): ?>
-                <span class="text-muted-ink"><?= esc($account['email']) ?></span>
-            <?php endif; ?>
+        <div class="d-flex align-items-center gap-3">
+            <?= vendor_logo() ?>
+            <div>
+                <span class="mgv-support-contact__label">Signed in as</span>
+                <strong><?= esc($account['name']) ?></strong>
+                <?php if (! empty($account['email'])): ?>
+                    <span class="text-muted-ink"><?= esc($account['email']) ?></span>
+                <?php endif; ?>
+            </div>
         </div>
         <form method="post" action="<?= url_to('admin.support.logout') ?>" class="m-0">
             <?= csrf_field() ?>
@@ -52,7 +55,7 @@
     <div class="mgv-card">
         <div class="mgv-card__header d-flex flex-wrap justify-content-between align-items-center gap-2">
             <h2 class="h6 fw-semibold mb-0"><i class="bi bi-ticket-detailed me-2 text-primary" aria-hidden="true"></i>Your tickets</h2>
-            <a class="small text-decoration-none" href="<?= esc($vendor['portalTicketsUrl'], 'attr') ?>" target="_blank" rel="noopener noreferrer">Open on <?= esc($vendor['name']) ?></a>
+            <a class="small text-decoration-none" href="<?= esc($vendor['portalTicketsUrl'], 'attr') ?>" target="_blank" rel="noopener noreferrer">Open on website</a>
         </div>
         <div class="mgv-card__body p-0">
             <?php if ($tickets === []): ?>

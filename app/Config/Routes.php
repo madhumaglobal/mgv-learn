@@ -48,6 +48,7 @@ $routes->group('', ['namespace' => 'App\Controllers\Web'], static function (Rout
     $routes->get('media/testimonials/(:segment)', 'MediaController::testimonialVideo/$1', ['as' => 'media.testimonial.video']);
     $routes->get('media/avatars/(:segment)', 'MediaController::avatar/$1', ['as' => 'media.avatar']);
     $routes->get('media/blog/(:segment)', 'MediaController::blogImage/$1', ['as' => 'media.blog.image']);
+    $routes->get('media/content/(:segment)', 'MediaController::contentImage/$1', ['as' => 'media.content.image']);
 });
 
 // --------------------------------------------------------------------
@@ -174,6 +175,9 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Admin', 'filter' => ['a
     $routes->get('pages/contact', 'BuiltInPagesController::contact', ['as' => 'admin.pages.contact']);
     $routes->post('pages/contact', 'BuiltInPagesController::updateContact', ['as' => 'admin.pages.contact.update']);
 
+    // Images inserted through the formatting editor on blog posts and courses.
+    $routes->post('content-images', 'ContentImageController::create', ['as' => 'admin.content_images.create']);
+
     $routes->get('blog', 'BlogController::index', ['as' => 'admin.blog']);
     $routes->get('blog/new', 'BlogController::new', ['as' => 'admin.blog.new']);
     $routes->post('blog', 'BlogController::create', ['as' => 'admin.blog.create']);
@@ -222,6 +226,7 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Admin', 'filter' => ['a
     $routes->get('license', 'ProductLicenseController::index', ['as' => 'admin.license']);
     $routes->post('license', 'ProductLicenseController::activate', ['as' => 'admin.license.activate']);
     $routes->post('license/remove', 'ProductLicenseController::remove', ['as' => 'admin.license.remove']);
+    $routes->post('pro-banner/dismiss', 'ProBannerController::dismiss', ['as' => 'admin.pro-banner.dismiss']);
 
     $routes->get('support', 'SupportController::index', ['as' => 'admin.support']);
     $routes->post('support/login', 'SupportController::login', ['as' => 'admin.support.login']);

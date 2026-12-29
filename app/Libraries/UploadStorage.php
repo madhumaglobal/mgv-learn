@@ -28,6 +28,7 @@ class UploadStorage
     public const TESTIMONIAL_VIDEOS = 'testimonial-videos';
     public const AVATARS            = 'avatars';
     public const BLOG_IMAGES        = 'blog-images';
+    public const CONTENT_IMAGES     = 'content-images';
 
     private const NAME_PATTERNS = [
         self::THUMBNAILS         => '/^[a-f0-9]{32}\.(?:jpg|png|webp)$/',
@@ -36,6 +37,7 @@ class UploadStorage
         self::TESTIMONIAL_VIDEOS => '/^[a-f0-9]{32}\.(?:mp4|webm)$/',
         self::AVATARS            => '/^[a-f0-9]{32}\.(?:jpg|png|webp)$/',
         self::BLOG_IMAGES        => '/^[a-f0-9]{32}\.(?:jpg|png|webp)$/',
+        self::CONTENT_IMAGES     => '/^[a-f0-9]{32}\.(?:jpg|png|webp)$/',
     ];
 
     public function __construct(private readonly Uploads $config)
@@ -173,6 +175,36 @@ class UploadStorage
             'featured image',
             $this->config->thumbnailMaxDimension,
             $this->config->blogImageOutputWidth
+        );
+    }
+
+    public function contentImageMaxKb(): int
+    {
+        return self::effectiveMaxKb($this->config->contentImageMaxKb);
+    }
+
+    /**
+     * Validates, re-encodes, and stores an image placed inside editor content.
+     *
+     * @return string The stored filename
+     *
+     * @throws UploadException
+     */
+    public function storeContentImage(UploadedFile $file): string
+    {
+        $maxKb = $this->contentImageMaxKb();
+        $size  = $file->getSize();
+
+        if ($size !== false && $size > $maxKb * 1024) {
+            throw new UploadException('The image must be ' . self::formatKb($maxKb) . ' or smaller.');
+        }
+
+        return $this->storeImage(
+            $file,
+            self::CONTENT_IMAGES,
+            'image',
+            $this->config->thumbnailMaxDimension,
+            $this->config->contentImageOutputWidth
         );
     }
 

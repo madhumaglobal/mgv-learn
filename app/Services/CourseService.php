@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Exceptions\CourseManagementException;
+use App\Libraries\ContentImages;
 use App\Libraries\UploadStorage;
 use App\Models\CourseModel;
 use App\Models\LessonModel;
@@ -106,6 +107,10 @@ class CourseService
         if (array_key_exists('thumbnail', $row) && $oldThumbnail !== null && $oldThumbnail !== $row['thumbnail']) {
             $this->storage->delete(UploadStorage::THUMBNAILS, $oldThumbnail);
         }
+
+        if (array_key_exists('description', $row)) {
+            ContentImages::prune($this->storage, $course['description'] ?? null, $row['description']);
+        }
     }
 
     /**
@@ -178,6 +183,7 @@ class CourseService
         $this->db->transComplete();
 
         $this->storage->delete(UploadStorage::THUMBNAILS, $course['thumbnail'] ?? null);
+        ContentImages::prune($this->storage, $course['description'] ?? null);
 
         foreach ($attachments as $attachment) {
             $this->storage->delete(UploadStorage::LESSON_FILES, $attachment);

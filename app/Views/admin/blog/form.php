@@ -41,47 +41,13 @@ $maxKb    = \App\Libraries\UploadStorage::effectiveMaxKb(config(\Config\Uploads:
                     </div>
 
                     <div>
-                        <label id="content-label" for="field-content" class="form-label fw-medium">Content</label>
-                        <div class="mgv-editor<?= invalid_class('content') ?>" data-mgv-editor>
-                            <div class="mgv-editor__toolbar" role="toolbar" aria-label="Formatting">
-                                <button type="button" class="mgv-editor__button" data-command="bold" aria-label="Bold" title="Bold" aria-pressed="false"><i class="bi bi-type-bold" aria-hidden="true"></i></button>
-                                <button type="button" class="mgv-editor__button" data-command="italic" aria-label="Italic" title="Italic" aria-pressed="false"><i class="bi bi-type-italic" aria-hidden="true"></i></button>
-                                <span class="mgv-editor__divider" aria-hidden="true"></span>
-                                <button type="button" class="mgv-editor__button" data-command="h2" aria-label="Heading" title="Heading" aria-pressed="false"><i class="bi bi-type-h2" aria-hidden="true"></i></button>
-                                <button type="button" class="mgv-editor__button" data-command="h3" aria-label="Subheading" title="Subheading" aria-pressed="false"><i class="bi bi-type-h3" aria-hidden="true"></i></button>
-                                <span class="mgv-editor__divider" aria-hidden="true"></span>
-                                <button type="button" class="mgv-editor__button" data-command="ul" aria-label="Bulleted list" title="Bulleted list" aria-pressed="false"><i class="bi bi-list-ul" aria-hidden="true"></i></button>
-                                <button type="button" class="mgv-editor__button" data-command="ol" aria-label="Numbered list" title="Numbered list" aria-pressed="false"><i class="bi bi-list-ol" aria-hidden="true"></i></button>
-                                <span class="mgv-editor__divider" aria-hidden="true"></span>
-                                <button type="button" class="mgv-editor__button" data-command="link" aria-label="Link" title="Link" aria-pressed="false"><i class="bi bi-link-45deg" aria-hidden="true"></i></button>
-                            </div>
-                            <div class="mgv-editor__link">
-                                <label class="mgv-editor__link-field">
-                                    <span class="visually-hidden">Link address</span>
-                                    <input type="text" class="form-control form-control-sm" placeholder="https://example.com or /courses" autocomplete="off" spellcheck="false" data-link-url>
-                                </label>
-                                <button type="button" class="btn btn-sm btn-primary" data-link-apply>Apply</button>
-                                <button type="button" class="btn btn-sm btn-outline-secondary" data-link-remove>Remove</button>
-                                <button type="button" class="btn btn-sm btn-link" data-link-cancel>Cancel</button>
-                                <p class="mgv-editor__link-error" data-link-error hidden></p>
-                            </div>
-                            <div class="mgv-editor__surface mgv-prose" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="content-label" data-placeholder="Write the post"></div>
-                            <div class="mgv-editor__meta"><span data-editor-count>0 / 20,000</span></div>
-                            <textarea id="field-content" name="content" rows="16" maxlength="20000"
-                                      class="form-control mgv-editor__source<?= invalid_class('content') ?>"><?= esc($value('content')) ?></textarea>
-                            <details class="mgv-editor__help small text-secondary-ink mt-2">
-                                <summary class="fw-medium">Formatting help</summary>
-                                <ul class="mb-0 mt-2 ps-3">
-                                    <li>Leave a blank line between paragraphs.</li>
-                                    <li><code>## Heading</code> and <code>### Smaller heading</code></li>
-                                    <li><code>- Bullet item</code> and <code>1. Numbered item</code></li>
-                                    <li><code>**bold text**</code> and <code>_italic text_</code></li>
-                                    <li><code>[link text](https://example.com)</code> or <code>[Courses](/courses)</code></li>
-                                </ul>
-                            </details>
-                        </div>
-                        <?= field_error('content') ?>
-                        <div class="form-text">Headings, lists, bold, italic, and links appear on the post as you format them here.</div>
+                        <?= view('partials/rich_text_editor', [
+                            'editorField'       => 'content',
+                            'editorLabel'       => 'Content',
+                            'editorValue'       => $value('content'),
+                            'editorPlaceholder' => 'Write the post',
+                        ], ['saveData' => false]) ?>
+                        <div class="form-text">Headings, lists, bold, italic, links, and images appear on the post as you add them here. Click an image to describe or remove it.</div>
                     </div>
                 </div>
             </div>

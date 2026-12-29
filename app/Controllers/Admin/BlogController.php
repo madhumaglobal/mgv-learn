@@ -4,6 +4,7 @@ namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
 use App\Exceptions\UploadException;
+use App\Libraries\ContentImages;
 use App\Libraries\UploadStorage;
 use App\Models\BlogPostModel;
 use App\Models\CourseModel;
@@ -150,6 +151,8 @@ class BlogController extends BaseController
             service('uploadStorage')->delete(UploadStorage::BLOG_IMAGES, $previous);
         }
 
+        ContentImages::prune(service('uploadStorage'), $post['content'] ?? null, $data['content']);
+
         return redirect()->to($formUrl)->with('success', 'Post saved.');
     }
 
@@ -164,6 +167,8 @@ class BlogController extends BaseController
         if (! empty($post['featured_image'])) {
             service('uploadStorage')->delete(UploadStorage::BLOG_IMAGES, (string) $post['featured_image']);
         }
+
+        ContentImages::prune(service('uploadStorage'), $post['content'] ?? null);
 
         return redirect()->to(url_to('admin.blog'))
             ->with('success', sprintf('Post “%s” was deleted.', $post['title']));

@@ -93,7 +93,7 @@ $duration     = format_duration($totalDuration);
                     <div class="mgv-card mb-4">
                         <div class="mgv-card__body p-4">
                             <h2 class="h5 fw-bold mb-3">About this course</h2>
-                            <div class="mgv-prose"><?= format_paragraphs($course['description']) ?></div>
+                            <div class="mgv-prose"><?= format_page_content($course['description']) ?></div>
                         </div>
                     </div>
                 <?php endif; ?>

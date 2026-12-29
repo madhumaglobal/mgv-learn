@@ -88,7 +88,7 @@ $onSale   = $course['access_type'] === 'paid' && $course['sale_price'] !== null 
             </div>
             <div class="mgv-card__body">
                 <?php if (! empty($course['description'])): ?>
-                    <div class="mgv-prose"><?= format_paragraphs($course['description']) ?></div>
+                    <div class="mgv-prose"><?= format_page_content($course['description']) ?></div>
                 <?php else: ?>
                     <p class="small text-muted-ink mb-0">No full description yet. Add one on the Details tab.</p>
                 <?php endif; ?>

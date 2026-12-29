@@ -23,8 +23,9 @@ $service = $oldVal('service', $prefillService);
 </div>
 
 <div class="mgv-card" x-data="{ type: '<?= esc($type, 'js') ?>', service: '<?= esc($service, 'js') ?>' }">
-    <div class="mgv-card__header">
-        <h2 class="h6 fw-semibold mb-0">New ticket for <?= esc($account['name'] ?? $vendor['name']) ?></h2>
+    <div class="mgv-card__header d-flex align-items-center gap-2">
+        <?= vendor_logo() ?>
+        <h2 class="h6 fw-semibold mb-0"><?= isset($account['name']) ? 'New ticket for ' . esc($account['name']) : 'New ticket' ?></h2>
     </div>
     <div class="mgv-card__body">
         <form method="post" action="<?= url_to('admin.support.create') ?>" novalidate>
@@ -47,7 +48,7 @@ $service = $oldVal('service', $prefillService);
                         <i class="bi bi-briefcase" aria-hidden="true"></i>
                         <span>
                             <strong>Order a service</strong>
-                            <small>Ask <?= esc($vendor['name']) ?> to quote setup, custom work, or another service.</small>
+                            <small>Ask our team to quote setup, custom work, or another service.</small>
                         </span>
                     </label>
                 </div>

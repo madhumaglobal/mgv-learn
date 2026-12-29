@@ -63,7 +63,7 @@ $requestHref = static function (string $slug) use ($signedIn): string {
         <a class="small text-decoration-none" href="<?= esc($vendor['servicesUrl'], 'attr') ?>" target="_blank" rel="noopener noreferrer">View on website</a>
     </div>
     <div class="mgv-card__body">
-        <p class="text-muted-ink mb-3">Choose a service to start a ticket. Madhuma Global will reply on that ticket.</p>
+        <p class="text-muted-ink mb-3">Choose a service to start a ticket. Our team will reply on that ticket.</p>
         <div class="mgv-support-services">
             <?php foreach ($services as $item): ?>
                 <?php if (in_array($item['slug'], ['managed-setup', 'custom-quote'], true)): ?>

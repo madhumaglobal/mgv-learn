@@ -70,11 +70,16 @@ $ticketId = (string) ($ticket['id'] ?? '');
                     }
                     $authorType = (string) ($message['author_type'] ?? '');
                     $fromStaff  = $authorType === 'staff';
+                    $authorName = (string) ($message['author_name'] ?? ($fromStaff ? '' : ($account['name'] ?? 'You')));
                     $when       = isset($message['created_at']) && is_string($message['created_at']) ? $message['created_at'] : null;
                     ?>
                     <article class="mgv-support-message<?= $fromStaff ? ' is-staff' : '' ?>">
                         <header>
-                            <strong><?= esc((string) ($message['author_name'] ?? ($fromStaff ? $vendor['name'] : ($account['name'] ?? 'You')))) ?></strong>
+                            <?php if ($authorName === '' || is_vendor_name($authorName)): ?>
+                                <?= vendor_logo(24) ?>
+                            <?php else: ?>
+                                <strong><?= esc($authorName) ?></strong>
+                            <?php endif; ?>
                             <?php if ($when !== null): ?>
                                 <time class="text-muted-ink"><?= esc(format_datetime($when)) ?></time>
                             <?php endif; ?>

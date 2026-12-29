@@ -1,11 +1,16 @@
 /**
- * Visual formatting for the blog post form.
+ * Visual formatting for blog posts and course descriptions.
  *
- * The editing surface is what the post will look like. Saving still stores the
- * same small set of formatting the public site already renders.
+ * The editing surface is what the content will look like. Saving still stores
+ * the same small set of formatting the public site already renders.
  */
 (function () {
     var LIMIT = 20000;
+    var IMAGE_PREFIX = '/media/content/';
+    var IMAGE_NAME = '[a-f0-9]{32}\\.(?:jpg|png|webp)';
+    var IMAGE_LINE = new RegExp('^!\\[([^\\]\\r\\n]{0,200})\\]\\(\\/media\\/content\\/(' + IMAGE_NAME + ')\\)$', 'u');
+    var IMAGE_INLINE = new RegExp('!\\[[^\\]\\r\\n]{0,200}\\]\\(\\/media\\/content\\/' + IMAGE_NAME + '\\)', 'gu');
+    var IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 
     function boot() {
         document.querySelectorAll('[data-mgv-editor]').forEach(setup);
@@ -20,15 +25,26 @@
             return;
         }
 
-        var linkBar = root.querySelector('.mgv-editor__link');
+        var linkBar = root.querySelector('[data-link-bar]');
         var linkInput = root.querySelector('[data-link-url]');
         var linkError = root.querySelector('[data-link-error]');
         var counter = root.querySelector('[data-editor-count]');
+        var imageBar = root.querySelector('[data-image-bar]');
+        var imageAlt = root.querySelector('[data-image-alt]');
+        var imageFile = root.querySelector('[data-image-file]');
+        var imageStatus = root.querySelector('[data-image-status]');
+        var imageButton = root.querySelector('[data-command="image"]');
+        var mediaUrl = root.getAttribute('data-media-url') || '';
+        var csrfName = root.getAttribute('data-csrf-name') || '';
         var savedRange = null;
+        var lastRange = null;
+        var activeImage = null;
+        var uploading = false;
 
-        surface.innerHTML = markdownToHtml(source.value);
+        surface.innerHTML = markdownToHtml(source.value, mediaUrl);
+        ensureTrailingParagraph();
         root.classList.add('is-ready');
-        var label = document.querySelector('label[for="field-content"]');
+        var label = document.querySelector('label[for="' + source.id + '"]');
 
         if (label) {
             label.removeAttribute('for');
@@ -75,13 +91,61 @@
         });
         root.querySelector('[data-link-cancel]').addEventListener('click', closeLink);
 
-        form.addEventListener('submit', function () {
+        imageFile.addEventListener('change', function () {
+            var file = imageFile.files && imageFile.files[0];
+            imageFile.value = '';
+
+            if (file) {
+                uploadImage(file);
+            }
+        });
+        surface.addEventListener('click', function (event) {
+            if (event.target.tagName === 'IMG') {
+                openImage(event.target);
+            } else {
+                closeImage();
+            }
+        });
+        imageAlt.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                applyImage();
+            } else if (event.key === 'Escape') {
+                event.preventDefault();
+                closeImage();
+                surface.focus();
+            }
+        });
+        root.querySelector('[data-image-apply]').addEventListener('click', applyImage);
+        root.querySelector('[data-image-remove]').addEventListener('click', removeImage);
+        root.querySelector('[data-image-cancel]').addEventListener('click', function () {
+            closeImage();
+            surface.focus();
+        });
+
+        form.addEventListener('submit', function (event) {
+            if (uploading) {
+                event.preventDefault();
+                showImageStatus('Wait for the image to finish uploading, then save.', false);
+                return;
+            }
+
             source.value = serialize(surface);
         });
 
         function run(command) {
+            closeImage();
+
             if (command === 'link') {
                 openLink();
+                return;
+            }
+
+            if (command === 'image') {
+                linkBar.classList.remove('is-open');
+                showLinkError('');
+                rememberRange();
+                imageFile.click();
                 return;
             }
 
@@ -177,9 +241,231 @@
             selection.addRange(savedRange);
         }
 
+        function rememberRange() {
+            var selection = window.getSelection();
+
+            if (selection && selection.rangeCount && surface.contains(selection.anchorNode)) {
+                lastRange = selection.getRangeAt(0).cloneRange();
+            }
+        }
+
+        function imageFrom(transfer) {
+            var files = transfer && transfer.files ? Array.prototype.slice.call(transfer.files) : [];
+
+            return files.filter(function (file) {
+                return file.type.indexOf('image/') === 0;
+            })[0] || null;
+        }
+
+        function showImageStatus(message, isError) {
+            imageStatus.hidden = message === '';
+            imageStatus.textContent = message;
+            imageStatus.classList.toggle('is-error', Boolean(isError));
+        }
+
+        function uploadImage(file) {
+            if (uploading) {
+                showImageStatus('Wait for the current image to finish uploading.', false);
+                return;
+            }
+
+            if (IMAGE_TYPES.indexOf(file.type) === -1) {
+                showImageStatus('The image must be a JPG, PNG, or WebP image.', true);
+                return;
+            }
+
+            var maxKb = Number(root.getAttribute('data-max-kb'));
+
+            if (maxKb && file.size > maxKb * 1024) {
+                showImageStatus('The image must be ' + root.getAttribute('data-max-label') + ' or smaller.', true);
+                return;
+            }
+
+            var token = form.querySelector('input[name="' + csrfName + '"]');
+            var body = new FormData();
+            body.append('image', file);
+
+            if (token) {
+                body.append(csrfName, token.value);
+            }
+
+            var range = lastRange ? lastRange.cloneRange() : null;
+            uploading = true;
+            imageButton.disabled = true;
+            showImageStatus('Uploading image…', false);
+
+            fetch(root.getAttribute('data-upload-url'), {
+                method: 'POST',
+                body: body,
+                credentials: 'same-origin',
+                headers: { 'X-Requested-With': 'XMLHttpRequest', Accept: 'application/json' }
+            }).then(function (response) {
+                return response.json();
+            }).then(function (data) {
+                if (data.csrf) {
+                    document.querySelectorAll('input[name="' + csrfName + '"]').forEach(function (input) {
+                        input.value = data.csrf;
+                    });
+                }
+
+                var name = data.path && data.path.indexOf(IMAGE_PREFIX) === 0 ? data.path.slice(IMAGE_PREFIX.length) : '';
+
+                if (!isImageName(name)) {
+                    showImageStatus(data.error || 'The image could not be uploaded. Please try again.', true);
+                    return;
+                }
+
+                showImageStatus('', false);
+                insertImage(name, range);
+                sync();
+            }).catch(function () {
+                showImageStatus('The image could not be uploaded. Copy any unsaved changes and reload the page if this keeps happening.', true);
+            }).then(function () {
+                uploading = false;
+                imageButton.disabled = false;
+            });
+        }
+
+        function emptyParagraph() {
+            var paragraph = document.createElement('p');
+            paragraph.appendChild(document.createElement('br'));
+            return paragraph;
+        }
+
+        function hasContent(node) {
+            return node.textContent.trim() !== '' || (node.querySelector && node.querySelector('img') !== null);
+        }
+
+        function ensureTrailingParagraph() {
+            var last = surface.lastElementChild;
+
+            if (last && (last.tagName === 'IMG' || last.querySelector('img'))) {
+                surface.appendChild(emptyParagraph());
+            }
+        }
+
+        function insertImage(name, range) {
+            var holder = document.createElement('p');
+            var image = document.createElement('img');
+            image.setAttribute('src', mediaUrl + imageSegment(name));
+            image.setAttribute('alt', '');
+            holder.appendChild(image);
+
+            var block = range && surface.contains(range.startContainer) ? range.startContainer : null;
+
+            while (block && block.parentNode !== surface) {
+                block = block.parentNode;
+            }
+
+            if (!block) {
+                var tail = surface.lastElementChild;
+
+                if (tail && tail === surface.lastChild && !hasContent(tail)) {
+                    surface.replaceChild(holder, tail);
+                } else {
+                    surface.appendChild(holder);
+                }
+            } else if (block.nodeType === 1 && /^(?:P|DIV|H2|H3)$/.test(block.tagName)) {
+                var rest = document.createRange();
+                rest.setStart(range.endContainer, range.endOffset);
+                rest.setEnd(block, block.childNodes.length);
+                var after = document.createElement(block.tagName.toLowerCase());
+                after.appendChild(rest.extractContents());
+
+                surface.insertBefore(holder, block.nextSibling);
+
+                if (hasContent(after)) {
+                    surface.insertBefore(after, holder.nextSibling);
+                }
+
+                if (!hasContent(block)) {
+                    block.remove();
+                }
+            } else {
+                surface.insertBefore(holder, block.nextSibling);
+            }
+
+            var next = holder.nextElementSibling;
+
+            if (!next || next.tagName === 'IMG' || next.querySelector('img')) {
+                next = emptyParagraph();
+                surface.insertBefore(next, holder.nextSibling);
+            }
+
+            placeCaret(next);
+        }
+
+        function placeCaret(node) {
+            surface.focus();
+            var range = document.createRange();
+            range.setStart(node, 0);
+            range.collapse(true);
+            var selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            lastRange = range.cloneRange();
+        }
+
+        function openImage(image) {
+            linkBar.classList.remove('is-open');
+            showLinkError('');
+            activeImage = image;
+            imageAlt.value = image.getAttribute('alt') || '';
+            imageBar.classList.add('is-open');
+            imageAlt.focus();
+        }
+
+        function closeImage() {
+            activeImage = null;
+            imageBar.classList.remove('is-open');
+        }
+
+        function applyImage() {
+            if (activeImage && surface.contains(activeImage)) {
+                activeImage.setAttribute('alt', cleanAlt(imageAlt.value));
+                sync();
+            }
+
+            closeImage();
+            surface.focus();
+        }
+
+        function removeImage() {
+            var image = activeImage;
+            closeImage();
+
+            if (!image || !surface.contains(image)) {
+                return;
+            }
+
+            var parent = image.parentNode;
+            image.remove();
+
+            if (parent !== surface && !hasContent(parent)) {
+                parent.remove();
+            }
+
+            if (!surface.firstChild) {
+                surface.appendChild(emptyParagraph());
+            }
+
+            lastRange = null;
+            sync();
+            surface.focus();
+        }
+
         function onPaste(event) {
             event.preventDefault();
-            var text = (event.clipboardData || window.clipboardData).getData('text/plain');
+            var clipboard = event.clipboardData || window.clipboardData;
+            var text = clipboard.getData('text/plain');
+            var file = imageFrom(clipboard);
+
+            if (file && !text) {
+                rememberRange();
+                uploadImage(file);
+                return;
+            }
+
             insertText(text);
             scrub();
             sync();
@@ -187,6 +473,21 @@
 
         function onDrop(event) {
             event.preventDefault();
+            var file = imageFrom(event.dataTransfer);
+
+            if (file) {
+                if (document.caretRangeFromPoint) {
+                    var dropRange = document.caretRangeFromPoint(event.clientX, event.clientY);
+
+                    if (dropRange && surface.contains(dropRange.startContainer)) {
+                        lastRange = dropRange;
+                    }
+                }
+
+                uploadImage(file);
+                return;
+            }
+
             var text = event.dataTransfer ? event.dataTransfer.getData('text/plain') : '';
 
             if (text) {
@@ -255,6 +556,7 @@
 
             if (inside) {
                 node = selection.anchorNode.nodeType === 1 ? selection.anchorNode : selection.anchorNode.parentElement;
+                rememberRange();
             }
 
             setPressed('bold', inside && document.queryCommandState('bold'));
@@ -302,6 +604,10 @@
                         return;
                     }
 
+                    if (node.tagName === 'IMG' && (attribute.name === 'src' || attribute.name === 'alt')) {
+                        return;
+                    }
+
                     node.removeAttribute(attribute.name);
                 });
             });
@@ -315,10 +621,40 @@
 
                 link.setAttribute('href', href);
             });
+            surface.querySelectorAll('img').forEach(function (image) {
+                if (!imageName(image)) {
+                    image.remove();
+                }
+            });
         }
     }
 
-    function markdownToHtml(value) {
+    function isImageName(name) {
+        return new RegExp('^' + IMAGE_NAME + '$').test(name);
+    }
+
+    function imageName(image) {
+        var src = image.getAttribute('src') || '';
+        var name = src.slice(src.lastIndexOf('/') + 1).replace('-', '.');
+
+        return isImageName(name) ? name : null;
+    }
+
+    function imageSegment(name) {
+        return name.replace('.', '-');
+    }
+
+    function cleanAlt(value) {
+        return Array.from(String(value || '').replace(/[\[\]\r\n]+/g, ' ').replace(/\s+/g, ' ').trim()).slice(0, 200).join('');
+    }
+
+    function imageMarkdown(image) {
+        var name = imageName(image);
+
+        return name ? '\n![' + cleanAlt(image.getAttribute('alt')) + '](' + IMAGE_PREFIX + name + ')\n' : '';
+    }
+
+    function markdownToHtml(value, mediaUrl) {
         var text = String(value || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').trim();
 
         if (text === '') {
@@ -349,6 +685,7 @@
         }
 
         text.split('\n').forEach(function (line) {
+            var image = IMAGE_LINE.exec(line.replace(/\s+$/, ''));
             var heading = /^(#{2,3})\s+(.+)$/.exec(line);
             var bullet = /^[-*]\s+(.+)$/.exec(line);
             var numbered = /^\d+[.)]\s+(.+)$/.exec(line);
@@ -356,6 +693,10 @@
             if (line.trim() === '') {
                 flushParagraph();
                 flushList();
+            } else if (image) {
+                flushParagraph();
+                flushList();
+                html += '<p><img src="' + escapeAttr(mediaUrl + imageSegment(image[2])) + '" alt="' + escapeAttr(image[1].trim()) + '"></p>';
             } else if (heading) {
                 flushParagraph();
                 flushList();
@@ -487,7 +828,46 @@
 
         flushInline();
 
-        return blocks.join('\n\n');
+        return blocks.map(isolateImages).filter(Boolean).join('\n\n');
+    }
+
+    /**
+     * Images only render on a line of their own, so text that ended up beside
+     * one is moved to separate lines.
+     */
+    function isolateImages(block) {
+        if (block.indexOf('](' + IMAGE_PREFIX) === -1) {
+            return block;
+        }
+
+        return block.split('\n').map(function (line) {
+            if (line.indexOf('](' + IMAGE_PREFIX) === -1) {
+                return line;
+            }
+
+            var prefix = (/^(?:#{2,3}|-|\d+\.)\s+/.exec(line) || [''])[0];
+            var parts = [];
+            var cursor = 0;
+
+            function pushText(text) {
+                text = text.trim();
+
+                if (text) {
+                    parts.push(prefix + text);
+                }
+            }
+
+            var body = line.slice(prefix.length);
+            body.replace(IMAGE_INLINE, function (match, offset) {
+                pushText(body.slice(cursor, offset));
+                parts.push(match);
+                cursor = offset + match.length;
+                return match;
+            });
+            pushText(body.slice(cursor));
+
+            return parts.join('\n');
+        }).filter(Boolean).join('\n');
     }
 
     function unwrapBlock(node) {
@@ -528,6 +908,10 @@
 
             if (child.tagName === 'BR') {
                 out += '\n';
+            } else if (child.tagName === 'IMG') {
+                out += imageMarkdown(child);
+            } else if (child.querySelector('img')) {
+                out += inlineText(child);
             } else if (child.tagName === 'STRONG' || child.tagName === 'B') {
                 var bold = inlineText(child);
                 out += bold.trim() ? '**' + bold + '**' : bold;

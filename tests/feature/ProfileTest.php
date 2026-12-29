@@ -61,7 +61,7 @@ final class ProfileTest extends FeatureTestCase
         $page = $this->actingAs($admin)->get('/admin/profile');
         $body = (string) $page->getBody();
         $this->assertStringContainsString('value="New Name"', $body);
-        $this->assertStringContainsString('/media/avatars/' . $updated['avatar'], $body);
+        $this->assertStringContainsString('/media/avatars/' . str_replace('.', '-', $updated['avatar']), $body);
 
         $owner = $this->actingAs($admin)->get('/media/avatars/' . $updated['avatar']);
         $owner->assertStatus(200);
@@ -83,7 +83,7 @@ final class ProfileTest extends FeatureTestCase
         }
 
         $adminView = $this->actingAs($admin)->get('/admin');
-        $adminView->assertSee('/media/avatars/' . $updated['avatar']);
+        $adminView->assertSee('/media/avatars/' . str_replace('.', '-', $updated['avatar']));
         $this->assertSame(1, preg_match('/<button[^>]*mgv-account-menu__toggle[\s\S]*?<\/button>/', (string) $adminView->getBody(), $toggle));
         $this->assertStringContainsString('New Name', $toggle[0]);
         $this->assertStringNotContainsString('boss@example.com', $toggle[0]);

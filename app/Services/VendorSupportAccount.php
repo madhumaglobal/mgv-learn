@@ -55,7 +55,7 @@ class VendorSupportAccount
 
         return [
             'id'    => isset($user['id']) && is_string($user['id']) ? $user['id'] : '',
-            'name'  => isset($user['name']) && is_string($user['name']) ? $user['name'] : 'Madhuma Global account',
+            'name'  => isset($user['name']) && is_string($user['name']) ? $user['name'] : 'Support account',
             'email' => isset($user['email']) && is_string($user['email']) ? $user['email'] : null,
         ];
     }
@@ -78,7 +78,7 @@ class VendorSupportAccount
         $this->session()->remove(self::SESSION_STATE);
 
         if ($expected === '' || ! hash_equals($expected, $state)) {
-            throw new VendorSupportException('This sign-in request expired. Please connect your Madhuma Global account again.');
+            throw new VendorSupportException('This sign-in request expired. Please connect your support account again.');
         }
 
         $session = $this->client()->exchangeConnectCode($code);
@@ -184,7 +184,7 @@ class VendorSupportAccount
         $token = $this->token();
 
         if ($token === '') {
-            throw new VendorSupportException('Sign in with your Madhuma Global account to continue.', 401);
+            throw new VendorSupportException('Sign in with your support account to continue.', 401);
         }
 
         try {

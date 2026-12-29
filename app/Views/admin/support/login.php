@@ -19,16 +19,17 @@ $oldEmail = esc((string) old('email', '', false), 'attr');
     <div class="row g-4 mb-4" id="connect-account">
         <div class="col-lg-7">
             <div class="mgv-card">
-                <div class="mgv-card__header">
-                    <h2 class="h6 fw-semibold mb-0"><i class="bi bi-person-lock me-2 text-primary" aria-hidden="true"></i>Sign in to create tickets</h2>
+                <div class="mgv-card__header d-flex align-items-center gap-2">
+                    <?= vendor_logo() ?>
+                    <h2 class="h6 fw-semibold mb-0">Sign in to create tickets</h2>
                 </div>
                 <div class="mgv-card__body">
-                    <p class="text-muted-ink">Tickets belong to your <?= esc($vendor['name']) ?> account. After you sign in, you can request a service, open a ticket, and follow its progress here.</p>
+                    <p class="text-muted-ink">Tickets belong to your support account. After you sign in, you can request a service, open a ticket, and follow its progress here.</p>
 
                     <form method="post" action="<?= url_to('admin.support.connect') ?>" class="mb-4">
                         <?= csrf_field() ?>
                         <button type="submit" class="btn btn-primary">
-                            <i class="bi bi-box-arrow-in-right me-1" aria-hidden="true"></i>Sign in with <?= esc($vendor['name']) ?>
+                            <i class="bi bi-box-arrow-in-right me-1" aria-hidden="true"></i>Connect support account
                         </button>
                     </form>
 
@@ -37,7 +38,7 @@ $oldEmail = esc((string) old('email', '', false), 'attr');
                     <form method="post" action="<?= url_to('admin.support.login') ?>" novalidate>
                         <?= csrf_field() ?>
                         <div class="mb-3">
-                            <label for="support-login-email" class="form-label fw-medium">Madhuma Global login email</label>
+                            <label for="support-login-email" class="form-label fw-medium">Support account email</label>
                             <input type="email" id="support-login-email" name="email" maxlength="191" required
                                    value="<?= $oldEmail ?>" autocomplete="username"
                                    class="form-control<?= invalid_class('email') ?>">
@@ -61,8 +62,8 @@ $oldEmail = esc((string) old('email', '', false), 'attr');
                 <div class="mgv-card__body">
                     <ol class="mgv-support-steps">
                         <li>
-                            <strong>Sign in with your Madhuma Global account</strong>
-                            <span>Use the same verified login email you use on madhumaglobal.com.</span>
+                            <strong>Sign in with your support account</strong>
+                            <span>Use the same verified login email you use on the support website.</span>
                         </li>
                         <li>
                             <strong>Create a ticket</strong>
@@ -74,7 +75,7 @@ $oldEmail = esc((string) old('email', '', false), 'attr');
                         </li>
                     </ol>
                     <a class="btn btn-outline-secondary w-100" href="<?= esc($vendor['portalLoginUrl'], 'attr') ?>" target="_blank" rel="noopener noreferrer">
-                        Open Madhuma Global login
+                        Open support website
                     </a>
                 </div>
             </div>

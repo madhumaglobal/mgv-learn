@@ -597,7 +597,7 @@ final class TestimonialsTest extends FeatureTestCase
             $page->assertOK();
             $html = (string) $page->response()->getBody();
             $this->assertStringContainsString('<video', $html);
-            $this->assertStringContainsString($row['video_file'], $html);
+            $this->assertStringContainsString(str_replace('.', '-', $row['video_file']), $html);
 
             $media = $this->withSession([])->get('/media/testimonials/' . $row['video_file']);
             $media->assertStatus(200);
@@ -653,7 +653,7 @@ final class TestimonialsTest extends FeatureTestCase
             $home = $this->withSession([])->get('/');
             $home->assertOK();
             $homeHtml = (string) $home->response()->getBody();
-            $this->assertStringContainsString((string) $imageRow['image'], $homeHtml);
+            $this->assertStringContainsString(str_replace('.', '-', (string) $imageRow['image']), $homeHtml);
             $this->assertStringNotContainsString('mgv-testimonial-card__body', $homeHtml);
 
             $video = $this->actingAs($this->admin)->post('/admin/testimonials', [

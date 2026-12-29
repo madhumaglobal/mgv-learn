@@ -179,7 +179,7 @@ class VendorSupportClient
         $rows    = $payload['data'] ?? [];
 
         if (! is_array($rows)) {
-            throw new VendorSupportException('Madhuma Global returned an unexpected ticket list.');
+            throw new VendorSupportException('The support service returned an unexpected ticket list.');
         }
 
         return array_values(array_filter($rows, static fn ($row): bool => is_array($row)));
@@ -215,7 +215,7 @@ class VendorSupportClient
         $ticket  = is_array($payload['data'] ?? null) ? $payload['data'] : $payload;
 
         if (! is_array($ticket) || ($ticket['id'] ?? '') === '') {
-            throw new VendorSupportException('The ticket was created, but Madhuma Global did not return it.');
+            throw new VendorSupportException('The ticket was created, but The support service did not return it.');
         }
 
         return $ticket;
@@ -254,7 +254,7 @@ class VendorSupportClient
         $user  = is_array($data['user'] ?? null) ? $data['user'] : [];
 
         if ($token === '') {
-            throw new VendorSupportException('Madhuma Global did not return a sign-in token.');
+            throw new VendorSupportException('The support service did not return a sign-in token.');
         }
 
         return [
@@ -272,7 +272,7 @@ class VendorSupportClient
     {
         return [
             'id'    => isset($user['id']) && is_string($user['id']) ? $user['id'] : '',
-            'name'  => isset($user['name']) && is_string($user['name']) ? $user['name'] : 'Madhuma Global account',
+            'name'  => isset($user['name']) && is_string($user['name']) ? $user['name'] : 'Support account',
             'email' => isset($user['email']) && is_string($user['email']) ? $user['email'] : null,
         ];
     }
@@ -289,7 +289,7 @@ class VendorSupportClient
         $base = rtrim($this->mgOne()->baseUrl, '/');
 
         if ($base === '') {
-            throw new VendorSupportException('The Madhuma Global API URL is not configured.');
+            throw new VendorSupportException('The support API URL is not configured.');
         }
 
         $url = $base . '/' . ltrim($path, '/');
@@ -315,7 +315,7 @@ class VendorSupportClient
                 $response                = $this->http()->request($method, $url, $options);
             }
         } catch (Throwable $e) {
-            throw new VendorSupportException('Madhuma Global could not be reached. Please try again.', 0, $e);
+            throw new VendorSupportException('The support service could not be reached. Please try again.', 0, $e);
         }
 
         $status  = $response->getStatusCode();
@@ -326,7 +326,7 @@ class VendorSupportClient
         }
 
         if (! is_array($decoded)) {
-            throw new VendorSupportException('Madhuma Global returned an invalid response.', $status);
+            throw new VendorSupportException('The support service returned an invalid response.', $status);
         }
 
         return $decoded;
@@ -355,10 +355,10 @@ class VendorSupportClient
         }
 
         return match ($status) {
-            401     => 'Sign in with your Madhuma Global account to continue.',
-            404     => 'Madhuma Global account tickets are not available from this site yet.',
+            401     => 'Sign in with your support account to continue.',
+            404     => 'Support account tickets are not available from this site yet.',
             429     => 'Too many attempts. Please try again later.',
-            default => 'The Madhuma Global request failed (' . $status . ').',
+            default => 'The support request failed (' . $status . ').',
         };
     }
 }

@@ -82,6 +82,18 @@ if (! function_exists('format_datetime')) {
     }
 }
 
+if (! function_exists('media_url')) {
+    /**
+     * Public URL for a stored upload. The extension is joined with a hyphen
+     * (`<hash>-jpg`) because many web servers treat URLs ending in `.jpg` or
+     * `.png` as static files and never pass them to the application.
+     */
+    function media_url(string $route, string $filename): string
+    {
+        return url_to($route, str_replace('.', '-', $filename));
+    }
+}
+
 if (! function_exists('course_thumbnail_url')) {
     /**
      * Public URL for a stored course thumbnail, or null when there is none.
@@ -92,7 +104,7 @@ if (! function_exists('course_thumbnail_url')) {
             return null;
         }
 
-        return url_to('media.course.thumbnail', $filename);
+        return media_url('media.course.thumbnail', $filename);
     }
 }
 
@@ -106,7 +118,7 @@ if (! function_exists('site_asset_url')) {
             return null;
         }
 
-        return url_to('media.site.asset', $filename);
+        return media_url('media.site.asset', $filename);
     }
 }
 
@@ -120,7 +132,7 @@ if (! function_exists('avatar_url')) {
             return null;
         }
 
-        return url_to('media.avatar', $filename);
+        return media_url('media.avatar', $filename);
     }
 }
 
@@ -134,7 +146,21 @@ if (! function_exists('blog_image_url')) {
             return null;
         }
 
-        return url_to('media.blog.image', $filename);
+        return media_url('media.blog.image', $filename);
+    }
+}
+
+if (! function_exists('content_image_url')) {
+    /**
+     * URL for an image embedded in formatted content, or null for an invalid name.
+     */
+    function content_image_url(?string $filename): ?string
+    {
+        if ($filename === null || preg_match('/^[a-f0-9]{32}\.(?:jpg|png|webp)$/', $filename) !== 1) {
+            return null;
+        }
+
+        return media_url('media.content.image', $filename);
     }
 }
 
@@ -232,7 +258,7 @@ if (! function_exists('testimonial_video_url')) {
             return null;
         }
 
-        return url_to('media.testimonial.video', $filename);
+        return media_url('media.testimonial.video', $filename);
     }
 }
 
@@ -291,6 +317,7 @@ if (! function_exists('format_page_content')) {
      *   - bullet item            1. numbered item
      *   **bold text**            _italic text_
      *   [link text](https://example.com)
+     *   ![image description](/media/content/<uploaded file>)
      *
      * Blank lines separate paragraphs. Link URLs must pass SiteNavigation::safeUrl().
      */
@@ -362,6 +389,10 @@ if (! function_exists('format_page_content')) {
             if ($line === '') {
                 $flushParagraph();
                 $flushList();
+            } elseif (preg_match(\App\Libraries\ContentImages::LINE_PATTERN, $line, $m) === 1) {
+                $flushParagraph();
+                $flushList();
+                $html .= '<p><img src="' . esc((string) content_image_url($m[2]), 'attr') . '" alt="' . esc(trim($m[1]), 'attr') . '" loading="lazy"></p>';
             } elseif (preg_match('/^(#{2,3})\s+(.+)$/', $line, $m) === 1) {
                 $flushParagraph();
                 $flushList();
@@ -540,5 +571,33 @@ if (! function_exists('status_badge')) {
         return '<span class="badge rounded-pill text-bg-' . $variant . ' fw-medium text-capitalize">'
             . esc($status !== '' ? $status : 'unknown')
             . '</span>';
+    }
+}
+
+if (! function_exists('vendor_logo')) {
+    /**
+     * MG icon that opens the vendor website in a new tab.
+     */
+    function vendor_logo(int $size = 32): string
+    {
+        $mgv = config(\Config\MGV::class);
+        $url = rtrim($mgv->vendorUrl !== '' ? $mgv->vendorUrl : 'https://madhumaglobal.com', '/') . '/';
+
+        return '<a href="' . esc($url, 'attr') . '" target="_blank" rel="noopener noreferrer" aria-label="MG website" data-vendor-logo class="d-inline-flex flex-shrink-0 align-middle">'
+            . '<img src="' . esc(base_url('assets/brand/mg-favicon.png'), 'attr') . '" alt="" width="' . $size . '" height="' . $size . '">'
+            . '</a>';
+    }
+}
+
+if (! function_exists('is_vendor_name')) {
+    /**
+     * Whether a displayed name refers to the vendor, so the MG icon can stand in for it.
+     */
+    function is_vendor_name(string $name): bool
+    {
+        $name   = strtolower(trim($name));
+        $vendor = strtolower(trim(config(\Config\MGV::class)->vendorName));
+
+        return $name !== '' && (str_starts_with($name, 'madhuma global') || $name === $vendor);
     }
 }

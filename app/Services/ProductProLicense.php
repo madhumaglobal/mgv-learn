@@ -59,7 +59,7 @@ class ProductProLicense
         $licenseKey = trim($licenseKey);
 
         if ($licenseKey === '') {
-            throw new ProductProException('Enter the Pro license key from your Madhuma Global account.');
+            throw new ProductProException('Enter the Pro license key from your account.');
         }
 
         $result = $this->client()->validate($licenseKey, $siteUrl);

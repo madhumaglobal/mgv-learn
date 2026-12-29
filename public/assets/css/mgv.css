@@ -784,13 +784,14 @@ body.mgv-auth:has(.mgv-top-strip--fixed) {
 }
 
 .mgv-pro-banner {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem 1.25rem;
     margin: 0 0 1.25rem;
-    padding: 0.8rem 1rem;
+    padding: 0.8rem 2.75rem 0.8rem 1rem;
     border: 1px solid #001d52;
     border-left: 4px solid #f5b942;
     border-radius: var(--mgv-radius);
@@ -904,9 +905,37 @@ body.mgv-auth:has(.mgv-top-strip--fixed) {
     color: #f5b942;
 }
 
+.mgv-pro-banner__dismiss-form {
+    position: absolute;
+    top: 0.35rem;
+    right: 0.35rem;
+    margin: 0;
+}
+
+.mgv-pro-banner__dismiss {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.5rem;
+    background: transparent;
+    color: #ffffff;
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.mgv-pro-banner__dismiss:hover,
+.mgv-pro-banner__dismiss:focus-visible {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+}
+
 @media (max-width: 575.98px) {
     .mgv-pro-banner {
-        padding: 0.7rem 0.85rem;
+        padding: 0.7rem 2.5rem 0.7rem 0.85rem;
     }
 
     .mgv-pro-banner__actions {
@@ -1494,6 +1523,13 @@ body.mgv-auth:has(.mgv-top-strip--fixed) {
     color: var(--mgv-ink);
 }
 
+.mgv-prose img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--mgv-radius-sm);
+}
+
 .mgv-editor.is-ready {
     border: 1px solid var(--mgv-border);
     border-radius: var(--mgv-radius-sm);
@@ -1591,6 +1627,34 @@ body.mgv-auth:has(.mgv-top-strip--fixed) {
     margin: 0;
     color: var(--bs-danger);
     font-size: 0.8125rem;
+}
+
+.mgv-editor__button:disabled {
+    opacity: 0.5;
+    cursor: progress;
+}
+
+.mgv-editor__status {
+    margin: 0;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--mgv-border);
+    color: var(--mgv-ink-secondary);
+    font-size: 0.8125rem;
+}
+
+.mgv-editor__status.is-error {
+    color: var(--bs-danger);
+}
+
+.mgv-editor__surface img {
+    max-height: 22rem;
+    width: auto;
+    cursor: pointer;
+}
+
+.mgv-editor__surface img:hover {
+    outline: 2px solid var(--mgv-primary);
+    outline-offset: 2px;
 }
 
 .mgv-editor__surface {

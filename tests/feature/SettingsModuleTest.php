@@ -237,9 +237,9 @@ final class SettingsModuleTest extends FeatureTestCase
 
         $home = $this->get('/');
         $home->assertOK();
-        $home->assertSee('/media/site/' . $logoName);
+        $home->assertSee('/media/site/' . str_replace('.', '-', $logoName));
         $home->assertSee('rel="icon"');
-        $home->assertSee('/media/site/' . $favName);
+        $home->assertSee('/media/site/' . str_replace('.', '-', $favName));
 
         // Removing via settings form deletes the stored files.
         $this->actingAs($this->admin)->post('/admin/settings', [

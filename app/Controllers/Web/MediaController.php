@@ -3,6 +3,7 @@
 namespace App\Controllers\Web;
 
 use App\Controllers\BaseController;
+use App\Libraries\ContentImages;
 use App\Libraries\UploadStorage;
 use App\Models\BlogPostModel;
 use App\Models\CourseModel;
@@ -24,6 +25,7 @@ class MediaController extends BaseController
      */
     public function courseThumbnail(string $filename): DownloadResponse
     {
+        $filename = self::storedName($filename);
         $path = service('uploadStorage')->path(UploadStorage::THUMBNAILS, $filename);
 
         if ($path === null) {
@@ -58,6 +60,7 @@ class MediaController extends BaseController
      */
     public function siteAsset(string $filename): DownloadResponse
     {
+        $filename = self::storedName($filename);
         $path = service('uploadStorage')->path(UploadStorage::SITE_BRANDING, $filename);
 
         if ($path === null) {
@@ -116,6 +119,7 @@ class MediaController extends BaseController
      */
     public function testimonialVideo(string $filename): ResponseInterface
     {
+        $filename = self::storedName($filename);
         $path = service('uploadStorage')->path(UploadStorage::TESTIMONIAL_VIDEOS, $filename);
 
         if ($path === null) {
@@ -200,6 +204,7 @@ class MediaController extends BaseController
      */
     public function avatar(string $filename): DownloadResponse
     {
+        $filename = self::storedName($filename);
         $path = service('uploadStorage')->path(UploadStorage::AVATARS, $filename);
 
         if ($path === null) {
@@ -237,6 +242,7 @@ class MediaController extends BaseController
      */
     public function blogImage(string $filename): DownloadResponse
     {
+        $filename = self::storedName($filename);
         $path = service('uploadStorage')->path(UploadStorage::BLOG_IMAGES, $filename);
 
         if ($path === null) {
@@ -266,5 +272,42 @@ class MediaController extends BaseController
             self::IMAGE_TYPES[$extension],
             $public ? 'public, max-age=86400' : 'private, no-store'
         );
+    }
+
+    /**
+     * Images inside published content are public. Images in drafts, or not yet
+     * saved with any content, are visible to admins only.
+     */
+    public function contentImage(string $filename): DownloadResponse
+    {
+        $filename = self::storedName($filename);
+        $path = service('uploadStorage')->path(UploadStorage::CONTENT_IMAGES, $filename);
+
+        if ($path === null) {
+            throw PageNotFoundException::forPageNotFound();
+        }
+
+        $public = ContentImages::isReferenced($filename, true);
+
+        if (! $public && ! $this->auth->hasRole(UserModel::ROLE_ADMIN)) {
+            throw PageNotFoundException::forPageNotFound();
+        }
+
+        $extension = pathinfo($path, PATHINFO_EXTENSION);
+
+        return $this->inlineFile(
+            $path,
+            'content-' . $filename,
+            self::IMAGE_TYPES[$extension],
+            $public ? 'public, max-age=86400' : 'private, no-store'
+        );
+    }
+
+    /**
+     * Accepts both the hyphenated form from media_url() and the original filename.
+     */
+    private static function storedName(string $segment): string
+    {
+        return (string) preg_replace('/^([a-f0-9]{32})-([a-z0-9]+)$/', '$1.$2', $segment);
     }
 }

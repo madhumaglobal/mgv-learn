@@ -48,7 +48,7 @@ class SupportController extends BaseController
         }
 
         return $this->render('admin/support/index', $page + [
-            'account'   => $account->user() ?? ['id' => '', 'name' => 'Madhuma Global account', 'email' => null],
+            'account'   => $account->user() ?? ['id' => '', 'name' => 'Support account', 'email' => null],
             'tickets'   => $tickets,
             'loadError' => $loadError,
             'support'   => $support,
@@ -89,10 +89,10 @@ class SupportController extends BaseController
         } catch (Throwable $e) {
             log_message('error', 'Madhuma Global support login failed: {message}', ['message' => $e->getMessage()]);
 
-            return $this->redirectWithInput($formUrl, [], 'Could not sign in to Madhuma Global. Please try again.');
+            return $this->redirectWithInput($formUrl, [], 'Could not sign in to support. Please try again.');
         }
 
-        return redirect()->to($formUrl)->with('success', 'You are signed in with your Madhuma Global account.');
+        return redirect()->to($formUrl)->with('success', 'You are signed in with your support account.');
     }
 
     public function connect(): RedirectResponse
@@ -109,7 +109,7 @@ class SupportController extends BaseController
 
         if ($code === '' || $state === '') {
             return redirect()->to(url_to('admin.support'))
-                ->with('error', 'Madhuma Global did not return a sign-in code. Please try again.');
+                ->with('error', 'The support service did not return a sign-in code. Please try again.');
         }
 
         try {
@@ -120,11 +120,11 @@ class SupportController extends BaseController
             log_message('error', 'Madhuma Global support connect failed: {message}', ['message' => $e->getMessage()]);
 
             return redirect()->to(url_to('admin.support'))
-                ->with('error', 'Could not finish Madhuma Global sign-in. Please try again.');
+                ->with('error', 'Could not finish support sign-in. Please try again.');
         }
 
         return redirect()->to(url_to('admin.support'))
-            ->with('success', 'You are signed in with your Madhuma Global account.');
+            ->with('success', 'You are signed in with your support account.');
     }
 
     public function logout(): RedirectResponse
@@ -132,7 +132,7 @@ class SupportController extends BaseController
         service('vendorSupportAccount')->disconnect();
 
         return redirect()->to(url_to('admin.support'))
-            ->with('success', 'You are signed out of your Madhuma Global account.');
+            ->with('success', 'You are signed out of your support account.');
     }
 
     public function newTicket(): string|RedirectResponse
@@ -316,8 +316,8 @@ class SupportController extends BaseController
         return [
             'pageTitle'    => 'Support',
             'pageSubtitle' => $signedIn
-                ? 'Request a service, create tickets, and follow their progress with your Madhuma Global account.'
-                : 'Sign in with your Madhuma Global account to request a service, create tickets, and follow their progress.',
+                ? 'Request a service, create tickets, and follow their progress with your support account.'
+                : 'Sign in with your support account to request a service, create tickets, and follow their progress.',
             'activeNav'    => 'support',
             'vendor'       => $support->vendor(),
             'plans'        => $support->planRequests(),
@@ -331,7 +331,7 @@ class SupportController extends BaseController
     {
         if (! service('vendorSupportClient')->portalApiReady()) {
             return redirect()->to(url_to('admin.support'))
-                ->with('error', 'Sign in with your Madhuma Global account to create tickets and see their progress.');
+                ->with('error', 'Sign in with your support account to create tickets and see their progress.');
         }
 
         if (service('vendorSupportAccount')->isConnected()) {
@@ -339,6 +339,6 @@ class SupportController extends BaseController
         }
 
         return redirect()->to(url_to('admin.support'))
-            ->with('error', 'Sign in with your Madhuma Global account to create tickets and see their progress.');
+            ->with('error', 'Sign in with your support account to create tickets and see their progress.');
     }
 }

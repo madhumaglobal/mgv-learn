@@ -32,21 +32,21 @@ final class AdminSupportTest extends FeatureTestCase
         Services::injectMock('vendorSupportAccount', new VendorSupportAccount($this->client));
     }
 
-    public function testSupportAsksForAMadhumaGlobalAccountBeforeTickets(): void
+    public function testSupportAsksForASupportAccountBeforeTickets(): void
     {
         $page = $this->actingAs($this->admin)->get('/admin/support');
 
         $page->assertOK();
-        $page->assertSee('Sign in with Madhuma Global');
-        $page->assertSee('Madhuma Global login email');
+        $page->assertSee('Connect support account');
+        $page->assertSee('Support account email');
         $page->assertSee('Different service requests');
         $page->assertSee('MGV Learn plans');
-        $page->assertDontSee('Send to Madhuma Global');
+        $this->assertVendorLogoReplacesName($page->getBody());
         $page->assertDontSee('id="support-name"');
         $page->assertDontSee('Create ticket');
     }
 
-    public function testSupportUsesTheMadhumaGlobalPortalWhenAccountApisAreUnavailable(): void
+    public function testSupportUsesThePortalWhenAccountApisAreUnavailable(): void
     {
         $this->client->portalApiReady = false;
 
@@ -55,16 +55,16 @@ final class AdminSupportTest extends FeatureTestCase
         $page->assertOK();
         $vendor = (new VendorSupportService())->vendor();
 
-        $page->assertSee('Sign in with Madhuma Global');
+        $page->assertSee('Sign in to support');
         $page->assertSee('Open my tickets');
         $page->assertSee($vendor['portalLoginUrl']);
         $page->assertSee($vendor['portalTicketsUrl']);
-        $page->assertDontSee('Send to Madhuma Global');
-        $page->assertDontSee('Madhuma Global login email');
+        $this->assertVendorLogoReplacesName($page->getBody());
+        $page->assertDontSee('Support account email');
         $page->assertDontSee('id="support-name"');
     }
 
-    public function testCreatingATicketRequiresAMadhumaGlobalAccount(): void
+    public function testCreatingATicketRequiresASupportAccount(): void
     {
         $this->actingAs($this->admin)->get('/admin/support/tickets/new')
             ->assertRedirectTo(url_to('admin.support'));
@@ -106,7 +106,7 @@ final class AdminSupportTest extends FeatureTestCase
         $page->assertSee('New ticket');
         $page->assertSee('Different service requests');
         $page->assertSee('MGV Learn plans');
-        $page->assertDontSee('Send to Madhuma Global');
+        $this->assertVendorLogoReplacesName($page->getBody());
     }
 
     public function testAdminCanCreateATicketAfterSignIn(): void
@@ -143,6 +143,7 @@ final class AdminSupportTest extends FeatureTestCase
 
         $page->assertOK();
         $body = $page->getBody();
+        $this->assertVendorLogoReplacesName($body);
         $this->assertMatchesRegularExpression('/id="type-service"[^>]*checked/', $body);
         $this->assertMatchesRegularExpression('/value="custom-themes"[^>]*selected/', $body);
     }
@@ -175,7 +176,7 @@ final class AdminSupportTest extends FeatureTestCase
             'password' => 'wrong-password',
         ])->assertRedirectTo(url_to('admin.support'));
 
-        $this->actingAs($this->admin)->get('/admin/support')->assertSee('Sign in with Madhuma Global');
+        $this->actingAs($this->admin)->get('/admin/support')->assertSee('Connect support account');
     }
 
     public function testConnectCallbackSignsTheAdminIn(): void
@@ -213,6 +214,32 @@ final class AdminSupportTest extends FeatureTestCase
         ])->assertRedirectTo(url_to('student.dashboard'));
     }
 
+    public function testStaffRepliesWithoutAnAuthorShowTheVendorLogo(): void
+    {
+        $this->client->extraMessages = [[
+            'id'          => '01JMSG2',
+            'body'        => 'We are checking this for you.',
+            'author_type' => 'staff',
+            'created_at'  => '2026-12-18 11:00:00',
+        ]];
+
+        $page = $this->asSignedInAdmin()->get('/admin/support/tickets/01JTESTTICKET0000000000001');
+
+        $page->assertOK();
+        $page->assertSee('Portal Owner');
+        $page->assertSee('We are checking this for you.');
+        $this->assertVendorLogoReplacesName($page->getBody());
+    }
+
+    private function assertVendorLogoReplacesName(string $body): void
+    {
+        $vendorUrl = (new VendorSupportService())->vendor()['url'];
+
+        $this->assertStringContainsString('<a href="' . $vendorUrl . '" target="_blank" rel="noopener noreferrer" aria-label="MG website" data-vendor-logo', $body);
+        $this->assertStringContainsString('assets/brand/mg-favicon.png', $body);
+        $this->assertStringNotContainsString('Madhuma Global', $body);
+    }
+
     private function asSignedInAdmin(): static
     {
         return $this->withSession([
@@ -241,6 +268,9 @@ final class FakeVendorSupportClient extends VendorSupportClient
     /** @var list<array<string, mixed>> */
     public array $created = [];
 
+    /** @var list<array<string, mixed>> */
+    public array $extraMessages = [];
+
     public function portalApiReady(): bool
     {
         return $this->portalApiReady;
@@ -251,7 +281,7 @@ final class FakeVendorSupportClient extends VendorSupportClient
         $this->lastLoginEmail = $email;
 
         if ($this->loginFails) {
-            throw new VendorSupportException('These credentials do not match a verified Madhuma Global login email.', 401);
+            throw new VendorSupportException('These credentials do not match a verified support account email.', 401);
         }
 
         return [
@@ -295,13 +325,13 @@ final class FakeVendorSupportClient extends VendorSupportClient
             'subject'   => 'License question',
             'status'    => 'open',
             'body'      => 'How do I activate a premium App on this site?',
-            'messages'  => [[
+            'messages'  => array_merge([[
                 'id'          => '01JMSG',
                 'body'        => 'How do I activate a premium App on this site?',
                 'author_type' => 'central_user',
                 'author_name' => 'Portal Owner',
                 'created_at'  => '2026-12-18 10:00:00',
-            ]],
+            ]], $this->extraMessages),
         ];
     }
 
